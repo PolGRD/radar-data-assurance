@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { NoteBlocks } from "@/components/NoteBlocks";
 import { PAGE_A_PROPOS } from "@/lib/config";
+import { sommaire } from "@/lib/lecture";
 import { getContenuPageVitrine } from "@/lib/vitrine";
 
 export const revalidate = 3600;
@@ -13,8 +14,8 @@ export default async function AProposPage() {
   if (!contenu.length) notFound();
   return (
     <article className="space-y-8">
-      <h1 className="text-[2.25rem] font-bold leading-tight tracking-[-0.025em]">À propos</h1>
-      <div className="text-[1.0625rem]"><NoteBlocks blocks={contenu} /></div>
+      <h1 className="text-[2.25rem] font-semibold leading-[1.08] tracking-[-0.025em] text-titre sm:text-[2.875rem]">À propos</h1>
+      <NoteBlocks blocks={contenu} variante="lecture" sommaire={sommaire(contenu)} />
     </article>
   );
 }
