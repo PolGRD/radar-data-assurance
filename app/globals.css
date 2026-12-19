@@ -148,3 +148,14 @@ input[type="checkbox"] {
     box-shadow: 0 2px 4px -1px rgb(20 32 58 / 0.25);
   }
 }
+
+/* Carte du parcours (components/vitrine/CarteParcours.tsx) : aplats de la charte, liens fins. */
+.carte-texte { fill: var(--ink); paint-order: stroke; stroke: var(--sheet); stroke-width: 4px; stroke-linejoin: round; }
+.carte-lien { stroke: var(--rule); stroke-width: 1.2; transition: opacity 0.2s, stroke 0.2s; }
+.carte-competence { fill: var(--charte-prusse-400); }
+.carte-anneau { fill: transparent; stroke: transparent; }
+.carte-noeud { cursor: pointer; outline: none; transition: opacity 0.2s; }
+.carte-noeud:focus-visible .carte-anneau { stroke: var(--prusse); stroke-width: 2.5; }
+.carte-active .carte-noeud:not(.carte-allume), .carte-active .carte-lien:not(.carte-allume) { opacity: 0.14; }
+.carte-lien.carte-allume { stroke: var(--prusse); stroke-width: 1.8; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .carte-lien, .carte-noeud { transition: none; } }

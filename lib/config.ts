@@ -6,6 +6,9 @@ export const DATA_SOURCES = {
   impacts: "64eabb90-48fe-4ad4-ac2d-97b2b85b7bb5",
   regles: "a2a82ac9-b5cc-4c91-948b-16279dde5ee4",
   articles: "df8e3e65-e829-49d7-bb7e-150fbafcb3dd",
+  // Second cerveau, lus pour la carte du parcours (champs filtrés dans lib/parcours.ts).
+  competences: "4229725b-2765-8181-a353-000b7d0b6ed3",
+  missions: "4219725b-2765-811d-b71a-000ba63b91d0",
 } as const;
 
 // Page Notion « À propos » du blog public (enfant de la page racine Radar Data Assurance).

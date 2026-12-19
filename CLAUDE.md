@@ -17,7 +17,7 @@ Site personnel de Paul Girardeau : vitrine publique à son nom et veille privée
 ## Architecture
 - Next.js (App Router) + TypeScript + Tailwind CSS, déployé sur Vercel Hobby à l'adresse `paul-girardeau.vercel.app` (`SITE_URL`) ; l'ancienne adresse `radar-data-assurance.vercel.app` reste active.
 - Lecture de Notion via l'API officielle (`@notionhq/client`), ISR avec revalidation d'une heure, plus une route de revalidation manuelle.
-- Protection : proxy Next.js (`proxy.ts`), mot de passe unique (`SITE_PASSWORD`), cookie signé HttpOnly de 30 jours (`AUTH_SECRET`). Pages publiques (accueil de la vitrine sur `/`, blog, À propos, mentions légales) définies par `estPublic` dans `lib/acces.ts` (ADR 0001) ; le tableau de bord privé est sur `/radar` (`ACCUEIL_PRIVE`).
+- Protection : proxy Next.js (`proxy.ts`), mot de passe unique (`SITE_PASSWORD`), cookie signé HttpOnly de 30 jours (`AUTH_SECRET`). Pages publiques (accueil de la vitrine sur `/`, blog, parcours, À propos, mentions légales) définies par `estPublic` dans `lib/acces.ts` (ADR 0001) ; le tableau de bord privé est sur `/radar` (`ACCUEIL_PRIVE`).
 - Charte de la marque Paul Girardeau : couleurs dans `charte/jetons.css`, source unique reprise par `app/globals.css` ; règles dans `CHARTE.md` (ADR 0003). L'espace privé garde l'identité de `DESIGN.md`.
 - Collecteur RSS et digest hebdo : scripts Python lancés par GitHub Actions (lots 2 et 4).
 - Les identifiants des bases Notion sont listés dans `SPECIFICATIONS.md` §14. Les noms de propriétés sont en français, avec accents : les reprendre exactement.
@@ -33,7 +33,7 @@ Tous les secrets vont en variables d'environnement : Vercel pour le site, GitHub
 - Lot 3 : fait (frise, impacts assureur, règles de gestion). Fiches de synthèse et parcours d'apprentissage livrés puis retirés le 13/11/2026 (non utilisés, place dans Notion).
 - Lot 4 : digest e-mail.
 - Lot 5 : phase 2, blog public : fait (blog, relecture privée, À propos, mentions légales, RSS, sitemap).
-- Lot 6 : vitrine, en cours. Étapes : charte (faite), structure (faite : accueil public, tableau de bord privé sur `/radar`, adresse à son nom), Parcours, premiers articles.
+- Lot 6 : vitrine, en cours. Étapes : charte (faite), structure (faite : accueil public, tableau de bord privé sur `/radar`, adresse à son nom), Parcours (carte sur `/parcours`, lue dans les bases Compétences et Références de mission par liste blanche, ADR 0004), premiers articles.
 
 ## Ingénierie
 Objectif : un code que l'on peut faire évoluer longtemps sans peur de casser l'existant.

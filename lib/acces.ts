@@ -1,5 +1,5 @@
-// Pages visibles sans mot de passe : la vitrine (accueil, blog, À propos, mentions légales). Tout le reste est privé (ADR 0001, 0002).
-const PAGES_PUBLIQUES = ["/", "/connexion", "/api/login", "/a-propos", "/mentions-legales", "/sitemap.xml", "/monogramme-pg.svg"];
+// Pages visibles sans mot de passe : la vitrine (accueil, blog, parcours, À propos, mentions légales). Tout le reste est privé (ADR 0001, 0002).
+const PAGES_PUBLIQUES = ["/", "/connexion", "/api/login", "/a-propos", "/mentions-legales", "/sitemap.xml", "/monogramme-pg.svg", "/parcours"];
 
 // Tableau de bord de la veille, où mène la connexion.
 export const ACCUEIL_PRIVE = "/radar";
