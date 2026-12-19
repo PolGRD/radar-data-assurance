@@ -50,3 +50,40 @@ export function construireFrise(
     }))
     .sort((a, b) => (a.date ?? "").localeCompare(b.date ?? ""));
 }
+
+// Frise de la vitrine (ADR 0005) : liste blanche champ par champ, pour qu'un champ ajouté plus tard
+// côté Notion ne devienne jamais public par accident. Ni règles de gestion, ni veille, ni impact non validé.
+const LIBELLE_PUBLIC: Record<string, string> = { "À vérifier": "Date estimée" };
+
+export function construireFrisePublique(echeances: Echeance[], impacts: ImpactData[]): JalonFrise[] {
+  const valides = impacts.filter((i) => i.statut === "Validé");
+  return construireFrise(echeances, valides, [], []).map((j) => ({
+    id: j.id,
+    slug: j.slug,
+    intitule: j.intitule,
+    date: j.date,
+    dateInitiale: j.dateInitiale,
+    reglementation: j.reglementation,
+    statut: j.statut ? (LIBELLE_PUBLIC[j.statut] ?? j.statut) : null,
+    piliers: j.piliers,
+    sourceOfficielle: j.sourceOfficielle,
+    impactAssurance: j.impactAssurance,
+    impactIds: [],
+    veilleIds: [],
+    veille: [],
+    impacts: j.impacts.map((i) => ({
+      id: i.id,
+      intitule: i.intitule,
+      description: i.description,
+      domaines: i.domaines,
+      fonctions: i.fonctions,
+      branches: i.branches,
+      types: i.types,
+      effort: i.effort,
+      statut: null,
+      echeanceIds: [],
+      veilleIds: [],
+      regles: [],
+    })),
+  }));
+}

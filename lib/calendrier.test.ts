@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { article, echeance, impact, regle } from "@/tests/fabriques";
-import { construireFrise, impactsDeVeille } from "./calendrier";
+import { construireFrise, construireFrisePublique, impactsDeVeille } from "./calendrier";
 
 describe("construireFrise", () => {
   it("rattache un impact relié depuis la fiche de l'impact seulement", () => {
@@ -76,5 +76,57 @@ describe("impactsDeVeille", () => {
     ];
     const lies = impactsDeVeille({ id: "a1", impactIds: ["depuis-article", "des-deux-cotes"] }, impacts, []);
     expect(lies.map((i) => i.id).sort()).toEqual(["depuis-article", "depuis-impact", "des-deux-cotes"]);
+  });
+});
+
+describe("construireFrisePublique (liste blanche de la vitrine)", () => {
+  const echeances = [echeance({ id: "e1", impactIds: ["valide", "a-relire"], veilleIds: ["v1"], piliers: ["IA"] })];
+  const impacts = [
+    impact({ id: "valide", statut: "Validé", description: "Impact relu", regleIds: ["r1"], veilleIds: ["v1"], branches: ["Santé collective"] }),
+    impact({ id: "a-relire", statut: "À relire", intitule: "IMPACT NON RELU" }),
+  ];
+
+  it("ne publie que les impacts au statut Validé", () => {
+    const frise = construireFrisePublique(echeances, impacts);
+    expect(frise[0].impacts.map((i) => i.id)).toEqual(["valide"]);
+  });
+
+  it("rattache un impact validé relié depuis la fiche de l'impact seulement", () => {
+    const frise = construireFrisePublique([echeance({ id: "e1" })], [impact({ id: "i1", statut: "Validé", echeanceIds: ["e1"] })]);
+    expect(frise[0].impacts.map((i) => i.id)).toEqual(["i1"]);
+  });
+
+  it("ne transmet ni les relations vers les règles et la veille, ni les impacts non relus", () => {
+    const json = JSON.stringify(construireFrisePublique(echeances, impacts));
+    for (const prive of ["IMPACT NON RELU", "r1", "v1", "a-relire"]) {
+      expect(json, prive).not.toContain(prive);
+    }
+  });
+
+  it("ne garde que les champs autorisés de l'échéance et de l'impact", () => {
+    const [jalon] = construireFrisePublique(echeances, impacts);
+    expect(Object.keys(jalon).sort()).toEqual(
+      ["date", "dateInitiale", "id", "impactAssurance", "impactIds", "impacts", "intitule", "piliers", "reglementation", "slug", "sourceOfficielle", "statut", "veille", "veilleIds"].sort(),
+    );
+    expect(jalon.impactIds).toEqual([]);
+    expect(jalon.veilleIds).toEqual([]);
+    expect(jalon.veille).toEqual([]);
+    expect(Object.keys(jalon.impacts[0]).sort()).toEqual(
+      ["branches", "description", "domaines", "echeanceIds", "effort", "fonctions", "id", "intitule", "regles", "statut", "types", "veilleIds"].sort(),
+    );
+    expect(jalon.impacts[0]).toMatchObject({ regles: [], echeanceIds: [], veilleIds: [], statut: null, description: "Impact relu", branches: ["Santé collective"] });
+  });
+
+  it("présente une échéance « À vérifier » comme une date estimée", () => {
+    const frise = construireFrisePublique([echeance({ id: "e1", statut: "À vérifier" }), echeance({ id: "e2", statut: "Reportée" })], []);
+    expect(frise.map((j) => j.statut)).toEqual(["Date estimée", "Reportée"]);
+  });
+
+  it("écarte les échéances sans date et trie les autres chronologiquement", () => {
+    const frise = construireFrisePublique(
+      [echeance({ id: "tard", date: "2028-08-02" }), echeance({ id: "sans-date", date: null }), echeance({ id: "tot", date: "2025-02-02" })],
+      [],
+    );
+    expect(frise.map((j) => j.id)).toEqual(["tot", "tard"]);
   });
 });
