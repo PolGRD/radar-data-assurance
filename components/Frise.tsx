@@ -25,11 +25,12 @@ function Chip({ actif, onClick, children, className = "" }: { actif: boolean; on
 
 const STATUT_STYLE: Record<string, string> = {
   "À vérifier": "border-vermillon/50 text-vermillon",
+  "Date estimée": "border-vermillon/50 text-vermillon",
   Reportée: "border-alerte/50 text-alerte",
 };
 
-function Jalon({ jalon, today, ouvert, onToggle, cote }: {
-  jalon: JalonFrise; today: string; ouvert: boolean; onToggle: () => void; cote: "gauche" | "droite";
+function Jalon({ jalon, today, ouvert, onToggle, cote, publique }: {
+  jalon: JalonFrise; today: string; ouvert: boolean; onToggle: () => void; cote: "gauche" | "droite"; publique: boolean;
 }) {
   const style = reglementationStyle(jalon.reglementation);
   const date = jalon.date!;
@@ -74,7 +75,7 @@ function Jalon({ jalon, today, ouvert, onToggle, cote }: {
               ))}
               {domaines.length > 5 && <span className="text-ink-3">+{domaines.length - 5}</span>}
               <span className="ml-auto inline-flex items-center gap-1 text-ink-3">
-                {jalon.impacts.length ? `${jalon.impacts.length} impact${jalon.impacts.length > 1 ? "s" : ""}` : "Impacts à documenter"}
+                {jalon.impacts.length ? `${jalon.impacts.length} impact${jalon.impacts.length > 1 ? "s" : ""}` : publique ? "Analyse en cours" : "Impacts à documenter"}
                 {aRelire > 0 && <span className="font-semibold text-alerte">· {aRelire} à relire</span>}
                 <IconeChevron className={`ml-1 h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${ouvert ? "rotate-90" : ""}`} />
               </span>
@@ -101,7 +102,7 @@ function Jalon({ jalon, today, ouvert, onToggle, cote }: {
             )}
             <div>
               <h4 className="mb-2 font-semibold">Impacts chez l&apos;assureur</h4>
-              <ImpactsParDomaine impacts={jalon.impacts} vide="Aucun impact renseigné pour cette échéance." />
+              <ImpactsParDomaine impacts={jalon.impacts} vide={publique ? "Analyse des impacts en cours pour cette échéance." : "Aucun impact renseigné pour cette échéance."} />
             </div>
             {jalon.veille.length > 0 && (
               <div>
@@ -118,7 +119,8 @@ function Jalon({ jalon, today, ouvert, onToggle, cote }: {
   );
 }
 
-export function Frise({ jalons, today }: { jalons: JalonFrise[]; today: string }) {
+// publique : libellés de la vitrine ; les données sont déjà filtrées par construireFrisePublique.
+export function Frise({ jalons, today, publique = false }: { jalons: JalonFrise[]; today: string; publique?: boolean }) {
   const [ouvert, setOuvert] = useState<string | null>(null);
   const [reglementations, setReglementations] = useState<string[]>([]);
   const [piliers, setPiliers] = useState<string[]>([]);
@@ -170,7 +172,7 @@ export function Frise({ jalons, today }: { jalons: JalonFrise[]; today: string }
       );
     }
     lignes.push(
-      <Jalon key={jalon.id} jalon={jalon} today={today} ouvert={ouvert === jalon.slug} onToggle={() => basculer(jalon.slug)} cote={i % 2 === 0 ? "gauche" : "droite"} />,
+      <Jalon key={jalon.id} jalon={jalon} today={today} ouvert={ouvert === jalon.slug} onToggle={() => basculer(jalon.slug)} cote={i % 2 === 0 ? "gauche" : "droite"} publique={publique} />,
     );
   });
   if (indexAujourdhui === -1) lignes.push(<Aujourdhui key="aujourdhui" today={today} />);

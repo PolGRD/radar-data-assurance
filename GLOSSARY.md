@@ -9,7 +9,7 @@ L'identité Paul Girardeau (nom, monogramme PG, charte) sous laquelle paraissent
 _Éviter_ : logo, branding
 
 **Vitrine** :
-La partie publique du site : accueil, articles, parcours, mentions légales.
+La partie publique du site : accueil, articles, parcours, calendrier réglementaire, mentions légales.
 _Éviter_ : blog public, site vitrine, landing
 
 **Espace privé** :
@@ -27,3 +27,7 @@ _Éviter_ : design system, identité visuelle (au sens de document)
 **Parcours** :
 La page de la vitrine (`/parcours`) qui présente le profil professionnel sous forme de carte, sans employeur ni clients nommés. Ses **domaines** sont les catégories de compétences ; ses **terrains** sont les secteurs des missions.
 _Éviter_ : CV, à propos
+
+**Calendrier réglementaire** :
+La frise publique des échéances (`/calendrier-reglementaire`), avec les seuls impacts « Validé ». Le **calendrier** tout court désigne la frise privée (`/calendrier`), qui ajoute règles de gestion et veille.
+_Éviter_ : agenda, roadmap
