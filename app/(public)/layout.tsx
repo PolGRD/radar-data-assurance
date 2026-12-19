@@ -4,7 +4,7 @@ import Link from "next/link";
 import { NavPublique } from "@/components/blog/NavPublique";
 import { ACCUEIL_PRIVE } from "@/lib/acces";
 import { PAGE_A_PROPOS, SITE_URL } from "@/lib/config";
-import { getContenuPage } from "@/lib/notion";
+import { getContenuPageVitrine } from "@/lib/vitrine";
 
 // Typographie de la marque (CHARTE.md), auto-hébergée (paquet @fontsource, aucun service tiers).
 const plex = localFont({
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 };
 
 export default async function PublicLayout({ children }: { children: React.ReactNode }) {
-  const aPropos = (await getContenuPage(PAGE_A_PROPOS)).length > 0;
+  const aPropos = (await getContenuPageVitrine(PAGE_A_PROPOS)).length > 0;
   const liens = [{ href: "/blog", label: "Articles" }, { href: "/parcours", label: "Parcours" }, { href: "/calendrier-reglementaire", label: "Réglementation" }, ...(aPropos ? [{ href: "/a-propos", label: "À propos" }] : [])];
   return (
     <div className={`${plex.variable} flex flex-1 flex-col bg-sheet font-marque`}>

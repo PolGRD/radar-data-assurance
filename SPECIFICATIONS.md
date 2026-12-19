@@ -264,3 +264,4 @@ Relations bidirectionnelles : Veille ↔ Sources, Veille ↔ Fiches, Veille ↔ 
 - 19/12/2026 : structure de la vitrine. L'accueil public est sur `/`, le tableau de bord privé passe sur `/radar`, le site prend l'adresse `paul-girardeau.vercel.app` (l'ancienne reste active). Les pages publiques adoptent la charte (IBM Plex Sans, monogramme PG).
 - 19/12/2026 : page Parcours (`/parcours`), carte des domaines, compétences et terrains lue dans les bases Compétences et Références de mission du second cerveau, par liste blanche de champs. Voir ADR 0004.
 - 19/12/2026 : calendrier réglementaire public (`/calendrier-reglementaire`), même frise que l'espace privé, limitée aux échéances et aux impacts « Validé », sans règles de gestion ni veille. Voir ADR 0005.
+- 19/12/2026 : filet des termes sensibles. Les pages publiques remplacent les noms listés dans `TERMES_SENSIBLES` (Vercel) avant affichage. Voir ADR 0006.

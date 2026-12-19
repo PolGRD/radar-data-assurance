@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Frise } from "@/components/Frise";
-import { construireFrisePublique } from "@/lib/calendrier";
-import { getEcheances, getImpacts } from "@/lib/notion";
+import { getFriseVitrine } from "@/lib/vitrine";
 
 export const revalidate = 3600;
 
@@ -15,9 +14,8 @@ export const metadata: Metadata = {
 };
 
 export default async function CalendrierReglementairePage() {
-  const [echeances, impacts] = await Promise.all([getEcheances(), getImpacts()]);
-  // Liste blanche (ADR 0005) : seuls les champs publics quittent le serveur.
-  const jalons = construireFrisePublique(echeances, impacts ?? []);
+  // Liste blanche (ADR 0005) et filet des termes sensibles (ADR 0006) : seuls les champs publics quittent le serveur.
+  const jalons = await getFriseVitrine();
 
   return (
     <>

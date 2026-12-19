@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { articlesPublies, dateArticle } from "@/lib/articles";
 import { formatDate } from "@/lib/format";
-import { getArticles } from "@/lib/notion";
+import { getArticlesVitrine } from "@/lib/vitrine";
 
 export const revalidate = 3600;
 
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 
 export default async function AccueilPage() {
   const today = new Date().toISOString().slice(0, 10);
-  const articles = await getArticles();
+  const articles = await getArticlesVitrine();
   const derniers = articlesPublies(articles, today).slice(0, 3);
 
   return (

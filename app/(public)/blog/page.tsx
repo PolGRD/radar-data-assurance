@@ -3,7 +3,7 @@ import Link from "next/link";
 import { PilierBadge } from "@/components/Badge";
 import { Feuillet } from "@/components/Feuillet";
 import { articlesPublies, dateArticle, parMois } from "@/lib/articles";
-import { getArticles } from "@/lib/notion";
+import { getArticlesVitrine } from "@/lib/vitrine";
 
 export const revalidate = 3600;
 
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export default async function BlogPage() {
   const today = new Date().toISOString().slice(0, 10);
-  const mois = parMois(articlesPublies(await getArticles(), today));
+  const mois = parMois(articlesPublies(await getArticlesVitrine(), today));
 
   return (
     <>

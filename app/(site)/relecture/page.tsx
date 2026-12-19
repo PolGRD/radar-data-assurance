@@ -5,13 +5,13 @@ import { Feuillet } from "@/components/Feuillet";
 import { IconeExterne, IconeSuite } from "@/components/Icones";
 import { NotConfigured } from "@/components/NotConfigured";
 import { articlesEnAttente, articlesPublies, dateArticle } from "@/lib/articles";
-import { getArticles } from "@/lib/notion";
+import { getArticlesVitrine } from "@/lib/vitrine";
 
 export const revalidate = 3600;
 export const metadata: Metadata = { title: "Blog : relecture" };
 
 export default async function RelecturePage() {
-  const articles = await getArticles();
+  const articles = await getArticlesVitrine();
   const today = new Date().toISOString().slice(0, 10);
   const attente = articlesEnAttente(articles, today);
   const enLigne = articlesPublies(articles, today).length;
