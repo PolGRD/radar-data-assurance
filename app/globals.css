@@ -1,21 +1,24 @@
 @import "tailwindcss";
+/* Couleurs de la marque : source unique (CHARTE.md, ADR 0003). */
+@import "../charte/jetons.css";
 
-/* Éphéméride de bureau : papier froid, encre bleu nuit, bandeau bleu de Prusse, vermillon réservé aux dates et à l'urgence. */
+/* Éphéméride de bureau : papier froid, encre bleu nuit, bandeau bleu de Prusse, vermillon réservé aux dates et à l'urgence.
+   Les couleurs partagées avec la charte viennent de ses jetons ; seules les teintes propres à l'éphéméride sont écrites ici. */
 :root {
   --paper: #eef1f6;
-  --sheet: #ffffff;
+  --sheet: var(--charte-blanc);
   --sheet-2: #f6f8fb;
-  --ink: #14203a;
+  --ink: var(--charte-encre);
   --ink-2: #44506b;
-  --ink-3: #5f6a84;
-  --rule: #dce1eb;
+  --ink-3: var(--charte-gris);
+  --rule: var(--charte-filet);
   --rule-2: #bcc4d6;
-  --prusse: #163a7a;
-  --prusse-2: #0f2c61;
-  --prusse-ink: #ffffff;
-  --prusse-soft: #e3eaf7;
-  --vermillon: #c8321c;
-  --vermillon-ink: #ffffff;
+  --prusse: var(--charte-prusse-700);
+  --prusse-2: var(--charte-prusse-900);
+  --prusse-ink: var(--charte-blanc);
+  --prusse-soft: var(--charte-prusse-50);
+  --vermillon: var(--charte-vermillon);
+  --vermillon-ink: var(--charte-blanc);
   --vermillon-soft: #fbe7e2;
   --alerte: #8a5a00;
   --alerte-soft: #fdf2d6;

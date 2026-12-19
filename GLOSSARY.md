@@ -1,0 +1,29 @@
+# Radar Data Assurance
+
+Site personnel de Paul Girardeau : une vitrine professionnelle publique et un espace de veille privé, alimentés par Notion.
+
+## Langage
+
+**Marque** :
+L'identité Paul Girardeau (nom, monogramme PG, charte) sous laquelle paraissent la vitrine et les documents.
+_Éviter_ : logo, branding
+
+**Vitrine** :
+La partie publique du site : accueil, articles, parcours, mentions légales.
+_Éviter_ : blog public, site vitrine, landing
+
+**Espace privé** :
+La partie protégée par mot de passe : tableau de bord, veille, calendrier, règles, relecture.
+_Éviter_ : back-office (Notion est le back-office), admin
+
+**Rubrique Radar Data Assurance** :
+La veille et ses analyses, présentées comme une rubrique de la marque.
+_Éviter_ : le Radar (seul), le blog
+
+**Charte** :
+L'ensemble des règles visuelles de la marque, décrit dans `CHARTE.md`.
+_Éviter_ : design system, identité visuelle (au sens de document)
+
+**Parcours** :
+La page de la vitrine qui présente le profil professionnel, sans employeur ni clients nommés.
+_Éviter_ : CV, à propos
