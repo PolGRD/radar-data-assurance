@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ACCUEIL_PRIVE, estPublic } from "./acces";
+import { ACCUEIL_PRIVE, estIndexable, estPublic } from "./acces";
 
 describe("estPublic (pages visibles sans mot de passe)", () => {
   it("ouvre l'accueil de la vitrine, le blog, ses articles et son flux, la page À propos, les mentions légales, le plan du site, le monogramme et le parcours", () => {
@@ -24,5 +24,15 @@ describe("ACCUEIL_PRIVE (tableau de bord de la veille)", () => {
   it("est sur /radar et reste privé", () => {
     expect(ACCUEIL_PRIVE).toBe("/radar");
     expect(estPublic(ACCUEIL_PRIVE)).toBe(false);
+  });
+});
+
+describe("estIndexable (pages proposées aux moteurs de recherche)", () => {
+  it("propose la vitrine", () => {
+    for (const chemin of ["/", "/blog", "/blog/un-article", "/parcours", "/a-propos", "/mentions-legales"]) expect(estIndexable(chemin), chemin).toBe(true);
+  });
+
+  it("écarte la connexion, les routes d'API et l'espace privé", () => {
+    for (const chemin of ["/connexion", "/api/login", "/radar", "/relecture/x", "/veille"]) expect(estIndexable(chemin), chemin).toBe(false);
   });
 });

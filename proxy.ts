@@ -1,8 +1,15 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { estPublic } from "@/lib/acces";
+import { estIndexable, estPublic } from "@/lib/acces";
 import { SESSION_COOKIE, verifySessionToken } from "@/lib/auth";
 
 export async function proxy(request: NextRequest) {
+  const reponse = await garde(request);
+  // Les moteurs de recherche indexent la vitrine, jamais l'espace privé ni la connexion.
+  if (!estIndexable(request.nextUrl.pathname)) reponse.headers.set("X-Robots-Tag", "noindex, nofollow");
+  return reponse;
+}
+
+async function garde(request: NextRequest): Promise<NextResponse> {
   const { pathname, search } = request.nextUrl;
   if (estPublic(pathname)) return NextResponse.next();
 
