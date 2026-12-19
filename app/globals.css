@@ -68,6 +68,8 @@
   --color-alerte-soft: var(--alerte-soft);
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-chiffres: var(--font-barlow), "Arial Narrow", sans-serif-condensed, sans-serif;
+  /* Typographie de la marque (CHARTE.md), chargée par les pages publiques. */
+  --font-marque: var(--font-plex), Arial, sans-serif;
 }
 
 body {

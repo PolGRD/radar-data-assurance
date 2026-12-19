@@ -68,9 +68,9 @@ describe("safeNextPath (redirection après connexion)", () => {
     expect(safeNextPath("/veille?pilier=IA")).toBe("/veille?pilier=IA");
   });
 
-  it("ramène à l'accueil toute adresse qui sortirait du site", () => {
+  it("ramène au tableau de bord privé toute adresse qui sortirait du site", () => {
     for (const valeur of ["https://pirate.example", "//pirate.example", "/\\pirate.example", "javascript:alert(1)", "", null, 42]) {
-      expect(safeNextPath(valeur), String(valeur)).toBe("/");
+      expect(safeNextPath(valeur), String(valeur)).toBe("/radar");
     }
   });
 });

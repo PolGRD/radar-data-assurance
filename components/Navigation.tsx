@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const LIENS = [
-  { href: "/", label: "Tableau de bord" },
+  { href: "/radar", label: "Tableau de bord" },
   { href: "/veille", label: "Veille" },
   { href: "/calendrier", label: "Calendrier" },
   { href: "/regles", label: "Règles" },
@@ -16,7 +16,7 @@ export function Navigation() {
   return (
     <ul className="order-last -mx-4 flex w-[calc(100%+2rem)] items-stretch gap-1 overflow-x-auto px-4 [scrollbar-width:none] md:order-none md:mx-0 md:w-auto md:px-0">
       {LIENS.map(({ href, label }) => {
-        const actif = href === "/" ? chemin === "/" : chemin.startsWith(href);
+        const actif = chemin.startsWith(href);
         return (
           <li key={href} className="flex">
             <Link

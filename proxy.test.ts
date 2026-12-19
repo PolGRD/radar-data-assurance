@@ -32,14 +32,14 @@ describe("garde d'accès", () => {
     expect(cible.searchParams.get("next")).toBe("/veille?pilier=IA");
   });
 
-  it("envoie un visiteur qui arrive sur l'accueil vers le blog, sans paramètre de retour", async () => {
-    const cible = new URL((await proxy(requete("/"))).headers.get("location")!);
-    expect(cible.pathname).toBe("/blog");
-    expect(cible.search).toBe("");
+  it("envoie vers la connexion un visiteur qui demande le tableau de bord, puis l'y ramène", async () => {
+    const cible = new URL((await proxy(requete("/radar"))).headers.get("location")!);
+    expect(cible.pathname).toBe("/connexion");
+    expect(cible.searchParams.get("next")).toBe("/radar");
   });
 
   it("laisse passer un visiteur non connecté sur les pages publiques", async () => {
-    for (const chemin of ["/blog", "/blog/un-article", "/blog/rss.xml", "/mentions-legales"]) {
+    for (const chemin of ["/", "/blog", "/blog/un-article", "/blog/rss.xml", "/mentions-legales"]) {
       expect(laissePasser(await proxy(requete(chemin))), chemin).toBe(true);
     }
   });

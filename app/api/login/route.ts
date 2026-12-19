@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { ACCUEIL_PRIVE } from "@/lib/acces";
 import { SESSION_COOKIE, SESSION_MAX_AGE, checkPassword, createSessionToken, safeNextPath } from "@/lib/auth";
 
 export async function POST(request: NextRequest) {
@@ -20,7 +21,7 @@ export async function POST(request: NextRequest) {
     await new Promise((resolve) => setTimeout(resolve, 800));
     const url = new URL("/connexion", request.url);
     url.searchParams.set("erreur", "1");
-    if (next !== "/") url.searchParams.set("next", next);
+    if (next !== ACCUEIL_PRIVE) url.searchParams.set("next", next);
     return NextResponse.redirect(url, 303);
   }
 

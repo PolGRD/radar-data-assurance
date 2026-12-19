@@ -51,7 +51,7 @@ def test_favoris_et_pertinence_4_a_la_une_le_reste_par_pilier():
 
 def test_liens_vers_le_site_et_resume():
     m = composer(donnees(articles=[article("abc-123", "Plafond IJSS", resume="Le complément augmente.")]), LUNDI)
-    assert "https://radar-data-assurance.vercel.app/veille/abc-123" in m.html
+    assert "https://paul-girardeau.vercel.app/veille/abc-123" in m.html
     assert "Le complément augmente." in m.html and "Le complément augmente." in m.texte
 
 
@@ -64,7 +64,7 @@ def test_echeances_des_60_prochains_jours_seulement():
     ]), LUNDI)
     assert "IJSS AT/MP : plafond" in m.texte and "Dans 60 jours" in m.texte
     assert "Échéance passée" not in m.texte and "Dans 61 jours" not in m.texte
-    assert "https://radar-data-assurance.vercel.app/calendrier#ijss" in m.html
+    assert "https://paul-girardeau.vercel.app/calendrier#ijss" in m.html
 
 
 def test_rappels_a_trier_sources_en_erreur_et_a_traiter():

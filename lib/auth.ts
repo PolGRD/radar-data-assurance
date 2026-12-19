@@ -1,6 +1,8 @@
 // Signature et vérification du cookie de session, avec Web Crypto
 // (utilisable à la fois dans proxy.ts et dans les routes API).
 
+import { ACCUEIL_PRIVE } from "./acces";
+
 export const SESSION_COOKIE = "radar_session";
 export const SESSION_MAX_AGE = 60 * 60 * 24 * 30; // 30 jours, en secondes
 
@@ -65,7 +67,7 @@ export async function checkPassword(input: string): Promise<boolean> {
 // N'accepte que les chemins internes, pour éviter toute redirection vers un autre site.
 export function safeNextPath(value: unknown): string {
   if (typeof value !== "string" || !value.startsWith("/") || value.startsWith("//") || value.startsWith("/\\")) {
-    return "/";
+    return ACCUEIL_PRIVE;
   }
   return value;
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Feuillet } from "@/components/Feuillet";
+import { ACCUEIL_PRIVE } from "@/lib/acces";
 import { safeNextPath } from "@/lib/auth";
 
 export const metadata: Metadata = { title: "Connexion" };
@@ -10,7 +11,7 @@ export default async function ConnexionPage({ searchParams }: PageProps<"/connex
   const manque = params.erreur === "config" && typeof params.manque === "string"
     ? params.manque.split(",").filter((v) => v === "SITE_PASSWORD" || v === "AUTH_SECRET")
     : [];
-  const next = safeNextPath(typeof params.next === "string" ? params.next : "/");
+  const next = safeNextPath(typeof params.next === "string" ? params.next : ACCUEIL_PRIVE);
 
   return (
     <main className="flex flex-1 items-center justify-center bg-prusse p-4">

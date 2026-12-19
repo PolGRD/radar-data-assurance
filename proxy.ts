@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { estPublic, redirectionVisiteur } from "@/lib/acces";
+import { estPublic } from "@/lib/acces";
 import { SESSION_COOKIE, verifySessionToken } from "@/lib/auth";
 
 export async function proxy(request: NextRequest) {
@@ -14,9 +14,9 @@ export async function proxy(request: NextRequest) {
     return NextResponse.json({ erreur: "Non connecté" }, { status: 401 });
   }
   const url = request.nextUrl.clone();
-  url.pathname = redirectionVisiteur(pathname);
+  url.pathname = "/connexion";
   url.search = "";
-  if (pathname !== "/") url.searchParams.set("next", pathname + search);
+  url.searchParams.set("next", pathname + search);
   return NextResponse.redirect(url);
 }
 
