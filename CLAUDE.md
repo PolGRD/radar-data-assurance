@@ -1,6 +1,6 @@
 # Radar Data Assurance
 
-Blog de veille personnel de Paul Girardeau : data gouvernance × IA × assurance de personnes (prévoyance et santé, collectives et individuelles). La spécification complète et validée est dans `SPECIFICATIONS.md` (v1.0). La lire avant toute tâche. En reprise de projet, lire aussi `docs/reprise.md` (état, tâches restantes, pièges de l'environnement).
+Site personnel de Paul Girardeau : vitrine publique à son nom et veille privée, data gouvernance × IA × assurance de personnes (prévoyance et santé, collectives et individuelles). La spécification complète et validée est dans `SPECIFICATIONS.md` (v1.0). La lire avant toute tâche. En reprise de projet, lire aussi `docs/reprise.md` (état, tâches restantes, pièges de l'environnement).
 
 ## Utilisateur
 - Consultant data gouvernance, **non-développeur**. Il ne lit pas le code : expliquer ce qui change côté usage, et guider pas à pas toute action de sa part (comptes, variables d'environnement, clics).
@@ -10,7 +10,7 @@ Blog de veille personnel de Paul Girardeau : data gouvernance × IA × assurance
 ## Contraintes non négociables
 - **0 €** : Vercel Hobby, GitHub, Notion perso, Resend gratuit. Aucun service payant.
 - **Aucune API IA** en phase 1 (pas de clé Anthropic). Qualification manuelle dans Notion.
-- **Usage personnel, non commercial.** Aucune mention freelance, offre de services, pub ou affiliation.
+- **Vitrine sans activité commerciale** (ADR 0002) : profil et articles en public ; offres, tarifs, mention freelance, pub et affiliation restent hors du public jusqu'au passage en freelance.
 - **Aucune donnée Sopra Steria ni client.**
 - Notion est le seul back-office. L'utilisateur ne doit jamais avoir à toucher au code pour publier.
 
@@ -18,6 +18,7 @@ Blog de veille personnel de Paul Girardeau : data gouvernance × IA × assurance
 - Next.js (App Router) + TypeScript + Tailwind CSS, déployé sur Vercel Hobby à l'adresse `radar-data-assurance.vercel.app`.
 - Lecture de Notion via l'API officielle (`@notionhq/client`), ISR avec revalidation d'une heure, plus une route de revalidation manuelle.
 - Protection : proxy Next.js (`proxy.ts`), mot de passe unique (`SITE_PASSWORD`), cookie signé HttpOnly de 30 jours (`AUTH_SECRET`). Pages publiques (blog, À propos, mentions légales) définies par `estPublic` dans `lib/acces.ts` (ADR 0001).
+- Charte de la marque Paul Girardeau : couleurs dans `charte/jetons.css`, source unique reprise par `app/globals.css` ; règles dans `CHARTE.md` (ADR 0003). L'espace privé garde l'identité de `DESIGN.md`.
 - Collecteur RSS et digest hebdo : scripts Python lancés par GitHub Actions (lots 2 et 4).
 - Les identifiants des bases Notion sont listés dans `SPECIFICATIONS.md` §14. Les noms de propriétés sont en français, avec accents : les reprendre exactement.
 
@@ -32,6 +33,7 @@ Tous les secrets vont en variables d'environnement : Vercel pour le site, GitHub
 - Lot 3 : fait (frise, impacts assureur, règles de gestion). Fiches de synthèse et parcours d'apprentissage livrés puis retirés le 13/11/2026 (non utilisés, place dans Notion).
 - Lot 4 : digest e-mail.
 - Lot 5 : phase 2, blog public : fait (blog, relecture privée, À propos, mentions légales, RSS, sitemap).
+- Lot 6 : vitrine, en cours. Étapes : charte (faite), structure (accueil public, tableau de bord privé sur `/radar`, adresse à son nom), Parcours, premiers articles.
 
 ## Ingénierie
 Objectif : un code que l'on peut faire évoluer longtemps sans peur de casser l'existant.

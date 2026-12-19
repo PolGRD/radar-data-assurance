@@ -33,7 +33,7 @@ Une veille qui ne s'arrête pas à l'article : chaque sujet peut descendre jusqu
 - Lots à venir : fiches de synthèse et parcours d'apprentissage (lot 3), blog public (lot 5).
 - Vocabulaire métier exact : piliers (Data gouvernance, IA, Assurance de personnes), branches (Prévoyance et Santé, individuelles et collectives), réglementations (AI Act, DORA, RGPD, Solvabilité II, DSP3, RSP1…), nature des règles (REG, PDT, GES), criticité (C1 à C3), types d'impact (Data, IT, Métier), statuts de relecture (À relire, Validé).
 - Contraintes : 0 € (Vercel Hobby, Notion gratuit limité à 1 000 blocs, GitHub, Resend gratuit), Next.js + TypeScript + Tailwind, aucune API d'IA en phase 1, interface en français, mode sombre et lecture mobile exigés.
-- Usage personnel, non commercial : aucune mention freelance, offre de services, publicité ou affiliation. Aucune donnée d'employeur ni de client.
+- Vitrine sans activité commerciale (ADR 0002) : profil et articles publics ; offres, tarifs, mention freelance, publicité et affiliation hors du public jusqu'au passage en freelance. Aucune donnée d'employeur ni de client.
 
 ## Brand Commitments
 

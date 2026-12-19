@@ -1,0 +1,21 @@
+/*
+ * Jetons de la charte Paul Girardeau : seule source des couleurs de la marque.
+ * Le site les importe (app/globals.css) ; CHARTE.md les documente et un test vérifie que les deux concordent.
+ * Toute nouvelle couleur s'ajoute ici, jamais ailleurs.
+ */
+:root {
+  /* Couleur de marque : bleu de Prusse et ses nuances (à plat, jamais en dégradé). */
+  --charte-prusse-900: #0f2c61;
+  --charte-prusse-700: #163a7a;
+  --charte-prusse-400: #6f8bc0;
+  --charte-prusse-50: #e3eaf7;
+
+  /* Neutres : ils portent tout le texte. */
+  --charte-encre: #14203a;
+  --charte-gris: #5f6a84;
+  --charte-filet: #dce1eb;
+  --charte-blanc: #ffffff;
+
+  /* Signal : alertes et échéances uniquement, jamais en décoration ni dans le monogramme. */
+  --charte-vermillon: #c8321c;
+}
