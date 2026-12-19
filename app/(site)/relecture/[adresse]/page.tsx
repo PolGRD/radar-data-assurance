@@ -5,7 +5,7 @@ import { CorpsArticle } from "@/components/blog/CorpsArticle";
 import { IconeExterne, IconeRetour } from "@/components/Icones";
 import { articlesEnAttente, dateArticle } from "@/lib/articles";
 import { formatDate } from "@/lib/format";
-import { getArticles, getContenuPage } from "@/lib/notion";
+import { getArticlesVitrine, getContenuPageVitrine } from "@/lib/vitrine";
 
 export const revalidate = 3600;
 export const metadata: Metadata = { title: "Relecture" };
@@ -16,9 +16,9 @@ export function generateStaticParams() {
 
 export default async function RelectureArticlePage({ params }: PageProps<"/relecture/[adresse]">) {
   const adresse = decodeURIComponent((await params).adresse);
-  const article = articlesEnAttente(await getArticles(), new Date().toISOString().slice(0, 10)).find((a) => a.adresse === adresse);
+  const article = articlesEnAttente(await getArticlesVitrine(), new Date().toISOString().slice(0, 10)).find((a) => a.adresse === adresse);
   if (!article) notFound();
-  const contenu = await getContenuPage(article.id);
+  const contenu = await getContenuPageVitrine(article.id);
 
   return (
     <div className="mx-auto max-w-3xl space-y-8">

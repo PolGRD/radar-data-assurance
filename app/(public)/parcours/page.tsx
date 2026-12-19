@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CarteParcours } from "@/components/vitrine/CarteParcours";
-import { getCarteParcours } from "@/lib/notion";
+import { getCarteParcoursVitrine } from "@/lib/vitrine";
 
 export const revalidate = 3600;
 
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ParcoursPage() {
-  const carte = await getCarteParcours();
+  const carte = await getCarteParcoursVitrine();
   const nom = (id: string) => carte?.competences.find((c) => c.id === id)?.nom ?? "";
 
   return (

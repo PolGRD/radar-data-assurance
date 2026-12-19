@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { CorpsArticle } from "@/components/blog/CorpsArticle";
 import { IconeRetour } from "@/components/Icones";
 import { articlesPublies, dateArticle } from "@/lib/articles";
-import { getArticles, getContenuPage } from "@/lib/notion";
+import { getArticlesVitrine, getContenuPageVitrine } from "@/lib/vitrine";
 
 export const revalidate = 3600;
 
@@ -13,7 +13,7 @@ export function generateStaticParams() {
 }
 
 async function trouver(adresse: string) {
-  const publies = articlesPublies(await getArticles(), new Date().toISOString().slice(0, 10));
+  const publies = articlesPublies(await getArticlesVitrine(), new Date().toISOString().slice(0, 10));
   const i = publies.findIndex((a) => a.adresse === decodeURIComponent(adresse));
   return i === -1 ? null : { article: publies[i], plusRecent: publies[i - 1] ?? null, plusAncien: publies[i + 1] ?? null };
 }
@@ -37,7 +37,7 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[adresse]
   const trouve = await trouver((await params).adresse);
   if (!trouve) notFound();
   const { article, plusRecent, plusAncien } = trouve;
-  const contenu = await getContenuPage(article.id);
+  const contenu = await getContenuPageVitrine(article.id);
 
   return (
     <article className="space-y-8">

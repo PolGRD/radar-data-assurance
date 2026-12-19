@@ -26,6 +26,7 @@ Site personnel de Paul Girardeau : vitrine publique à son nom et veille privée
 Tous les secrets vont en variables d'environnement : Vercel pour le site, GitHub Secrets pour les Actions. Jamais dans le code ni dans un fichier commité. Fournir un `.env.example` sans valeurs.
 - `NOTION_TOKEN` : intégration interne « Radar site » (lecture et mise à jour)
 - `SITE_PASSWORD`, `AUTH_SECRET`
+- `TERMES_SENSIBLES` : noms remplacés sur la vitrine (ADR 0006). Les pages publiques lisent Notion par `lib/vitrine.ts`, jamais `lib/notion.ts` directement.
 - Lot 4 : `RESEND_API_KEY`, `DIGEST_TO`
 
 ## Découpage
