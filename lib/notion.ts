@@ -13,6 +13,7 @@ import { unstable_cache } from "next/cache";
 import { DATA_SOURCES, NOTION_CACHE_TAG, REVALIDATE_SECONDS, STATUTS_VISIBLES } from "./config";
 import type { ArticleBlog, Echeance, ImpactData, NoteBlock, Regle, RichText, VeilleDetail, VeilleItem } from "./types";
 import { avecAdresses } from "./adresses";
+import { construireCarte, type Carte } from "./parcours";
 import { slugify } from "./format";
 
 // ---------- Client ----------
@@ -349,3 +350,18 @@ export const getArticles = cached(async (): Promise<ArticleBlog[]> => {
       .filter((a) => a.titre),
   );
 }, "articles");
+
+// ---------- Parcours (vitrine) ----------
+
+// Les pages brutes ne quittent pas ce module : construireCarte ne garde que les champs publics.
+// null si les bases ne sont pas partagées avec l'intégration.
+export const getCarteParcours = cached(async (): Promise<Carte | null> => {
+  if (!notionConfigured()) return null;
+  return siAccessible(async () => {
+    const [competences, missions] = await Promise.all([
+      queryAll({ data_source_id: DATA_SOURCES.competences }),
+      queryAll({ data_source_id: DATA_SOURCES.missions }),
+    ]);
+    return construireCarte(competences, missions);
+  });
+}, "carte-parcours");

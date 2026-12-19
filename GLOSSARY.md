@@ -25,5 +25,5 @@ L'ensemble des règles visuelles de la marque, décrit dans `CHARTE.md`.
 _Éviter_ : design system, identité visuelle (au sens de document)
 
 **Parcours** :
-La page de la vitrine qui présente le profil professionnel, sans employeur ni clients nommés.
+La page de la vitrine (`/parcours`) qui présente le profil professionnel sous forme de carte, sans employeur ni clients nommés. Ses **domaines** sont les catégories de compétences ; ses **terrains** sont les secteurs des missions.
 _Éviter_ : CV, à propos

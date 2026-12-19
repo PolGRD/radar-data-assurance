@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 
 export default async function PublicLayout({ children }: { children: React.ReactNode }) {
   const aPropos = (await getContenuPage(PAGE_A_PROPOS)).length > 0;
-  const liens = [{ href: "/blog", label: "Articles" }, ...(aPropos ? [{ href: "/a-propos", label: "À propos" }] : [])];
+  const liens = [{ href: "/blog", label: "Articles" }, { href: "/parcours", label: "Parcours" }, ...(aPropos ? [{ href: "/a-propos", label: "À propos" }] : [])];
   return (
     <div className={`${plex.variable} flex flex-1 flex-col bg-sheet font-marque`}>
       <header className="bg-prusse text-prusse-ink">
