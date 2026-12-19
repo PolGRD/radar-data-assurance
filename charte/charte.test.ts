@@ -41,3 +41,10 @@ describe("charte", () => {
     expect(contraste(css["prusse-400"], css.blanc)).toBeGreaterThanOrEqual(3);
   });
 });
+
+describe("monogramme", () => {
+  it("le site publie exactement le monogramme de la charte", () => {
+    const lire = (chemin: string) => readFileSync(new URL(chemin, import.meta.url), "utf8");
+    expect(lire("../public/monogramme-pg.svg")).toBe(lire("./monogramme-pg.svg"));
+  });
+});

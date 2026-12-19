@@ -261,3 +261,4 @@ Relations bidirectionnelles : Veille ↔ Sources, Veille ↔ Fiches, Veille ↔ 
 - Aucun usage commercial, aucune mention d'activité freelance.
 - 13/11/2026 : fiches de synthèse (F9) et parcours d'apprentissage (F11) retirés du site, du digest et de Notion, faute d'usage et pour libérer de la place dans Notion gratuit. La base Veille ne garde que les articles retenus ; le collecteur passe à 2 articles par source et par jour.
 - 19/12/2026 : la partie publique devient la vitrine de la marque Paul Girardeau (profil et articles, toujours sans offre ni mention freelance), charte dans `CHARTE.md`. Voir ADR 0002 et 0003.
+- 19/12/2026 : structure de la vitrine. L'accueil public est sur `/`, le tableau de bord privé passe sur `/radar`, le site prend l'adresse `paul-girardeau.vercel.app` (l'ancienne reste active). Les pages publiques adoptent la charte (IBM Plex Sans, monogramme PG).

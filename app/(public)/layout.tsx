@@ -1,27 +1,44 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import Link from "next/link";
 import { NavPublique } from "@/components/blog/NavPublique";
+import { ACCUEIL_PRIVE } from "@/lib/acces";
 import { PAGE_A_PROPOS, SITE_URL } from "@/lib/config";
 import { getContenuPage } from "@/lib/notion";
 
-// Pages publiques : indexables, contrairement au reste du site.
+// Typographie de la marque (CHARTE.md), auto-hébergée (paquet @fontsource, aucun service tiers).
+const plex = localFont({
+  src: [
+    { path: "../../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2", weight: "400" },
+    { path: "../../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-500-normal.woff2", weight: "500" },
+    { path: "../../node_modules/@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2", weight: "600" },
+  ],
+  variable: "--font-plex",
+  display: "swap",
+});
+
+// Vitrine publique à la marque Paul Girardeau : indexable, contrairement à l'espace privé (ADR 0002).
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  title: { default: "Paul Girardeau", template: "%s · Paul Girardeau" },
+  description: "Gouvernance des données, IA et assurance de personnes.",
   robots: { index: true, follow: true },
+  icons: { icon: "/monogramme-pg.svg" },
   alternates: { types: { "application/rss+xml": `${SITE_URL}/blog/rss.xml` } },
-  openGraph: { siteName: "Radar Data Assurance", locale: "fr_FR" },
+  openGraph: { siteName: "Paul Girardeau", locale: "fr_FR" },
 };
 
 export default async function PublicLayout({ children }: { children: React.ReactNode }) {
   const aPropos = (await getContenuPage(PAGE_A_PROPOS)).length > 0;
-  const liens = [{ href: "/blog", label: "Blog" }, ...(aPropos ? [{ href: "/a-propos", label: "À propos" }] : [])];
+  const liens = [{ href: "/blog", label: "Articles" }, ...(aPropos ? [{ href: "/a-propos", label: "À propos" }] : [])];
   return (
-    <>
+    <div className={`${plex.variable} flex flex-1 flex-col bg-sheet font-marque`}>
       <header className="bg-prusse text-prusse-ink">
-        <nav className="mx-auto flex max-w-3xl flex-wrap items-end justify-between gap-x-6 px-4 pt-2" aria-label="Navigation du blog">
-          <Link href="/blog" className="flex items-baseline gap-1.5 self-center py-2 text-white">
-            <span className="font-chiffres text-2xl font-bold uppercase leading-none tracking-wide">Radar</span>
-            <span className="text-sm font-medium text-white/80">Data Assurance</span>
+        <nav className="mx-auto flex max-w-3xl flex-wrap items-end justify-between gap-x-6 px-4 pt-2" aria-label="Navigation de la vitrine">
+          <Link href="/" className="flex items-center gap-2.5 self-center py-2 text-white">
+            {/* eslint-disable-next-line @next/next/no-img-element -- SVG de la charte, sans traitement d'image */}
+            <img src="/monogramme-pg.svg" alt="" width={28} height={28} className="rounded-[3px] ring-1 ring-white/25" />
+            <span className="text-lg font-semibold tracking-[-0.01em]">Paul Girardeau</span>
           </Link>
           <NavPublique liens={liens} />
         </nav>
@@ -31,10 +48,10 @@ export default async function PublicLayout({ children }: { children: React.React
         <div className="mx-auto flex max-w-3xl flex-wrap gap-x-5 gap-y-2 px-4 py-6 text-sm text-ink-3">
           <Link href="/mentions-legales" className="hover:text-ink hover:underline">Mentions légales</Link>
           <a href="/blog/rss.xml" className="hover:text-ink hover:underline">Flux RSS</a>
-          <span>Blog personnel, sans publicité ni traceur.</span>
-          <Link href="/connexion" className="ml-auto hover:text-ink hover:underline">Connexion</Link>
+          <span>Site personnel, sans publicité ni traceur.</span>
+          <Link href={ACCUEIL_PRIVE} className="ml-auto hover:text-ink hover:underline">Connexion</Link>
         </div>
       </footer>
-    </>
+    </div>
   );
 }

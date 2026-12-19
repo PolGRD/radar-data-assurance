@@ -20,9 +20,10 @@ export default function MentionsLegalesPage() {
       <h1 className="text-[2.25rem] font-bold leading-tight tracking-[-0.025em]">Mentions légales</h1>
       <Bloc titre="Éditeur">
         <p>
-          Radar Data Assurance est un blog personnel, édité à titre non professionnel et sans but commercial. Comme le permet la loi
-          pour la confiance dans l&apos;économie numérique (LCEN) aux personnes éditant à titre non professionnel, son auteur ne rend
-          pas public son nom ; ses éléments d&apos;identification ont été communiqués à l&apos;hébergeur.
+          Ce site est le site personnel de Paul Girardeau, qui l&apos;édite à titre non professionnel et sans but commercial, et en
+          est le directeur de la publication. Comme le permet la loi pour la confiance dans l&apos;économie numérique (LCEN) aux
+          personnes éditant à titre non professionnel, ses coordonnées personnelles ne sont pas publiées ; elles ont été
+          communiquées à l&apos;hébergeur.
         </p>
       </Bloc>
       <Bloc titre="Hébergeur">

@@ -28,7 +28,7 @@ SOURCES = "bf49b3d4-9111-41db-a4da-53ff30b10dec"
 ECHEANCES = "4f13f344-aea7-4a81-aba6-f5a14b21e09b"
 IMPACTS = "64eabb90-48fe-4ad4-ac2d-97b2b85b7bb5"
 
-SITE = "https://radar-data-assurance.vercel.app"
+SITE = "https://paul-girardeau.vercel.app"
 EXPEDITEUR = "Radar Data Assurance <onboarding@resend.dev>"
 PILIERS = ["Data gouvernance", "IA", "Assurance de personnes"]
 VISIBLES = ("Retenu", "Lu")

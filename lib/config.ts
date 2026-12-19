@@ -11,7 +11,7 @@ export const DATA_SOURCES = {
 // Page Notion « À propos » du blog public (enfant de la page racine Radar Data Assurance).
 export const PAGE_A_PROPOS = "4039725b-2765-812e-b9d1-e570ce328373";
 
-export const SITE_URL = "https://radar-data-assurance.vercel.app";
+export const SITE_URL = "https://paul-girardeau.vercel.app";
 
 // Seuls ces statuts sont visibles sur le site.
 export const STATUTS_VISIBLES = ["Retenu", "Lu"] as const;

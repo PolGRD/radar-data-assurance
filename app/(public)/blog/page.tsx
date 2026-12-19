@@ -10,10 +10,10 @@ export const revalidate = 3600;
 const DESCRIPTION = "Data gouvernance, IA et assurance de personnes : ce que je retiens de ma veille, et ce que cela change pour les données d'un assureur.";
 
 export const metadata: Metadata = {
-  title: "Blog",
+  title: "Articles",
   description: DESCRIPTION,
   alternates: { canonical: "/blog" },
-  openGraph: { type: "website", title: "Radar Data Assurance", description: DESCRIPTION, url: "/blog" },
+  openGraph: { type: "website", title: "Articles", description: DESCRIPTION, url: "/blog" },
 };
 
 export default async function BlogPage() {
@@ -23,7 +23,7 @@ export default async function BlogPage() {
   return (
     <>
       <div className="mb-10">
-        <h1 className="text-[2.25rem] font-bold leading-tight tracking-[-0.025em]">Blog</h1>
+        <h1 className="text-[2.25rem] font-bold leading-tight tracking-[-0.025em]">Articles</h1>
         <p className="mt-2 max-w-[60ch] text-lg leading-relaxed text-ink-2">{DESCRIPTION}</p>
       </div>
 
