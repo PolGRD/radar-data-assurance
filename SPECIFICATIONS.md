@@ -265,3 +265,4 @@ Relations bidirectionnelles : Veille ↔ Sources, Veille ↔ Fiches, Veille ↔ 
 - 19/12/2026 : page Parcours (`/parcours`), carte des domaines, compétences et terrains lue dans les bases Compétences et Références de mission du second cerveau, par liste blanche de champs. Voir ADR 0004.
 - 19/12/2026 : calendrier réglementaire public (`/calendrier-reglementaire`), même frise que l'espace privé, limitée aux échéances et aux impacts « Validé », sans règles de gestion ni veille. Voir ADR 0005.
 - 19/12/2026 : filet des termes sensibles. Les pages publiques remplacent les noms listés dans `TERMES_SENSIBLES` (Vercel) avant affichage. Voir ADR 0006.
+- 19/12/2026 : lecture des articles. Sommaire qui suit la lecture (colonne fixe sur grand écran, repliable sur mobile), barre de progression, temps de lecture, intertitres ancrés, citations en exergue, encadrés, tableaux et légendes d'images lus dans Notion ; le dernier article est mis en avant dans la liste.

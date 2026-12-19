@@ -22,6 +22,11 @@
   --vermillon-soft: #fbe7e2;
   --alerte: #8a5a00;
   --alerte-soft: #fdf2d6;
+  /* Lecture des articles de la vitrine : la marque passe au bleu moyen en mode sombre (CHARTE.md). */
+  --marque: var(--charte-prusse-700);
+  --titre: var(--charte-prusse-900);
+  --lecture: var(--charte-encre);
+  --encadre: var(--charte-prusse-50);
   color-scheme: light;
 }
 
@@ -44,6 +49,10 @@
     --vermillon-soft: #3a1a15;
     --alerte: #f2c66b;
     --alerte-soft: #33280f;
+    --marque: var(--charte-prusse-400);
+    --titre: var(--ink);
+    --lecture: var(--ink-2);
+    --encadre: var(--prusse-soft);
     color-scheme: dark;
   }
 }
@@ -66,6 +75,10 @@
   --color-vermillon-soft: var(--vermillon-soft);
   --color-alerte: var(--alerte);
   --color-alerte-soft: var(--alerte-soft);
+  --color-marque: var(--marque);
+  --color-titre: var(--titre);
+  --color-lecture: var(--lecture);
+  --color-encadre: var(--encadre);
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-chiffres: var(--font-barlow), "Arial Narrow", sans-serif-condensed, sans-serif;
   /* Typographie de la marque (CHARTE.md), chargée par les pages publiques. */
@@ -159,3 +172,10 @@ input[type="checkbox"] {
 .carte-active .carte-noeud:not(.carte-allume), .carte-active .carte-lien:not(.carte-allume) { opacity: 0.14; }
 .carte-lien.carte-allume { stroke: var(--prusse); stroke-width: 1.8; opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .carte-lien, .carte-noeud { transition: none; } }
+
+/* Les liens du sommaire glissent jusqu'à la section, sauf pour qui a réduit les animations. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

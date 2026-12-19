@@ -172,6 +172,9 @@ async function getBlocks(blockId: string, depth = 0): Promise<NoteBlock[]> {
       if (b.type === "bookmark" || b.type === "embed" || b.type === "link_preview") note.url = content?.url;
       // Les images hébergées par Notion expirent au bout d'une heure : on ne garde que les images externes.
       if (b.type === "image" && b.image.type === "external") note.url = b.image.external.url;
+      if (b.type === "image") note.text = toRichText(b.image.caption);
+      if (b.type === "table") note.enTete = b.table.has_column_header;
+      if (b.type === "table_row") note.cells = b.table_row.cells.map(toRichText);
       if (b.type === "child_page") note.text = [{ ...emptyRich, text: b.child_page.title }];
       if (b.has_children && depth < 2 && b.type !== "child_page" && b.type !== "child_database") {
         note.children = await getBlocks(b.id, depth + 1);
@@ -318,7 +321,7 @@ export const getContenuPage = cached(async (id: string): Promise<NoteBlock[]> =>
   } catch {
     return [];
   }
-}, "contenu-page");
+}, "contenu-page-v2"); // v2 : tableaux et légendes d'images
 
 // ---------- Articles du blog ----------
 

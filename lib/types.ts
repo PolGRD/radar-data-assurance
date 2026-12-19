@@ -39,6 +39,9 @@ export type NoteBlock = {
   text: RichText[];
   checked?: boolean;
   url?: string;
+  // Tableaux : une ligne porte ses cellules ; le tableau indique si sa première ligne est un en-tête.
+  cells?: RichText[][];
+  enTete?: boolean;
   children: NoteBlock[];
 };
 
