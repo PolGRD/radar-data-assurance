@@ -7,3 +7,8 @@ export const ACCUEIL_PRIVE = "/radar";
 export function estPublic(chemin: string): boolean {
   return PAGES_PUBLIQUES.includes(chemin) || chemin === "/blog" || chemin.startsWith("/blog/");
 }
+
+// Pages publiques que les moteurs de recherche peuvent indexer : la vitrine, sans la connexion.
+export function estIndexable(chemin: string): boolean {
+  return estPublic(chemin) && chemin !== "/connexion" && !chemin.startsWith("/api/");
+}

@@ -65,3 +65,26 @@ describe("garde d'accès", () => {
     expect(new URL(r.headers.get("location")!).pathname).toBe("/connexion");
   });
 });
+
+describe("consigne aux moteurs de recherche (X-Robots-Tag)", () => {
+  const consigne = (r: Response) => r.headers.get("x-robots-tag");
+
+  it("laisse indexer les pages de la vitrine", async () => {
+    for (const chemin of ["/", "/blog", "/blog/un-article", "/parcours", "/a-propos", "/mentions-legales", "/sitemap.xml"]) {
+      expect(consigne(await proxy(requete(chemin))), chemin).toBeNull();
+    }
+  });
+
+  it("interdit l'indexation de l'espace privé, connecté ou non, et de la connexion", async () => {
+    const jeton = await createSessionToken();
+    for (const r of [
+      await proxy(requete("/radar")),
+      await proxy(requete("/relecture/un-article", jeton)),
+      await proxy(requete("/veille", jeton)),
+      await proxy(requete("/api/revalidate")),
+      await proxy(requete("/connexion")),
+    ]) {
+      expect(consigne(r)).toBe("noindex, nofollow");
+    }
+  });
+});

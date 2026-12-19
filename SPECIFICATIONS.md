@@ -188,7 +188,7 @@ Le digest est envoyé à paul.girardeauiae@gmail.com (adresse stockée en secret
 - Secrets (token Notion, clé Resend, mot de passe du site, adresse du digest) stockés uniquement dans GitHub Secrets et Vercel.
 - L'intégration Notion n'a accès qu'aux 6 bases du site.
 - Aucune donnée Sopra Steria ni client, y compris dans la partie privée.
-- Site privé exclu de l'indexation (`noindex`, `robots.txt`).
+- Espace privé exclu de l'indexation (en-tête `noindex` posé par le proxy, `robots.txt`) ; la vitrine reste indexable.
 - Le site affiche l'extrait du flux et mes propres textes, jamais l'article intégral.
 - Avant la phase 2 : vérifier la charte Sopra Steria sur la prise de parole publique. Chaque article parle en mon nom propre, sans référence à des clients ou missions.
 
