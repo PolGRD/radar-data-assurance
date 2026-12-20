@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CarteParcours } from "@/components/vitrine/CarteParcours";
 import { getCarteParcoursVitrine } from "@/lib/vitrine";
+import { TitrePage } from "@/components/vitrine/TitrePage";
 
 export const revalidate = 3600;
 
@@ -20,7 +21,7 @@ export default async function ParcoursPage() {
   return (
     <>
       <div className="mb-8">
-        <h1 className="text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.02em] text-prusse dark:text-ink">Parcours</h1>
+        <TitrePage>Parcours</TitrePage>
         <p className="mt-3 max-w-[62ch] text-lg leading-relaxed text-ink-2">
           Plutôt qu&apos;une frise, une carte : {DESCRIPTION.charAt(0).toLowerCase() + DESCRIPTION.slice(1)}
         </p>

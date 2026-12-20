@@ -19,7 +19,7 @@ export function NavPublique({ liens }: { liens: { href: string; label: string }[
               }`}
             >
               {label}
-              {actif && <span aria-hidden="true" className="absolute inset-x-2 bottom-0 h-[3px] rounded-t-sm bg-vermillon" />}
+              {actif && <span aria-hidden="true" className="absolute inset-x-2 bottom-0 h-[3px] rounded-t-sm bg-white" />}
             </Link>
           </li>
         );

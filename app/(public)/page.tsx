@@ -6,6 +6,7 @@ import { PROFIL_LINKEDIN } from "@/lib/config";
 import { formatDate } from "@/lib/format";
 import { personneJsonLd } from "@/lib/referencement";
 import { getArticlesVitrine } from "@/lib/vitrine";
+import { TitrePage } from "@/components/vitrine/TitrePage";
 
 export const revalidate = 3600;
 
@@ -30,7 +31,7 @@ export default async function AccueilPage() {
     <>
       <DonneesStructurees donnees={personneJsonLd(PROFIL_LINKEDIN)} />
       <section className="mb-14">
-        <h1 className="text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.02em] text-prusse dark:text-ink">Paul Girardeau</h1>
+        <TitrePage>Paul Girardeau</TitrePage>
         <p className="mt-3 text-xl font-medium text-ink">{ACCROCHE}</p>
         <p className="mt-4 max-w-[62ch] text-lg leading-relaxed text-ink-2">{PRESENTATION}</p>
         <p className="mt-5">

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ListeArticles } from "@/components/blog/ListeArticles";
 import { articlesPublies } from "@/lib/articles";
 import { getArticlesVitrine } from "@/lib/vitrine";
+import { TitrePage } from "@/components/vitrine/TitrePage";
 
 export const revalidate = 3600;
 
@@ -21,7 +22,7 @@ export default async function BlogPage() {
   return (
     <>
       <div className="mb-10">
-        <h1 className="text-[2.25rem] font-semibold leading-[1.08] tracking-[-0.025em] text-titre sm:text-[2.875rem]">Articles</h1>
+        <TitrePage>Articles</TitrePage>
         <p className="mt-3 max-w-[60ch] text-lg leading-relaxed text-ink-2">{DESCRIPTION}</p>
       </div>
       <ListeArticles publies={publies} />

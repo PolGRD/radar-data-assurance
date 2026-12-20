@@ -4,6 +4,7 @@ import { NoteBlocks } from "@/components/NoteBlocks";
 import { PAGE_A_PROPOS } from "@/lib/config";
 import { sommaire } from "@/lib/lecture";
 import { getContenuPageVitrine } from "@/lib/vitrine";
+import { TitrePage } from "@/components/vitrine/TitrePage";
 
 export const revalidate = 3600;
 export const metadata: Metadata = { title: "À propos", alternates: { canonical: "/a-propos" } };
@@ -14,7 +15,7 @@ export default async function AProposPage() {
   if (!contenu.length) notFound();
   return (
     <article className="space-y-8">
-      <h1 className="text-[2.25rem] font-semibold leading-[1.08] tracking-[-0.025em] text-titre sm:text-[2.875rem]">À propos</h1>
+      <TitrePage>À propos</TitrePage>
       <NoteBlocks blocks={contenu} variante="lecture" sommaire={sommaire(contenu)} />
     </article>
   );

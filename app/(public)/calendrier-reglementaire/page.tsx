@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Frise } from "@/components/Frise";
 import { getFriseVitrine } from "@/lib/vitrine";
+import { TitrePage } from "@/components/vitrine/TitrePage";
 
 export const revalidate = 3600;
 
@@ -20,7 +21,7 @@ export default async function CalendrierReglementairePage() {
   return (
     <>
       <div className="mb-8">
-        <h1 className="text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.02em] text-prusse dark:text-ink">Calendrier réglementaire</h1>
+        <TitrePage>Calendrier réglementaire</TitrePage>
         <p className="mt-3 max-w-[62ch] text-lg leading-relaxed text-ink-2">{DESCRIPTION}</p>
         <p className="mt-3 max-w-[62ch] text-sm leading-relaxed text-ink-3">
           Chaque échéance se déplie au clic, avec son impact pour l&apos;assureur. Les dates estimées sont recalées à la publication des textes ; la source officielle fait foi.

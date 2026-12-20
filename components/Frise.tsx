@@ -167,7 +167,7 @@ export function Frise({ jalons, today, publique = false }: { jalons: JalonFrise[
       annee = a;
       lignes.push(
         <li key={`annee-${a}`} className="sticky top-2 z-10 pl-10 md:pl-0 md:text-center" aria-hidden="true">
-          <span className="inline-block rounded-[5px] bg-prusse px-3 py-0.5 font-chiffres text-2xl font-bold tracking-wide text-prusse-ink shadow-[0_2px_6px_-2px_rgb(20_32_58/0.4)]">{a}</span>
+          <span className="inline-block rounded-[5px] bg-prusse px-3 py-0.5 font-chiffres text-2xl font-semibold tracking-wide text-prusse-ink shadow-[0_2px_6px_-2px_rgb(20_32_58/0.4)]">{a}</span>
         </li>,
       );
     }
@@ -216,7 +216,7 @@ function Aujourdhui({ today }: { today: string }) {
     <li id="aujourdhui" className="relative scroll-mt-24 pl-10 md:pl-0 md:text-center">
       <span aria-hidden="true" className="absolute top-1/2 left-4 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-vermillon ring-4 ring-paper md:hidden" />
       <span className="feuillet-pose relative inline-flex items-baseline gap-2 rounded-[5px] bg-vermillon px-3.5 py-1.5 text-vermillon-ink">
-        <span className="font-chiffres text-lg font-bold uppercase tracking-wide">Aujourd&apos;hui</span>
+        <span className="font-chiffres text-lg font-semibold uppercase tracking-wide">Aujourd&apos;hui</span>
         <span className="text-sm font-medium">{f ? `${f.jourSemaine} ${f.quantieme} ${f.moisLong} ${f.annee}` : formatDate(today)}</span>
       </span>
     </li>
