@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { article, echeance, impact, regle } from "@/tests/fabriques";
-import { acteursPresents, construireFrise, construireFrisePublique, filtrerFrise, impactsDeVeille, lireLignes, prochaineEcheance, repartirImpacts } from "./calendrier";
+import { acteursPresents, choisirProfil, construireFrise, construireFrisePublique, filtrerFrise, impactsDeVeille, lireLignes, phraseProfil, PROFILS, prochaineEcheance, repartirImpacts } from "./calendrier";
 
 describe("construireFrise", () => {
   it("rattache un impact relié depuis la fiche de l'impact seulement", () => {
@@ -223,5 +223,25 @@ describe("fiches pratiques des impacts", () => {
     ]);
     expect(jalon.impacts[0]).toMatchObject({ acteurs: ["PME"], outils: ["Logiciel de facturation"], quiEstConcerne: "Toute PME",
       aFaire: ["Choisir une plateforme"], aDemander: ["Êtes-vous raccordé ?"], risque: "Factures rejetées" });
+  });
+});
+
+describe("choix du profil « Vous êtes »", () => {
+  it("ne garde qu'un profil à la fois et le retire au second clic", () => {
+    expect(choisirProfil([], "PME")).toEqual(["PME"]);
+    expect(choisirProfil(["PME"], "ETI")).toEqual(["ETI"]);
+    expect(choisirProfil(["PME"], "PME")).toEqual([]);
+  });
+
+  it("présente les tailles d'entreprise avant les acteurs financiers, avec un libellé pour chaque acteur", () => {
+    expect(Object.keys(PROFILS)).toEqual(["Grandes entreprises", "ETI", "PME", "TPE", "Assureurs", "Banques"]);
+    expect(PROFILS.PME).toEqual({ libelle: "Une PME", taille: "10 à 249 salariés" });
+    expect(PROFILS.Assureurs.taille).toBeUndefined();
+  });
+
+  it("dit combien d'échéances concernent le profil choisi", () => {
+    expect(phraseProfil("PME", 1)).toBe("1 échéance concerne une PME.");
+    expect(phraseProfil("Grandes entreprises", 7)).toBe("7 échéances concernent une grande entreprise.");
+    expect(phraseProfil("TPE", 0)).toBe("Aucune échéance ne concerne une TPE pour ces filtres.");
   });
 });

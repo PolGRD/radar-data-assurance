@@ -144,3 +144,25 @@ export function repartirImpacts<I extends Pick<ImpactData, "acteurs">>(impacts: 
     assureurs: impacts.filter((i) => !i.acteurs.length || i.acteurs.includes("Assureurs")),
   };
 }
+
+// Choix « Vous êtes » de la vitrine : un seul profil à la fois, les tailles d'entreprise d'abord.
+// Tailles indicatives, selon les catégories d'entreprises de l'Insee (effectif salarié).
+export const PROFILS: Record<string, { libelle: string; taille?: string }> = {
+  "Grandes entreprises": { libelle: "Une grande entreprise", taille: "5 000 salariés et plus" },
+  ETI: { libelle: "Une ETI", taille: "250 à 4 999 salariés" },
+  PME: { libelle: "Une PME", taille: "10 à 249 salariés" },
+  TPE: { libelle: "Une TPE", taille: "Moins de 10 salariés" },
+  Assureurs: { libelle: "Un assureur" },
+  Banques: { libelle: "Une banque" },
+};
+
+export function choisirProfil(actuel: string[], valeur: string): string[] {
+  return actuel.includes(valeur) ? [] : [valeur];
+}
+
+export function phraseProfil(profil: string, nombre: number): string {
+  const qui = PROFILS[profil]?.libelle ?? profil;
+  const cible = qui.charAt(0).toLowerCase() + qui.slice(1);
+  if (nombre === 0) return `Aucune échéance ne concerne ${cible} pour ces filtres.`;
+  return nombre === 1 ? `1 échéance concerne ${cible}.` : `${nombre} échéances concernent ${cible}.`;
+}

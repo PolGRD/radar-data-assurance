@@ -24,7 +24,7 @@ export default async function CalendrierReglementairePage() {
         <TitrePage>Calendrier réglementaire</TitrePage>
         <p className="mt-3 max-w-[62ch] text-lg leading-relaxed text-ink-2">{DESCRIPTION}</p>
         <p className="mt-3 max-w-[62ch] text-sm leading-relaxed text-ink-3">
-          Choisissez votre profil pour ne voir que ce qui vous concerne. Chaque échéance se déplie au clic, avec ce qu&apos;elle change. Les dates estimées sont recalées à la publication des textes ; la source officielle fait foi.
+          Chaque échéance se déplie au clic, avec ce qu&apos;elle change. Les dates estimées sont recalées à la publication des textes ; la source officielle fait foi.
         </p>
       </div>
       {jalons.length > 0 ? (

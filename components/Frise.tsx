@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { acteursPresents, filtrerFrise, repartirImpacts, type JalonFrise } from "@/lib/calendrier";
+import { acteursPresents, choisirProfil, filtrerFrise, phraseProfil, PROFILS, repartirImpacts, type JalonFrise } from "@/lib/calendrier";
 import { compteARebours, feuillet, formatDate, pilierStyle, reglementationStyle } from "@/lib/format";
 import { Feuillet } from "./Feuillet";
 import { FicheEntreprise } from "./FicheEntreprise";
@@ -15,7 +15,7 @@ function Chip({ actif, onClick, children, className = "" }: { actif: boolean; on
       type="button"
       aria-pressed={actif}
       onClick={onClick}
-      className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${
+      className={`inline-flex min-h-8 items-center rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${
         actif ? `border-transparent ${className} ring-2 ring-prusse ring-offset-1 ring-offset-paper dark:ring-ink` : "border-rule-2 bg-sheet text-ink-2 hover:border-ink-3 hover:text-ink"
       }`}
     >
@@ -73,12 +73,17 @@ function Jalon({ jalon, today, ouvert, onToggle, cote, publique, profil }: {
               </span>
             </span>
             <span className={`block font-semibold leading-snug text-pretty ${passe ? "text-ink-2" : ""}`}>{jalon.intitule}</span>
-            <span className="mt-2 flex flex-wrap items-center gap-1.5 text-xs">
-              {domaines.slice(0, 5).map((d) => (
-                <span key={d} className="rounded-[4px] bg-sheet-2 px-1.5 py-0.5 text-ink-2 ring-1 ring-inset ring-rule">{d}</span>
-              ))}
-              {domaines.length > 5 && <span className="text-ink-3">+{domaines.length - 5}</span>}
-              <span className="ml-auto inline-flex items-center gap-1 text-ink-3">
+            {/* Une seule ligne d'étiquettes : les deux premiers domaines, le reste en compte. */}
+            <span className="mt-2 flex items-center gap-1.5 text-xs">
+              <span className="flex min-w-0 items-center gap-1.5 overflow-hidden">
+                {/* Sur téléphone, un seul domaine : deux s'y tronquent jusqu'à l'illisible. */}
+                {domaines.slice(0, 2).map((d, i) => (
+                  <span key={d} className={`truncate rounded-[4px] bg-sheet-2 px-1.5 py-0.5 text-ink-2 ring-1 ring-inset ring-rule ${i > 0 ? "hidden sm:inline" : ""}`}>{d}</span>
+                ))}
+                {domaines.length > 1 && <span className="shrink-0 text-ink-3 sm:hidden">+{domaines.length - 1}</span>}
+                {domaines.length > 2 && <span className="hidden shrink-0 text-ink-3 sm:inline">+{domaines.length - 2}</span>}
+              </span>
+              <span className="ml-auto inline-flex shrink-0 items-center gap-1 text-ink-3">
                 {jalon.impacts.length ? `${jalon.impacts.length} impact${jalon.impacts.length > 1 ? "s" : ""}` : !pourAssureurs ? "" : publique ? "Analyse en cours" : "Impacts à documenter"}
                 {aRelire > 0 && <span className="font-semibold text-alerte">· {aRelire} à relire</span>}
                 <IconeChevron className={`ml-1 h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${ouvert ? "rotate-90" : ""}`} />
@@ -143,6 +148,45 @@ function Jalon({ jalon, today, ouvert, onToggle, cote, publique, profil }: {
   );
 }
 
+// Le choix principal de la vitrine : la frise se règle sur le profil du visiteur (un seul à la fois).
+function ChoixProfil({ presents, profil, nombre, onChoisir }: {
+  presents: string[]; profil: string | null; nombre: number; onChoisir: (acteur: string) => void;
+}) {
+  const options = Object.keys(PROFILS).filter((p) => presents.includes(p));
+  return (
+    <section aria-labelledby="choix-profil" className="mb-3 rounded-xl bg-prusse-soft p-4 sm:p-5">
+      <h2 id="choix-profil" className="text-lg font-semibold text-prusse-2">Vous êtes</h2>
+      <p className="mt-0.5 max-w-[62ch] text-sm leading-relaxed text-ink-2">
+        La frise ne garde que les échéances qui vous concernent, avec ce qu&apos;il faut faire.
+      </p>
+      <div role="group" aria-labelledby="choix-profil" className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+        {options.map((p) => {
+          const actif = profil === p;
+          return (
+            <button
+              key={p}
+              type="button"
+              aria-pressed={actif}
+              onClick={() => onChoisir(p)}
+              className={`flex min-h-16 flex-col items-start justify-center rounded-lg border px-3 py-2.5 text-left transition-[background-color,border-color,color,transform] duration-150 ease-out motion-safe:active:scale-[0.98] ${
+                actif ? "border-prusse bg-prusse text-prusse-ink" : "border-rule-2 bg-sheet text-ink hover:border-prusse"
+              }`}
+            >
+              <span className="text-sm font-semibold leading-snug">{PROFILS[p].libelle}</span>
+              {PROFILS[p].taille && (
+                <span className={`mt-0.5 text-xs ${actif ? "text-prusse-ink/85" : "text-ink-2"}`}>{PROFILS[p].taille}</span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+      <p aria-live="polite" className="mt-3 min-h-5 text-sm text-ink-2">
+        {profil ? phraseProfil(profil, nombre) : "Aucun profil choisi : toutes les échéances sont affichées."}
+      </p>
+    </section>
+  );
+}
+
 // publique : libellés de la vitrine ; les données sont déjà filtrées par construireFrisePublique.
 export function Frise({ jalons, today, publique = false }: { jalons: JalonFrise[]; today: string; publique?: boolean }) {
   const [ouvert, setOuvert] = useState<string | null>(null);
@@ -153,7 +197,14 @@ export function Frise({ jalons, today, publique = false }: { jalons: JalonFrise[
   const toutesReglementations = useMemo(() => [...new Set(jalons.map((j) => j.reglementation).filter((r): r is string => Boolean(r)))], [jalons]);
   const tousPiliers = useMemo(() => [...new Set(jalons.flatMap((j) => j.piliers))].sort(), [jalons]);
   const tousActeurs = useMemo(() => acteursPresents(jalons), [jalons]);
-  const filtre = reglementations.length > 0 || piliers.length > 0 || acteurs.length > 0;
+  const [plusDeFiltres, setPlusDeFiltres] = useState(false);
+  const secondaires = reglementations.length + piliers.length;
+  const filtre = secondaires > 0 || acteurs.length > 0;
+  function toutAfficher() {
+    setReglementations([]);
+    setPiliers([]);
+    setActeurs([]);
+  }
 
   const visibles = filtrerFrise(jalons, { reglementations, piliers, acteurs });
 
@@ -202,10 +253,38 @@ export function Frise({ jalons, today, publique = false }: { jalons: JalonFrise[
 
   return (
     <div>
-      <div className="mb-10 space-y-2.5">
-        {tousActeurs.length > 0 && (
-          <div className="flex flex-wrap items-center gap-2" role="group" aria-label={publique ? "Vous êtes" : "Filtrer par acteur concerné"}>
-            <span className="mr-1 text-xs font-semibold text-ink-2">{publique ? "Vous êtes" : "Concerne"}</span>
+      {publique && tousActeurs.length > 0 && (
+        <ChoixProfil
+          presents={tousActeurs}
+          profil={acteurs[0] ?? null}
+          nombre={visibles.length}
+          onChoisir={(a) => setActeurs(choisirProfil(acteurs, a))}
+        />
+      )}
+      {publique && (
+        <div className="mb-10 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <button
+            type="button"
+            onClick={() => setPlusDeFiltres((v) => !v)}
+            aria-expanded={plusDeFiltres}
+            aria-controls="filtres-secondaires"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-prusse hover:bg-sheet-2 -ml-2"
+          >
+            <IconeChevron className={`h-4 w-4 transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${plusDeFiltres ? "rotate-90" : ""}`} />
+            Plus de filtres
+            {secondaires > 0 && <span className="rounded-full bg-prusse px-1.5 text-xs text-prusse-ink">{secondaires}</span>}
+          </button>
+          {filtre && (
+            <button type="button" onClick={toutAfficher} className="min-h-10 text-sm font-semibold text-ink-2 underline underline-offset-4 hover:text-ink">
+              Tout afficher
+            </button>
+          )}
+        </div>
+      )}
+      <div id="filtres-secondaires" hidden={publique && !plusDeFiltres} className={`space-y-2.5 ${publique ? "-mt-6 mb-10" : "mb-10"}`}>
+        {!publique && tousActeurs.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrer par acteur concerné">
+            <span className="mr-1 text-xs font-semibold text-ink-2">Concerne</span>
             {tousActeurs.map((a) => (
               <Chip key={a} actif={acteurs.includes(a)} onClick={() => toggle(acteurs, setActeurs, a)} className="bg-prusse text-prusse-ink">{a}</Chip>
             ))}
@@ -223,8 +302,8 @@ export function Frise({ jalons, today, publique = false }: { jalons: JalonFrise[
           {tousPiliers.map((p) => (
             <Chip key={p} actif={piliers.includes(p)} onClick={() => toggle(piliers, setPiliers, p)} className={pilierStyle(p)}>{p}</Chip>
           ))}
-          {filtre && (
-            <button type="button" onClick={() => { setReglementations([]); setPiliers([]); setActeurs([]); }} className="ml-1 text-xs font-semibold text-vermillon underline">Tout afficher</button>
+          {filtre && !publique && (
+            <button type="button" onClick={toutAfficher} className="ml-1 text-xs font-semibold text-vermillon underline">Tout afficher</button>
           )}
         </div>
       </div>

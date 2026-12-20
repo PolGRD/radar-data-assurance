@@ -60,7 +60,7 @@ export default async function ParcoursPage() {
                   {carte.missions.map((m) => (
                     <li key={m.id} className="py-3">
                       <p className="text-sm font-medium text-ink-3">{enteteMission(m)}</p>
-                      <p className="mt-1 leading-relaxed text-ink-2">{m.resume}</p>
+                      <p className="mt-1 max-w-[70ch] leading-relaxed text-ink-2">{m.resume}</p>
                     </li>
                   ))}
                 </ul>
