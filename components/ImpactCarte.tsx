@@ -36,7 +36,7 @@ export function Impact({ impact }: { impact: ImpactLie }) {
       >
         <IconeChevron className={`mt-0.5 h-4 w-4 shrink-0 text-ink-3 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${ouvert ? "rotate-90" : ""}`} />
         <span className="min-w-0 flex-1 text-sm font-medium leading-snug">{impact.intitule}</span>
-        <span className="flex w-full flex-wrap items-center gap-1.5 pl-6 text-[11px] sm:w-auto sm:justify-end sm:pl-0">
+        <span className="flex w-full flex-wrap items-center gap-1.5 pl-6 text-xs sm:w-auto sm:justify-end sm:pl-0">
           {impact.types.map((t) => <TypeImpact key={t} type={t} />)}
           <StatutRelecture statut={impact.statut} />
           {impact.effort && <span className={`font-semibold ${EFFORT_STYLE[impact.effort] ?? ""}`}>Effort {impact.effort.toLowerCase()}</span>}

@@ -1,16 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
 import "./globals.css";
-
-// Grotesque condensée des chiffres et des dates, auto-hébergée (paquet @fontsource, aucun service tiers).
-const barlow = localFont({
-  src: [
-    { path: "../node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-600-normal.woff2", weight: "600" },
-    { path: "../node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2", weight: "700" },
-  ],
-  variable: "--font-barlow",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: { default: "Radar Data Assurance", template: "%s · Radar Data Assurance" },
@@ -27,7 +16,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className={`h-full antialiased ${barlow.variable}`}>
+    <html lang="fr" className="h-full antialiased">
       <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );

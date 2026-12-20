@@ -53,6 +53,8 @@ Vérifiées par le test (norme WCAG AA, 4,5:1 pour le texte courant) :
 Une seule famille : **IBM Plex Sans** (licence libre OFL, Google Fonts, installable sous Windows et macOS).
 
 - Titres : Plex Sans semi-gras (600). Texte : Plex Sans normal (400). Pas d'italique décorative, pas de capitales sur plus de quelques mots.
+- Sur la vitrine, Plex est la seule police chargée, dates et chiffres compris. Le titre de chaque page a une taille unique (composant `TitrePage`) : 36 px sur mobile, 46 px au-delà, bleu de Prusse foncé.
+- Rien sous 12 px.
 - Variantes de la même famille, si besoin : IBM Plex Serif pour un document plus littéraire, IBM Plex Mono pour du code ou des données.
 - Police de secours : **Arial**, pour les fichiers Word et PowerPoint modifiables envoyés à des tiers qui n'auraient pas Plex. Les PDF embarquent la police.
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { barlow } from "@/app/polices";
 import { Feuillet } from "@/components/Feuillet";
 import { ACCUEIL_PRIVE } from "@/lib/acces";
 import { safeNextPath } from "@/lib/auth";
@@ -14,7 +15,7 @@ export default async function ConnexionPage({ searchParams }: PageProps<"/connex
   const next = safeNextPath(typeof params.next === "string" ? params.next : ACCUEIL_PRIVE);
 
   return (
-    <main className="flex flex-1 items-center justify-center bg-prusse p-4">
+    <main className={`${barlow.variable} flex flex-1 items-center justify-center bg-prusse p-4`}>
       <form action="/api/login" method="post" className="flex w-full max-w-md overflow-hidden rounded-xl bg-sheet shadow-[0_24px_48px_-24px_rgb(0_0_0/0.6)]">
         <div className="hidden items-center bg-sheet-2 px-6 sm:flex">
           <Feuillet date={new Date().toISOString().slice(0, 10)} taille="md" />

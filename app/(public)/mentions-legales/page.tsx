@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PROFIL_LINKEDIN } from "@/lib/config";
+import { TitrePage } from "@/components/vitrine/TitrePage";
 
 export const metadata: Metadata = {
   title: "Mentions légales et confidentialité",
@@ -34,7 +35,7 @@ function SousTitre({ children }: { children: React.ReactNode }) {
 export default function MentionsLegalesPage() {
   return (
     <article className="space-y-10">
-      <h1 className="text-[2.25rem] font-semibold leading-tight tracking-[-0.025em] text-titre">Mentions légales et confidentialité</h1>
+      <TitrePage>Mentions légales et confidentialité</TitrePage>
 
       <Bloc titre="Éditeur">
         <p>

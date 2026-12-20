@@ -5,6 +5,7 @@ import { dateArticle } from "@/lib/articles";
 import { sommaire, tempsDeLecture } from "@/lib/lecture";
 import type { ArticleBlog, NoteBlock } from "@/lib/types";
 import { ProgressionLecture, SommaireLateral, SommaireReplie } from "./SommaireArticle";
+import { TitrePage } from "@/components/vitrine/TitrePage";
 
 // En dessous de trois intertitres, un sommaire n'aide pas à s'orienter.
 const SEUIL_SOMMAIRE = 3;
@@ -27,7 +28,7 @@ export function CorpsArticle({ article, contenu, messageVide }: { article: Artic
             {contenu.length > 0 && <p className="text-sm text-ink-3">{minutes} min de lecture</p>}
           </div>
         </div>
-        <h1 className="text-[2.25rem] font-semibold leading-[1.08] tracking-[-0.025em] text-titre text-balance sm:text-[2.875rem]">{article.titre}</h1>
+        <TitrePage>{article.titre}</TitrePage>
         {article.resume && (
           <p className="max-w-[60ch] border-b border-rule pb-8 text-[1.1875rem] leading-relaxed text-ink-2 text-pretty sm:text-[1.3125rem]">{article.resume}</p>
         )}
