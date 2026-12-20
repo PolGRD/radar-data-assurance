@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { CENTRE, cadrage, court, delai, delaisEntree, disposer, domaineDuChoix, enteteMission, enumerer, recit, type Noeud } from "@/lib/carteParcours";
 import type { Carte } from "@/lib/parcours";
 
@@ -32,6 +32,21 @@ export function CarteParcours({ carte }: { carte: Carte }) {
   }, []);
 
   const delais = useMemo(() => delaisEntree(carte, disposition), [carte, disposition]);
+
+  // Quand le panneau est sous la carte (écrans moyens), un choix le ramène dans l'écran : on fait défiler
+  // juste assez pour lire le titre et le début du texte, sans perdre la carte de vue.
+  const panneau = useRef<HTMLDivElement>(null);
+  const premierRendu = useRef(true);
+  useEffect(() => {
+    if (premierRendu.current) { premierRendu.current = false; return; }
+    const el = panneau.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const manque = r.top + Math.min(r.height, 200) - window.innerHeight + 16;
+    if (manque <= 0) return;
+    const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollBy({ top: manque, behavior: reduit ? "auto" : "smooth" });
+  }, [choisi]);
 
   // Ce qui reste allumé : le choix et ses voisins ; pour un terrain, ses compétences et leurs domaines.
   const allumes = new Set<string>([choisi]);
@@ -140,9 +155,11 @@ export function CarteParcours({ carte }: { carte: Carte }) {
   };
 
   return (
-    <div className="relative left-1/2 w-[min(68rem,calc(100vw-2rem))] -translate-x-1/2">
+    // Grand écran : le panneau se place à droite de la carte, pour lire le texte sans quitter la pastille des yeux.
+    <div className="relative left-1/2 w-[min(68rem,calc(100vw-2rem))] -translate-x-1/2 min-[90rem]:grid min-[90rem]:w-[min(96rem,calc(100vw-4rem))] min-[90rem]:grid-cols-[minmax(0,1fr)_22rem] min-[90rem]:items-start min-[90rem]:gap-10">
+      <div>
       {carte.terrains.length > 0 && (
-        <div className="mx-auto flex max-w-[46rem] flex-wrap items-center gap-2">
+        <div className="mx-auto flex max-w-[46rem] flex-wrap items-center gap-2 min-[90rem]:mx-0">
           <span className="mr-1 text-sm text-ink-3">Terrains</span>
           {carte.terrains.map((t) => (
             <button
@@ -188,9 +205,10 @@ export function CarteParcours({ carte }: { carte: Carte }) {
           {[...noeuds.values()].map(dessinerNoeud)}
         </g>
       </svg>
+      </div>
 
-      <div className="mx-auto mt-4 grid max-w-[46rem] gap-x-8 gap-y-4 border-t border-rule pt-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <div aria-live="polite">
+      <div className="mx-auto mt-4 grid max-w-[46rem] gap-x-8 gap-y-4 border-t border-rule pt-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] min-[90rem]:sticky min-[90rem]:top-6 min-[90rem]:mx-0 min-[90rem]:mt-14 min-[90rem]:grid-cols-1 min-[90rem]:border-t-0 min-[90rem]:border-l min-[90rem]:pt-0 min-[90rem]:pl-8">
+        <div aria-live="polite" ref={panneau}>
           <h2 className="text-xl font-semibold text-prusse dark:text-ink">{texte.titre}</h2>
           {texte.description && <p className="mt-2 leading-relaxed text-ink">{texte.description}</p>}
           <p className={texte.description ? "mt-2 text-sm text-ink-3" : "mt-2 text-ink-2"}>{texte.texte}</p>
@@ -218,7 +236,7 @@ export function CarteParcours({ carte }: { carte: Carte }) {
         )}
 
         {texte.missions.length > 0 && (
-          <section aria-label={`Missions : ${texte.titre}`} className="md:col-span-2">
+          <section aria-label={`Missions : ${texte.titre}`} className="md:col-span-2 min-[90rem]:col-span-1">
             <h3 className="text-sm font-semibold text-ink-3">{texte.missions.length > 1 ? `${texte.missions.length} missions` : "Une mission"}</h3>
             <ul className="mt-1 divide-y divide-rule">
               {texte.missions.map((m) => (
@@ -235,7 +253,7 @@ export function CarteParcours({ carte }: { carte: Carte }) {
         )}
 
         {texte.preuves.length > 0 && (
-          <section aria-label={`Certifications et formations : ${texte.titre}`} className="md:col-span-2">
+          <section aria-label={`Certifications et formations : ${texte.titre}`} className="md:col-span-2 min-[90rem]:col-span-1">
             <h3 className="text-sm font-semibold text-ink-3">Certifications et formations</h3>
             <ul className="mt-1 space-y-1.5">
               {texte.preuves.map((p) => (
@@ -256,7 +274,7 @@ export function CarteParcours({ carte }: { carte: Carte }) {
         )}
 
         {texte.articles.length > 0 && (
-          <section aria-label={`Articles : ${texte.titre}`} className="md:col-span-2">
+          <section aria-label={`Articles : ${texte.titre}`} className="md:col-span-2 min-[90rem]:col-span-1">
             <h3 className="text-sm font-semibold text-ink-3">À lire sur le blog</h3>
             <ul className="mt-1 space-y-1">
               {texte.articles.map((a) => (
