@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CorpsArticle } from "@/components/blog/CorpsArticle";
+import { DonneesStructurees } from "@/components/blog/DonneesStructurees";
 import { IconeRetour } from "@/components/Icones";
 import { articlesPublies, dateArticle } from "@/lib/articles";
+import { articleJsonLd } from "@/lib/referencement";
 import { getArticlesVitrine, getContenuPageVitrine } from "@/lib/vitrine";
 
 export const revalidate = 3600;
@@ -41,6 +43,7 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[adresse]
 
   return (
     <article className="space-y-8">
+      <DonneesStructurees donnees={articleJsonLd(article)} />
       <Link href="/blog" className="inline-flex items-center gap-1 text-sm font-medium text-prusse hover:underline dark:text-ink">
         <IconeRetour className="h-4 w-4" />Tous les articles
       </Link>

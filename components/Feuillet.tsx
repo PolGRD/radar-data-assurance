@@ -23,10 +23,10 @@ export function Feuillet({ date, taille = "md", ton = "avenir", className = "" }
   return (
     <time
       dateTime={date.slice(0, 10)}
-      aria-label={complet}
       title={complet}
       className={`inline-flex shrink-0 flex-col self-start overflow-hidden rounded-[5px] border border-rule-2 bg-sheet text-center shadow-[0_1px_3px_-1px_rgb(20_32_58/0.25)] ${t.boite} ${ton === "passe" ? "opacity-75" : ""} ${className}`}
     >
+      <span className="sr-only">{complet}</span>
       <span aria-hidden="true" className={`font-chiffres font-semibold uppercase tracking-wide ${t.bande} ${TONS[ton]}`}>
         {taille === "lg" ? `${f.moisLong} ${f.annee}` : f.mois.replace(".", "")}
       </span>
