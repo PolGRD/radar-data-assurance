@@ -13,7 +13,7 @@ function carteEssai(): Carte {
     ["Soft skill", [["Prise de parole en public", 3], ["Travail en équipe", 3]]],
     ["Langue", [["Anglais", 3]]],
   ];
-  const competences = domaines.flatMap(([domaine, cs]) => cs.map(([nom, niveau]) => ({ id: `c-${nom}`, nom, domaine, niveau, description: null })));
+  const competences = domaines.flatMap(([domaine, cs]) => cs.map(([nom, niveau]) => ({ id: `c-${nom}`, nom, domaine, niveau, description: null, preuves: [] })));
   return {
     domaines: domaines.map(([nom, cs]) => ({ nom, competenceIds: cs.map(([n]) => `c-${n}`) })),
     competences,
@@ -72,7 +72,7 @@ describe("disposer (géométrie de la carte)", () => {
   });
 
   it("supporte une carte d'un seul domaine", () => {
-    const seule: Carte = { domaines: [{ nom: "Outil", competenceIds: ["a"] }], competences: [{ id: "a", nom: "KNIME", domaine: "Outil", niveau: 4, description: null }], terrains: [], missions: [], articles: [] };
+    const seule: Carte = { domaines: [{ nom: "Outil", competenceIds: ["a"] }], competences: [{ id: "a", nom: "KNIME", domaine: "Outil", niveau: 4, description: null, preuves: [] }], terrains: [], missions: [], articles: [] };
     expect(disposer(seule).noeuds.size).toBe(3);
   });
 });
@@ -130,7 +130,7 @@ describe("recit (texte du panneau)", () => {
   it("une compétence sans terrain n'invente rien", () => {
     const r = recit(carte, "c-Anglais");
     expect(r.texte).toBe("Langue, niveau confirmé.");
-    expect([r.description, r.missions, r.articles]).toEqual([null, [], []]);
+    expect([r.description, r.missions, r.articles, r.preuves]).toEqual([null, [], [], []]);
   });
 
   it("pour une compétence, ajoute sa description, les missions qui l'ont mobilisée et les articles qui en parlent", () => {
@@ -139,6 +139,13 @@ describe("recit (texte du panneau)", () => {
     expect(r.description).toBe("Des contrôles utiles.");
     expect(r.missions.map((m) => m.id)).toEqual(["m-prevoyance", "m-mdm"]);
     expect(recit(carte, "c-Gouvernance des données").articles).toEqual([{ titre: "Le lineage du travail", adresse: "le-lineage-du-travail", competenceIds: ["c-Gouvernance des données"] }]);
+  });
+
+  it("pour une compétence, reprend ses preuves ; ailleurs, aucune", () => {
+    const preuve = { libelle: "PSPO I (Scrum.org, déc. 2022)", lien: "https://www.credly.com/badges/abc" };
+    const avecPreuve = { ...carte, competences: carte.competences.map((c) => (c.nom === "Gestion de projet" ? { ...c, preuves: [preuve] } : c)) };
+    expect(recit(avecPreuve, "c-Gestion de projet").preuves).toEqual([preuve]);
+    expect(recit(avecPreuve, "domaine:Méthode").preuves).toEqual([]);
   });
 
   it("pour un terrain, liste ses missions ; pour un domaine ou la vue d'ensemble, aucune", () => {
@@ -168,7 +175,7 @@ describe("resumeCarte (aperçu de l'accueil)", () => {
   });
 
   it("accorde au singulier et se passe des terrains s'il n'y en a pas", () => {
-    const carte = { domaines: [{ nom: "Langue", competenceIds: ["c"] }], competences: [{ id: "c", nom: "Anglais", domaine: "Langue", niveau: 3, description: null }], terrains: [], missions: [], articles: [] };
+    const carte = { domaines: [{ nom: "Langue", competenceIds: ["c"] }], competences: [{ id: "c", nom: "Anglais", domaine: "Langue", niveau: 3, description: null, preuves: [] }], terrains: [], missions: [], articles: [] };
     expect(resumeCarte(carte)).toBe("1 compétence en 1 domaine.");
   });
 });

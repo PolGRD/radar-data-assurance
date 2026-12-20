@@ -234,6 +234,27 @@ export function CarteParcours({ carte }: { carte: Carte }) {
           </section>
         )}
 
+        {texte.preuves.length > 0 && (
+          <section aria-label={`Certifications et formations : ${texte.titre}`} className="md:col-span-2">
+            <h3 className="text-sm font-semibold text-ink-3">Certifications et formations</h3>
+            <ul className="mt-1 space-y-1.5">
+              {texte.preuves.map((p) => (
+                <li key={p.libelle} className="text-ink-2">
+                  {p.libelle}
+                  {p.lien && (
+                    <>
+                      {" · "}
+                      <a href={p.lien} rel="noopener noreferrer" className="inline-block py-1 font-medium text-prusse underline underline-offset-4 dark:text-ink">
+                        Voir le badge
+                      </a>
+                    </>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         {texte.articles.length > 0 && (
           <section aria-label={`Articles : ${texte.titre}`} className="md:col-span-2">
             <h3 className="text-sm font-semibold text-ink-3">À lire sur le blog</h3>

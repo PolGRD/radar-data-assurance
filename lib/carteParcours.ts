@@ -1,6 +1,6 @@
 // Géométrie et textes de la carte du parcours (page publique /parcours). Logique pure, testée à part de l'affichage :
 // le composant components/vitrine/CarteParcours.tsx ne fait que dessiner ce qui est calculé ici.
-import type { ArticleCarte, Carte, MissionCarte } from "./parcours";
+import type { ArticleCarte, Carte, MissionCarte, Preuve } from "./parcours";
 
 export const CENTRE = "centre";
 export type Ancre = "start" | "end" | "middle";
@@ -161,6 +161,7 @@ export type Recit = {
   description: string | null; // texte validé par Paul, pour une compétence
   missions: MissionCarte[];
   articles: ArticleCarte[];
+  preuves: Preuve[]; // certifications et formations, pour une compétence
 };
 
 // « Assurance · grand groupe · 15 mois » ; le client nommable remplace son type.
@@ -176,7 +177,7 @@ export function recit(carte: Carte, choix: string): Recit {
   const surTerrains = (ts: typeof carte.terrains, accordFeminin: number) =>
     ts.length ? ` ${accordFeminin > 1 ? "Exercées" : "Exercée"} sur ${pluriel(ts.length, "terrain")} : ${enumerer(ts.map((t) => minuscule(t.nom)))}.` : "";
 
-  const rien = { description: null, missions: [], articles: [] };
+  const rien = { description: null, missions: [], articles: [], preuves: [] };
   const terrain = carte.terrains.find((t) => t.id === choix);
   if (terrain) {
     const types = terrain.typesClient.map((t) => TYPES_CLIENT[t]?.[terrain.missions > 1 ? 1 : 0] ?? minuscule(t));
@@ -215,6 +216,7 @@ export function recit(carte: Carte, choix: string): Recit {
       description: c.description,
       missions: carte.missions.filter((m) => m.competenceIds.includes(c.id)),
       articles: carte.articles.filter((a) => a.competenceIds.includes(c.id)),
+      preuves: c.preuves,
     };
   }
 

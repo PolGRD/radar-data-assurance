@@ -368,4 +368,4 @@ export const getCarteParcours = cached(async (): Promise<Carte | null> => {
     ]);
     return construireCarte(competences, missions);
   });
-}, "carte-parcours-v2"); // v2 : résumés de mission, descriptions, client nommable
+}, "carte-parcours-v3"); // v3 : preuves des compétences

@@ -1,6 +1,6 @@
 import type { PageObjectResponse } from "@notionhq/client";
 import { describe, expect, it } from "vitest";
-import { competencePublique, construireCarte, missionPublique, relierArticles } from "./parcours";
+import { competencePublique, construireCarte, lirePreuves, missionPublique, relierArticles } from "./parcours";
 
 // Pages Notion factices, au format de l'API : chaque test ne précise que ce qui compte pour lui.
 type Valeur = string | number | string[] | null;
@@ -21,7 +21,15 @@ function page(id: string, props: Record<string, [keyof typeof PROPRIETES, Valeur
 function competence(
   id: string,
   nom: string,
-  champs: { categorie?: string; niveau?: string | null; miseEnAvant?: string | null; description?: string; validee?: boolean } = {},
+  champs: {
+    categorie?: string;
+    niveau?: string | null;
+    miseEnAvant?: string | null;
+    description?: string;
+    validee?: boolean;
+    preuves?: string;
+    preuvesValidees?: boolean;
+  } = {},
 ) {
   return page(id, {
     "Description publique": ["texte", champs.description ?? "SECRET description non validée"],
@@ -31,7 +39,8 @@ function competence(
     "Niveau": ["choix", champs.niveau === undefined ? "Expert" : champs.niveau],
     "Mise en avant AO": ["choix", champs.miseEnAvant === undefined ? "Cœur d'offre" : champs.miseEnAvant],
     "Commentaire": ["texte", "SECRET commentaire"],
-    "Preuves": ["texte", "SECRET preuves"],
+    "Preuves": ["texte", champs.preuves ?? "SECRET preuves"],
+    "Preuves validées": ["case", champs.preuvesValidees ? "oui" : "non"],
     "Mots-clés": ["texte", "SECRET mots-clés"],
   });
 }
@@ -70,7 +79,7 @@ function mission(id: string, champs: ChampsMission = {}) {
 describe("competencePublique (lecture d'une compétence)", () => {
   it("ne garde que le nom, la catégorie et le niveau", () => {
     expect(competencePublique(competence("c1", "Gouvernance des données"))).toEqual({
-      id: "c1", nom: "Gouvernance des données", domaine: "Expertise data", niveau: 4, description: null,
+      id: "c1", nom: "Gouvernance des données", domaine: "Expertise data", niveau: 4, description: null, preuves: [],
     });
   });
 
@@ -90,6 +99,26 @@ describe("competencePublique (lecture d'une compétence)", () => {
   it("traduit le niveau en rang, du plus faible au plus fort", () => {
     const rang = (niveau: string | null) => competencePublique(competence("c", "X", { niveau }))?.niveau;
     expect([rang("Notions"), rang("Opérationnel"), rang("Confirmé"), rang("Expert"), rang(null)]).toEqual([1, 2, 3, 4, 1]);
+  });
+});
+
+describe("preuves d'une compétence (certifications, formations)", () => {
+  it("ne publie les preuves que si elles sont validées", () => {
+    const preuves = "PSPO I (Scrum.org, déc. 2022)";
+    expect(competencePublique(competence("c1", "Scrum", { preuves, preuvesValidees: true }))?.preuves).toEqual([{ libelle: preuves, lien: null }]);
+    expect(competencePublique(competence("c1", "Scrum", { preuves }))?.preuves).toEqual([]);
+  });
+
+  it("lit une preuve par ligne, avec son lien éventuel en fin de ligne", () => {
+    expect(lirePreuves("PSPO I (Scrum.org, déc. 2022) : https://www.credly.com/badges/abc/public_url\n\n  Concevez des architectures Big Data (OpenClassrooms, oct. 2020)  ")).toEqual([
+      { libelle: "PSPO I (Scrum.org, déc. 2022)", lien: "https://www.credly.com/badges/abc/public_url" },
+      { libelle: "Concevez des architectures Big Data (OpenClassrooms, oct. 2020)", lien: null },
+    ]);
+  });
+
+  it("ne garde que les liens https et laisse le reste dans l'intitulé", () => {
+    expect(lirePreuves("Badge : javascript:alert(1)")).toEqual([{ libelle: "Badge : javascript:alert(1)", lien: null }]);
+    expect(lirePreuves("Badge : http://exemple.fr")).toEqual([{ libelle: "Badge : http://exemple.fr", lien: null }]);
   });
 });
 

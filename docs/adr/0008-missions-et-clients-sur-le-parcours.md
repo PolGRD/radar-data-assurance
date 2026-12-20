@@ -11,6 +11,7 @@ La carte du Parcours ne donnait, pour une compétence, que son domaine et son ni
 - Les textes publics sont rédigés à part, dans des champs dédiés : « Résumé public » sur une mission, « Description publique » sur une compétence. Ils ne sortent que si la case « Résumé validé » ou « Description validée » est cochée. Une mission n'apparaît dans le panneau que si son résumé est validé ; sa durée sort avec elle.
 - Un client n'est nommé que sous double verrou : Citabilité « Nommable » **et** champ « Client public » rempli. Le nom affiché est celui de ce champ, jamais le titre de la mission.
 - Le filet des termes sensibles (ADR 0006) s'applique toujours après. Pour qu'un client nommé s'affiche, Paul retire aussi son nom de `TERMES_SENSIBLES` : trois gestes volontaires au total.
+- Les preuves d'une compétence (certifications, formations) sortent de la même façon, case « Preuves validées » cochée. Format : une preuve par ligne, « Intitulé (Organisme, date) », suivie si besoin de « : lien ». Seul un lien https devient cliquable.
 - Les articles publiés se rattachent aux compétences par une relation « Compétences » dans la base Articles. Seuls le titre et l'adresse d'un article « Publié » à date passée sont repris.
 - Les brouillons de résumés et de descriptions peuvent être rédigés par Claude à partir des notes privées ; ils restent invisibles tant que Paul n'a pas coché la validation.
 
