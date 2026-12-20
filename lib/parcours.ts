@@ -1,11 +1,12 @@
 // Carte du parcours (page publique /parcours), tirée du second cerveau Notion : bases Compétences et Références de mission.
 // Liste blanche (ADR 0004) : seuls les champs lus ici peuvent sortir. Titres de mission, périodes, cadre, rôle,
-// pitch, résultats, livrables, commentaires, preuves et mots-clés ne sont jamais lus, car ils peuvent nommer
+// pitch, résultats, livrables, commentaires et mots-clés ne sont jamais lus, car ils peuvent nommer
 // un employeur ou un client. Les textes rédigés pour le public (résumé de mission, description de compétence)
 // ne sortent que cochés « validé » ; un client n'est nommé que sous double verrou (ADR 0008).
 import type { PageObjectResponse } from "@notionhq/client";
 
-export type CompetencePublique = { id: string; nom: string; domaine: string; niveau: number; description: string | null };
+export type Preuve = { libelle: string; lien: string | null };
+export type CompetencePublique = { id: string; nom: string; domaine: string; niveau: number; description: string | null; preuves: Preuve[] };
 export type MissionPublique = {
   id: string;
   secteur: string;
@@ -71,6 +72,19 @@ function texteValide(props: Props, champ: string, validation: string): string | 
   return (coche(props, validation) && texte(props, champ)) || null;
 }
 
+// Une preuve par ligne : « Intitulé (Organisme, date) », suivie si besoin de « : https://… ».
+// Seul un lien https en fin de ligne devient cliquable ; tout autre texte reste dans l'intitulé.
+export function lirePreuves(texte: string): Preuve[] {
+  return texte
+    .split("\n")
+    .map((ligne) => ligne.trim())
+    .filter(Boolean)
+    .map((ligne) => {
+      const lien = ligne.match(/^(.*?)\s*:\s*(https:\/\/\S+)$/);
+      return lien ? { libelle: lien[1], lien: lien[2] } : { libelle: ligne, lien: null };
+    });
+}
+
 function relation(props: Props, nom: string): string[] {
   const p = props[nom];
   return p?.type === "relation" ? p.relation.map((r) => r.id) : [];
@@ -86,6 +100,7 @@ export function competencePublique(page: PageObjectResponse): CompetencePublique
     domaine: choix(p, "Catégorie") ?? "Autre",
     niveau: Math.max(1, NIVEAUX.indexOf(choix(p, "Niveau") ?? "") + 1),
     description: texteValide(p, "Description publique", "Description validée"),
+    preuves: lirePreuves(texteValide(p, "Preuves", "Preuves validées") ?? ""),
   };
 }
 

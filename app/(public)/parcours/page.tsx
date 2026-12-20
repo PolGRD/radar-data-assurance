@@ -18,6 +18,8 @@ export const metadata: Metadata = {
 export default async function ParcoursPage() {
   const carte = await getCarteParcoursVitrine();
   const nom = (id: string) => carte?.competences.find((c) => c.id === id)?.nom ?? "";
+  // Une même formation peut valoir pour plusieurs compétences : elle n'apparaît qu'une fois dans la liste.
+  const preuves = [...new Map((carte?.competences ?? []).flatMap((c) => c.preuves).map((p) => [p.libelle, p])).values()];
 
   return (
     <>
@@ -59,6 +61,26 @@ export default async function ParcoursPage() {
                     <li key={m.id} className="py-3">
                       <p className="text-sm font-medium text-ink-3">{enteteMission(m)}</p>
                       <p className="mt-1 leading-relaxed text-ink-2">{m.resume}</p>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {preuves.length > 0 && (
+              <>
+                <h3 className="mt-8 mb-1 font-semibold text-prusse dark:text-ink">Certifications et formations</h3>
+                <ul className="list-disc space-y-0.5 pl-5 text-ink-2">
+                  {preuves.map((p) => (
+                    <li key={p.libelle}>
+                      {p.libelle}
+                      {p.lien && (
+                        <>
+                          {" · "}
+                          <a href={p.lien} rel="noopener noreferrer" className="font-medium text-prusse underline underline-offset-4 dark:text-ink">
+                            Voir le badge
+                          </a>
+                        </>
+                      )}
                     </li>
                   ))}
                 </ul>
