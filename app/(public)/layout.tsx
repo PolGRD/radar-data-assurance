@@ -33,6 +33,7 @@ export default async function PublicLayout({ children }: { children: React.React
   const liens = [{ href: "/blog", label: "Articles" }, { href: "/parcours", label: "Parcours" }, { href: "/calendrier-reglementaire", label: "Réglementation" }, ...(aPropos ? [{ href: "/a-propos", label: "À propos" }] : [])];
   return (
     <div className={`${plex.variable} flex flex-1 flex-col bg-sheet font-marque`}>
+      <a href="#contenu" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-sheet focus:px-3 focus:py-2 focus:text-ink focus:shadow-lg">Aller au contenu</a>
       <header className="bg-prusse text-prusse-ink">
         <nav className="mx-auto flex max-w-3xl flex-wrap items-end justify-between gap-x-6 px-4 pt-2" aria-label="Navigation de la vitrine">
           <Link href="/" className="flex items-center gap-2.5 self-center py-2 text-white">
@@ -43,10 +44,11 @@ export default async function PublicLayout({ children }: { children: React.React
           <NavPublique liens={liens} />
         </nav>
       </header>
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4 pt-10 pb-16">{children}</main>
+      <main id="contenu" tabIndex={-1} className="mx-auto w-full max-w-3xl flex-1 px-4 pt-10 pb-16 focus:outline-none">{children}</main>
       <footer className="border-t border-rule">
         <div className="mx-auto flex max-w-3xl flex-wrap gap-x-5 gap-y-2 px-4 py-6 text-sm text-ink-3">
           <Link href="/mentions-legales" className="hover:text-ink hover:underline">Mentions légales</Link>
+          <Link href="/mentions-legales#donnees-personnelles" className="hover:text-ink hover:underline">Confidentialité et cookies</Link>
           <a href="/blog/rss.xml" className="hover:text-ink hover:underline">Flux RSS</a>
           <span>Site personnel, sans publicité ni traceur.</span>
           <Link href={ACCUEIL_PRIVE} className="ml-auto hover:text-ink hover:underline">Connexion</Link>

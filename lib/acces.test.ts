@@ -3,7 +3,7 @@ import { ACCUEIL_PRIVE, estIndexable, estPublic } from "./acces";
 
 describe("estPublic (pages visibles sans mot de passe)", () => {
   it("ouvre l'accueil de la vitrine, le blog, ses articles et son flux, la page À propos, les mentions légales, le plan du site, le monogramme et le parcours", () => {
-    for (const chemin of ["/", "/blog", "/blog/", "/blog/ai-act-assurance", "/blog/rss.xml", "/a-propos", "/mentions-legales", "/sitemap.xml", "/monogramme-pg.svg", "/parcours", "/calendrier-reglementaire"]) {
+    for (const chemin of ["/", "/blog", "/blog/", "/blog/ai-act-assurance", "/blog/rss.xml", "/a-propos", "/mentions-legales", "/sitemap.xml", "/monogramme-pg.svg", "/parcours", "/calendrier-reglementaire", "/llms.txt"]) {
       expect(estPublic(chemin), chemin).toBe(true);
     }
   });

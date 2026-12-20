@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { articlesPublies, dateArticle } from "@/lib/articles";
+import { DonneesStructurees } from "@/components/blog/DonneesStructurees";
+import { PROFIL_LINKEDIN } from "@/lib/config";
 import { formatDate } from "@/lib/format";
+import { personneJsonLd } from "@/lib/referencement";
 import { getArticlesVitrine } from "@/lib/vitrine";
 
 export const revalidate = 3600;
@@ -25,6 +28,7 @@ export default async function AccueilPage() {
 
   return (
     <>
+      <DonneesStructurees donnees={personneJsonLd(PROFIL_LINKEDIN)} />
       <section className="mb-14">
         <h1 className="text-[2.5rem] font-semibold leading-[1.05] tracking-[-0.02em] text-prusse dark:text-ink">Paul Girardeau</h1>
         <p className="mt-3 text-xl font-medium text-ink">{ACCROCHE}</p>
