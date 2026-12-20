@@ -7,6 +7,7 @@
    Un article qui ne correspond à aucun pilier n'est pas créé, sauf si la source est cochée « Tout garder ».
 3. Met à jour « Dernière collecte » et « Erreurs consécutives » de chaque source.
 4. Péremption : met à la corbeille les articles « À trier » jamais triés et les « Écarté » anciens.
+5. Échéances : statuts du jour et surveillance EUR-Lex de la frise (voir echeances.py).
 
 Usage : python collecteur/collecte.py [--simulation]
 Avec --simulation, rien n'est écrit dans Notion : le script affiche ce qu'il ferait.
@@ -19,6 +20,7 @@ import os
 import sys
 from datetime import date, datetime, timedelta, timezone
 
+import echeances
 import notion as n
 from classement import Classeur
 from flux import decouvrir_flux, lire_flux, normaliser_url, telecharger
@@ -199,6 +201,12 @@ def main() -> int:
     api = n.Notion(token)
     sources = api.interroger(SOURCES)
     decouvrir(api, sources, args.simulation, log)
+    # Avant la collecte : une limite de blocs atteinte pendant la collecte ne doit pas bloquer la frise.
+    try:
+        echeances.mettre_a_jour(api, args.simulation, log, date.today())
+    except Exception as exc:  # la collecte RSS passe même si la frise n'a pas pu être mise à jour
+        log(f"**Échéances non mises à jour** ({exc.__class__.__name__}: {str(exc)[:200]})")
+        log()
     # La péremption passe avant la collecte : elle libère de la place dans Notion au lieu d'en prendre.
     perimer(api, args.simulation, log)
     try:

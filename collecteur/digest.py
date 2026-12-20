@@ -61,6 +61,13 @@ class Echeance:
 
 
 @dataclass
+class AlerteEcheance:
+    slug: str      # vide pour une échéance sans date, absente de la frise
+    intitule: str
+    texte: str     # champ « Alerte » rempli par la surveillance EUR-Lex (echeances.py)
+
+
+@dataclass
 class Donnees:
     articles: list[Article]          # retenus ou lus, modifiés dans les 7 derniers jours
     a_trier: int
@@ -68,6 +75,7 @@ class Donnees:
     sources_en_erreur: list[str]
     a_analyser: list[Article]        # retenus ou lus dont l'analyse d'impact est vide ou « À faire »
     impacts_a_relire: int
+    alertes: list[AlerteEcheance]    # échéances dont un texte européen a été modifié ou adopté
 
 
 @dataclass
@@ -117,13 +125,15 @@ def lire(api: n.Notion, maintenant: datetime) -> Donnees:
 
     # Ancres calculées dans le même ordre que le site (par date), pour départager deux intitulés identiques.
     pages_echeances = sorted(api.interroger(ECHEANCES), key=lambda p: (_date(p, "Date") is None, _date(p, "Date") or date.min))
-    echeances, vues = [], set()
+    echeances, alertes, vues = [], [], set()
     for p in pages_echeances:
         intitule = n.lire_texte(p, "Intitulé") or "Sans titre"
         slug = ancre(intitule) or p["id"]
         if slug in vues:
             slug = f"{slug}-{p['id'][:6]}"
         vues.add(slug)
+        if alerte := n.lire_texte(p, "Alerte"):
+            alertes.append(AlerteEcheance(slug if _date(p, "Date") else "", intitule, alerte))
         if jour := _date(p, "Date"):
             echeances.append(Echeance(slug, intitule, jour, n.lire_select(p, "Réglementation"), n.lire_select(p, "Statut")))
 
@@ -139,6 +149,7 @@ def lire(api: n.Notion, maintenant: datetime) -> Donnees:
         sources_en_erreur=sources,
         a_analyser=[a for a in map(_article, visibles) if a.analyse in ("", "À faire")],
         impacts_a_relire=len(impacts),
+        alertes=alertes,
     )
 
 
@@ -177,7 +188,9 @@ def composer(d: Donnees, aujourdhui: date) -> Message:
              " · ".join(x for x in (e.reglementation, e.statut if e.statut != "À venir" else "") if x))
             for e in proches]))
 
-    rappels = [(_pluriel(d.a_trier, "article", "à trier"), f"{SITE}/", "")] if d.a_trier else []
+    rappels = [(f"Échéance à vérifier : {a.intitule}", f"{SITE}/calendrier" + (f"#{a.slug}" if a.slug else ""), a.texte)
+               for a in d.alertes]
+    rappels += [(_pluriel(d.a_trier, "article", "à trier"), f"{SITE}/", "")] if d.a_trier else []
     rappels += [(f"Source en erreur depuis {SEUIL_ERREURS} jours ou plus : {s}", "", "") for s in d.sources_en_erreur]
     if d.impacts_a_relire:
         rappels.append((_pluriel(d.impacts_a_relire, "impact", "à relire"), f"{SITE}/calendrier", ""))

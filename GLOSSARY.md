@@ -29,5 +29,5 @@ La page de la vitrine (`/parcours`) qui présente le profil professionnel sous f
 _Éviter_ : CV, à propos
 
 **Calendrier réglementaire** :
-La frise publique des échéances (`/calendrier-reglementaire`), avec les seuls impacts « Validé ». Le **calendrier** tout court désigne la frise privée (`/calendrier`), qui ajoute règles de gestion et veille.
+La frise publique des échéances (`/calendrier-reglementaire`), avec les seuls impacts « Validé ». Le **calendrier** tout court désigne la frise privée (`/calendrier`), qui ajoute règles de gestion et veille. Une **alerte** signale qu'un acte européen a modifié ou adopté le texte d'une échéance : elle la passe « À vérifier » jusqu'à ce que Paul corrige la date (ADR 0009).
 _Éviter_ : agenda, roadmap

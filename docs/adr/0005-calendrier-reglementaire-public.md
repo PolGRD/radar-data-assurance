@@ -17,4 +17,4 @@ La frise privée `/calendrier` relie quatre bases : Échéances, Impacts data, R
 
 - Paul publie un impact en le passant à « Validé » dans Notion, sans toucher au code. Tant qu'aucun impact n'est validé, la page montre les échéances seules.
 - Le texte « Impact assurance » d'une échéance est public dès qu'elle existe : il s'écrit comme un texte de la vitrine, sans nom de client ni note de travail.
-- Les échéances restent tenues à la main dans Notion ; la revue hebdomadaire du dimanche propose les mises à jour, Paul les valide.
+- ~~Les échéances restent tenues à la main dans Notion.~~ Remplacé par l'ADR 0009 : statuts et alertes EUR-Lex tenus par le collecteur, dates saisies par Paul.
