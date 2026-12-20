@@ -3,7 +3,7 @@ import localFont from "next/font/local";
 import Link from "next/link";
 import { NavPublique } from "@/components/blog/NavPublique";
 import { ACCUEIL_PRIVE } from "@/lib/acces";
-import { PAGE_A_PROPOS, SITE_URL } from "@/lib/config";
+import { PAGE_A_PROPOS, PROFIL_LINKEDIN, SITE_URL } from "@/lib/config";
 import { getContenuPageVitrine } from "@/lib/vitrine";
 
 // Typographie de la marque (CHARTE.md), auto-hébergée (paquet @fontsource, aucun service tiers).
@@ -51,6 +51,7 @@ export default async function PublicLayout({ children }: { children: React.React
           <Link href="/mentions-legales" className="inline-block py-1.5 hover:text-ink hover:underline">Mentions légales</Link>
           <Link href="/mentions-legales#donnees-personnelles" className="inline-block py-1.5 hover:text-ink hover:underline">Confidentialité et cookies</Link>
           <a href="/blog/rss.xml" className="inline-block py-1.5 hover:text-ink hover:underline">Flux RSS</a>
+          {PROFIL_LINKEDIN && <a href={PROFIL_LINKEDIN} rel="me" className="inline-block py-1.5 hover:text-ink hover:underline">LinkedIn</a>}
           <span>Site personnel, sans publicité ni traceur.</span>
           <Link href={ACCUEIL_PRIVE} className="ml-auto inline-block py-1.5 hover:text-ink hover:underline">Connexion</Link>
         </div>
