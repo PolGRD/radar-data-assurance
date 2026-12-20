@@ -73,6 +73,8 @@ Choix provisoire, à confirmer sur les premières maquettes : changer de police 
 - Les clichés du conseil : bleu marine générique, photos d'illustration de poignées de main ou de réunions.
 - Les effets : ombres portées marquées, flous, animations gratuites, émojis dans les titres.
 
+Le mouvement est permis quand il explique quelque chose : la carte du Parcours se déploie du centre vers les domaines puis les compétences, et un terrain trace son chemin. Un seul moment animé par page, aucun si le visiteur a réduit les animations.
+
 ## Déclinaisons
 
 | Support | État |
