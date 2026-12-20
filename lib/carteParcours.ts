@@ -98,6 +98,19 @@ export function disposer(carte: Carte): Disposition {
 }
 
 // Domaine à mettre au premier plan pour un choix : le domaine lui-même, ou celui d'une compétence.
+// Délais d'entrée à pas décroissants : la vague accélère au lieu d'avancer au métronome.
+export const delai = (i: number, n: number, debut: number, duree: number) => Math.round(debut + duree * (1 - (1 - (n < 2 ? 0 : i / (n - 1))) ** 2));
+
+// Délais d'entrée de chaque nœud (ms) : domaines de 100 à 380, compétences de 380 à 640, chacun partant de son parent.
+export function delaisEntree(carte: Carte, disposition: Disposition): Map<string, number> {
+  const d = new Map<string, number>();
+  const domaines = [...disposition.noeuds.values()].filter((n) => n.type === "domaine").sort((a, b) => a.rang - b.rang);
+  domaines.forEach((n, i) => d.set(n.id, delai(i, domaines.length, 100, 280)));
+  const comps = carte.domaines.flatMap((x) => x.competenceIds).filter((id) => disposition.noeuds.has(id));
+  comps.forEach((id, i) => d.set(id, delai(i, comps.length, 380, 260)));
+  return d;
+}
+
 export function domaineDuChoix(disposition: Disposition, choix: string): string | null {
   const n = disposition.noeuds.get(choix);
   if (n?.type === "domaine") return n.id;
@@ -190,4 +203,11 @@ export function recit(carte: Carte, choix: string): Recit {
       surTerrains(carte.terrains, n),
     liens: carte.domaines.map((d) => `domaine:${d.nom}`),
   };
+}
+
+// Une phrase pour l'aperçu de la carte sur l'accueil.
+export function resumeCarte(carte: Carte): string {
+  const n = carte.competences.length;
+  const t = carte.terrains.length;
+  return `${pluriel(n, "compétence")} en ${pluriel(carte.domaines.length, "domaine")}${t ? `, ${accord(n, "exercée")} sur ${pluriel(t, "terrain")}` : ""}.`;
 }
