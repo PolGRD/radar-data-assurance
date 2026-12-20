@@ -84,6 +84,12 @@ export function construireFrisePublique(echeances: Echeance[], impacts: ImpactDa
       branches: i.branches,
       types: i.types,
       effort: i.effort,
+      acteurs: i.acteurs,
+      outils: i.outils,
+      quiEstConcerne: i.quiEstConcerne,
+      aFaire: i.aFaire,
+      aDemander: i.aDemander,
+      risque: i.risque,
       statut: null,
       echeanceIds: [],
       veilleIds: [],
@@ -116,4 +122,25 @@ export function filtrerFrise<J extends Pick<Echeance, "reglementation" | "pilier
       (!f.piliers.length || j.piliers.some((p) => f.piliers.includes(p))) &&
       (!f.acteurs.length || j.acteurs.some((a) => f.acteurs.includes(a))),
   );
+}
+
+// Une action par ligne dans Notion : on retire puces, numéros et lignes vides.
+export function lireLignes(texte: string): string[] {
+  return texte
+    .split("\n")
+    .map((l) => l.replace(/^\s*(?:[-•*]|\d+[.)])\s*/, "").trim())
+    .filter(Boolean);
+}
+
+const ENTREPRISES = ["Grandes entreprises", "ETI", "PME", "TPE"];
+
+// Fiches pratiques pour les entreprises, filtrées par le profil « Vous êtes », et impacts chez l'assureur.
+// Un impact sans acteur renseigné date d'avant l'ouverture aux entreprises : il reste côté assureur.
+export function repartirImpacts<I extends Pick<ImpactData, "acteurs">>(impacts: I[], profil: string[]) {
+  return {
+    entreprises: impacts.filter(
+      (i) => i.acteurs.some((a) => ENTREPRISES.includes(a)) && (!profil.length || i.acteurs.some((a) => profil.includes(a))),
+    ),
+    assureurs: impacts.filter((i) => !i.acteurs.length || i.acteurs.includes("Assureurs")),
+  };
 }

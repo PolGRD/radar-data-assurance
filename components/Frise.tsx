@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { acteursPresents, filtrerFrise, type JalonFrise } from "@/lib/calendrier";
+import { acteursPresents, filtrerFrise, repartirImpacts, type JalonFrise } from "@/lib/calendrier";
 import { compteARebours, feuillet, formatDate, pilierStyle, reglementationStyle } from "@/lib/format";
 import { Feuillet } from "./Feuillet";
+import { FicheEntreprise } from "./FicheEntreprise";
 import { IconeChevron, IconeExterne } from "./Icones";
 import { ImpactsParDomaine } from "./ImpactCarte";
 
@@ -29,8 +30,8 @@ const STATUT_STYLE: Record<string, string> = {
   Reportée: "border-alerte/50 text-alerte",
 };
 
-function Jalon({ jalon, today, ouvert, onToggle, cote, publique }: {
-  jalon: JalonFrise; today: string; ouvert: boolean; onToggle: () => void; cote: "gauche" | "droite"; publique: boolean;
+function Jalon({ jalon, today, ouvert, onToggle, cote, publique, profil }: {
+  jalon: JalonFrise; today: string; ouvert: boolean; onToggle: () => void; cote: "gauche" | "droite"; publique: boolean; profil: string[];
 }) {
   const style = reglementationStyle(jalon.reglementation);
   const date = jalon.date!;
@@ -38,7 +39,8 @@ function Jalon({ jalon, today, ouvert, onToggle, cote, publique }: {
   const domaines = [...new Set(jalon.impacts.flatMap((i) => i.domaines))];
   const aRelire = jalon.impacts.filter((i) => i.statut === "À relire").length;
   // Une échéance qui ne touche pas les assureurs (facturation électronique…) n'annonce pas d'impacts chez l'assureur.
-  const pourAssureurs = jalon.impacts.length > 0 || !jalon.acteurs.length || jalon.acteurs.includes("Assureurs");
+  const { entreprises, assureurs } = repartirImpacts(jalon.impacts, profil);
+  const pourAssureurs = assureurs.length > 0 || !jalon.acteurs.length || jalon.acteurs.includes("Assureurs");
   const idContenu = `contenu-${jalon.slug}`;
 
   return (
@@ -114,10 +116,16 @@ function Jalon({ jalon, today, ouvert, onToggle, cote, publique }: {
                 )}
               </div>
             )}
+            {entreprises.length > 0 && (
+              <div>
+                <h4 className="mb-2 font-semibold">Ce que ça change pour vous</h4>
+                <ul className="space-y-2">{entreprises.map((i) => <FicheEntreprise key={i.id} impact={i} />)}</ul>
+              </div>
+            )}
             {pourAssureurs && (
               <div>
                 <h4 className="mb-2 font-semibold">Impacts chez l&apos;assureur</h4>
-                <ImpactsParDomaine impacts={jalon.impacts} vide={publique ? "Analyse des impacts en cours pour cette échéance." : "Aucun impact renseigné pour cette échéance."} />
+                <ImpactsParDomaine impacts={assureurs} vide={publique ? "Analyse des impacts en cours pour cette échéance." : "Aucun impact renseigné pour cette échéance."} />
               </div>
             )}
             {jalon.veille.length > 0 && (
@@ -187,7 +195,7 @@ export function Frise({ jalons, today, publique = false }: { jalons: JalonFrise[
       );
     }
     lignes.push(
-      <Jalon key={jalon.id} jalon={jalon} today={today} ouvert={ouvert === jalon.slug} onToggle={() => basculer(jalon.slug)} cote={i % 2 === 0 ? "gauche" : "droite"} publique={publique} />,
+      <Jalon key={jalon.id} jalon={jalon} today={today} ouvert={ouvert === jalon.slug} onToggle={() => basculer(jalon.slug)} cote={i % 2 === 0 ? "gauche" : "droite"} publique={publique} profil={acteurs} />,
     );
   });
   if (indexAujourdhui === -1) lignes.push(<Aujourdhui key="aujourdhui" today={today} />);
