@@ -12,6 +12,7 @@ La frise privée `/calendrier` relie quatre bases : Échéances, Impacts data, R
 - `construireFrisePublique` (`lib/calendrier.ts`) recopie champ par champ une liste blanche. Échéance : intitulé, date, date initiale, réglementation, statut, piliers, texte « Impact assurance », source officielle. Impact : intitulé, description, domaines data, fonctions, branches, type, effort, et seulement au statut « Validé ». Ni règles, ni veille, ni identifiants de relation.
 - Le statut « À vérifier » s'affiche « Date estimée ».
 - Des tests font échouer la livraison si un champ hors liste ou une donnée privée atteint la page.
+- Ajout du 20/12/2026 : la frise s'ouvre aux entreprises au-delà de l'assurance. Champs publics « Acteurs concernés » (filtre « Vous êtes ») et « Impact entreprises », ce dernier publié seulement une fois coché « Impact entreprises validé ». La section « Impacts chez l'assureur » ne s'affiche pas pour une échéance qui ne concerne pas les assureurs.
 
 ## Conséquences
 

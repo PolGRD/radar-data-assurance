@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { article, echeance, impact, regle } from "@/tests/fabriques";
-import { construireFrise, construireFrisePublique, impactsDeVeille, prochaineEcheance } from "./calendrier";
+import { acteursPresents, construireFrise, construireFrisePublique, filtrerFrise, impactsDeVeille, prochaineEcheance } from "./calendrier";
 
 describe("construireFrise", () => {
   it("rattache un impact relié depuis la fiche de l'impact seulement", () => {
@@ -106,7 +106,7 @@ describe("construireFrisePublique (liste blanche de la vitrine)", () => {
   it("ne garde que les champs autorisés de l'échéance et de l'impact", () => {
     const [jalon] = construireFrisePublique(echeances, impacts);
     expect(Object.keys(jalon).sort()).toEqual(
-      ["date", "dateInitiale", "id", "impactAssurance", "impactIds", "impacts", "intitule", "piliers", "reglementation", "slug", "sourceOfficielle", "statut", "veille", "veilleIds"].sort(),
+      ["acteurs", "date", "dateInitiale", "id", "impactAssurance", "impactEntreprises", "impactEntreprisesValide", "impactIds", "impacts", "intitule", "piliers", "reglementation", "slug", "sourceOfficielle", "statut", "veille", "veilleIds"].sort(),
     );
     expect(jalon.impactIds).toEqual([]);
     expect(jalon.veilleIds).toEqual([]);
@@ -115,6 +115,20 @@ describe("construireFrisePublique (liste blanche de la vitrine)", () => {
       ["branches", "description", "domaines", "echeanceIds", "effort", "fonctions", "id", "intitule", "regles", "statut", "types", "veilleIds"].sort(),
     );
     expect(jalon.impacts[0]).toMatchObject({ regles: [], echeanceIds: [], veilleIds: [], statut: null, description: "Impact relu", branches: ["Santé collective"] });
+  });
+
+  it("publie les acteurs concernés, et l'impact pour les entreprises seulement une fois validé", () => {
+    const frise = construireFrisePublique(
+      [
+        echeance({ id: "brouillon", acteurs: ["PME", "ETI"], impactEntreprises: "BROUILLON NON RELU", impactEntreprisesValide: false }),
+        echeance({ id: "valide", impactEntreprises: "Toute PME doit recevoir des factures électroniques.", impactEntreprisesValide: true }),
+      ],
+      [],
+    );
+    expect(frise[0].acteurs).toEqual(["PME", "ETI"]);
+    expect(frise[0].impactEntreprises).toBe("");
+    expect(JSON.stringify(frise)).not.toContain("BROUILLON NON RELU");
+    expect(frise[1].impactEntreprises).toBe("Toute PME doit recevoir des factures électroniques.");
   });
 
   it("présente une échéance « À vérifier » comme une date estimée", () => {
@@ -149,5 +163,32 @@ describe("prochaineEcheance (accueil de la vitrine)", () => {
 
   it("ne renvoie rien quand tout est passé", () => {
     expect(prochaineEcheance(jalons, "2028-01-01")).toBeNull();
+  });
+});
+
+describe("filtres de la frise", () => {
+  const jalons = [
+    { ...echeance({ id: "assur", reglementation: "DORA", piliers: ["Data gouvernance"], acteurs: ["Assureurs", "Banques"] }), impacts: [], veille: [] },
+    { ...echeance({ id: "pme", reglementation: "Facturation électronique", piliers: ["Data gouvernance"], acteurs: ["TPE", "PME", "ETI"] }), impacts: [], veille: [] },
+    { ...echeance({ id: "ia", reglementation: "AI Act", piliers: ["IA"], acteurs: [] }), impacts: [], veille: [] },
+  ];
+  const aucun = { reglementations: [], piliers: [], acteurs: [] };
+
+  it("propose les acteurs présents, du plus grand au plus petit, quel que soit l'ordre de saisie", () => {
+    expect(acteursPresents(jalons)).toEqual(["Assureurs", "Banques", "ETI", "PME", "TPE"]);
+  });
+
+  it("sans filtre, montre tout", () => {
+    expect(filtrerFrise(jalons, aucun).map((j) => j.id)).toEqual(["assur", "pme", "ia"]);
+  });
+
+  it("filtre par acteur concerné", () => {
+    expect(filtrerFrise(jalons, { ...aucun, acteurs: ["PME"] }).map((j) => j.id)).toEqual(["pme"]);
+    expect(filtrerFrise(jalons, { ...aucun, acteurs: ["PME", "Banques"] }).map((j) => j.id)).toEqual(["assur", "pme"]);
+  });
+
+  it("combine les familles de filtres (et), chaque famille en « ou »", () => {
+    expect(filtrerFrise(jalons, { ...aucun, piliers: ["Data gouvernance"], acteurs: ["Assureurs"] }).map((j) => j.id)).toEqual(["assur"]);
+    expect(filtrerFrise(jalons, { ...aucun, reglementations: ["AI Act"], acteurs: ["PME"] })).toEqual([]);
   });
 });

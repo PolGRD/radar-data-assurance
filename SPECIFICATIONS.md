@@ -275,3 +275,4 @@ Relations bidirectionnelles : Veille ↔ Sources, Veille ↔ Fiches, Veille ↔ 
 - 20/12/2026 : la vitrine publique s'affiche toujours en clair, quel que soit le réglage de l'appareil ; l'espace privé garde le mode sombre automatique.
 - 20/12/2026 : frise tenue à jour par le collecteur (ADR 0009). Passage automatique à « En vigueur » le jour de l'échéance ; surveillance quotidienne d'EUR-Lex qui passe une échéance « À vérifier » quand son texte est modifié ou adopté, avec une alerte dans le digest du lundi.
 - 20/12/2026 : e-mail le jour même quand une échéance de la frise passe « À vérifier », avec le lien vers la ligne Notion à corriger.
+- 20/12/2026 : frise ouverte aux entreprises. Filtre « Vous êtes » (assureurs, banques, grandes entreprises, ETI, PME, TPE), paragraphe « Pour les entreprises » publié une fois validé, nouvelles échéances (facturation électronique, Data Act, Cyber Resilience Act, transparence salariale, accessibilité), dates vérifiées à la source.

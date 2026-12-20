@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import type { JalonFrise } from "@/lib/calendrier";
+import { acteursPresents, filtrerFrise, type JalonFrise } from "@/lib/calendrier";
 import { compteARebours, feuillet, formatDate, pilierStyle, reglementationStyle } from "@/lib/format";
 import { Feuillet } from "./Feuillet";
 import { IconeChevron, IconeExterne } from "./Icones";
@@ -37,6 +37,8 @@ function Jalon({ jalon, today, ouvert, onToggle, cote, publique }: {
   const passe = date < today;
   const domaines = [...new Set(jalon.impacts.flatMap((i) => i.domaines))];
   const aRelire = jalon.impacts.filter((i) => i.statut === "À relire").length;
+  // Une échéance qui ne touche pas les assureurs (facturation électronique…) n'annonce pas d'impacts chez l'assureur.
+  const pourAssureurs = jalon.impacts.length > 0 || !jalon.acteurs.length || jalon.acteurs.includes("Assureurs");
   const idContenu = `contenu-${jalon.slug}`;
 
   return (
@@ -75,7 +77,7 @@ function Jalon({ jalon, today, ouvert, onToggle, cote, publique }: {
               ))}
               {domaines.length > 5 && <span className="text-ink-3">+{domaines.length - 5}</span>}
               <span className="ml-auto inline-flex items-center gap-1 text-ink-3">
-                {jalon.impacts.length ? `${jalon.impacts.length} impact${jalon.impacts.length > 1 ? "s" : ""}` : publique ? "Analyse en cours" : "Impacts à documenter"}
+                {jalon.impacts.length ? `${jalon.impacts.length} impact${jalon.impacts.length > 1 ? "s" : ""}` : !pourAssureurs ? "" : publique ? "Analyse en cours" : "Impacts à documenter"}
                 {aRelire > 0 && <span className="font-semibold text-alerte">· {aRelire} à relire</span>}
                 <IconeChevron className={`ml-1 h-4 w-4 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${ouvert ? "rotate-90" : ""}`} />
               </span>
@@ -85,14 +87,26 @@ function Jalon({ jalon, today, ouvert, onToggle, cote, publique }: {
 
         {ouvert && (
           <div id={idContenu} className="space-y-5 border-t border-rule p-4">
-            {(jalon.impactAssurance || jalon.sourceOfficielle || jalon.piliers.length > 0) && (
+            {(jalon.impactAssurance || jalon.impactEntreprises || jalon.sourceOfficielle || jalon.piliers.length > 0) && (
               <div className="space-y-2 text-sm">
                 {jalon.piliers.length > 0 && (
                   <div className="flex flex-wrap gap-1">
                     {jalon.piliers.map((p) => <span key={p} className={`rounded-[4px] px-1.5 py-0.5 text-xs font-semibold ${pilierStyle(p)}`}>{p}</span>)}
                   </div>
                 )}
+                {jalon.acteurs.length > 0 && (
+                  <p className="text-xs text-ink-3">Concerne : <span className="font-semibold text-ink-2">{jalon.acteurs.join(", ")}</span></p>
+                )}
                 {jalon.impactAssurance && <p className="max-w-[72ch] leading-relaxed text-ink-2">{jalon.impactAssurance}</p>}
+                {jalon.impactEntreprises && (
+                  <div className="max-w-[72ch]">
+                    <h4 className="mb-1 font-semibold">
+                      Pour les entreprises
+                      {!jalon.impactEntreprisesValide && <span className="ml-2 text-xs font-semibold text-alerte">à valider, non publié</span>}
+                    </h4>
+                    <p className="leading-relaxed text-ink-2">{jalon.impactEntreprises}</p>
+                  </div>
+                )}
                 {jalon.sourceOfficielle && (
                   <a href={jalon.sourceOfficielle} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-medium text-prusse underline dark:text-ink">
                     Source officielle<IconeExterne className="h-3.5 w-3.5" />
@@ -100,10 +114,12 @@ function Jalon({ jalon, today, ouvert, onToggle, cote, publique }: {
                 )}
               </div>
             )}
-            <div>
-              <h4 className="mb-2 font-semibold">Impacts chez l&apos;assureur</h4>
-              <ImpactsParDomaine impacts={jalon.impacts} vide={publique ? "Analyse des impacts en cours pour cette échéance." : "Aucun impact renseigné pour cette échéance."} />
-            </div>
+            {pourAssureurs && (
+              <div>
+                <h4 className="mb-2 font-semibold">Impacts chez l&apos;assureur</h4>
+                <ImpactsParDomaine impacts={jalon.impacts} vide={publique ? "Analyse des impacts en cours pour cette échéance." : "Aucun impact renseigné pour cette échéance."} />
+              </div>
+            )}
             {jalon.veille.length > 0 && (
               <div>
                 <h4 className="mb-1.5 text-sm font-semibold text-ink-2">Dans la veille</h4>
@@ -124,15 +140,14 @@ export function Frise({ jalons, today, publique = false }: { jalons: JalonFrise[
   const [ouvert, setOuvert] = useState<string | null>(null);
   const [reglementations, setReglementations] = useState<string[]>([]);
   const [piliers, setPiliers] = useState<string[]>([]);
+  const [acteurs, setActeurs] = useState<string[]>([]);
 
   const toutesReglementations = useMemo(() => [...new Set(jalons.map((j) => j.reglementation).filter((r): r is string => Boolean(r)))], [jalons]);
   const tousPiliers = useMemo(() => [...new Set(jalons.flatMap((j) => j.piliers))].sort(), [jalons]);
+  const tousActeurs = useMemo(() => acteursPresents(jalons), [jalons]);
+  const filtre = reglementations.length > 0 || piliers.length > 0 || acteurs.length > 0;
 
-  const visibles = jalons.filter(
-    (j) =>
-      (!reglementations.length || reglementations.includes(j.reglementation ?? "")) &&
-      (!piliers.length || j.piliers.some((p) => piliers.includes(p))),
-  );
+  const visibles = filtrerFrise(jalons, { reglementations, piliers, acteurs });
 
   // À l'ouverture : on déplie la carte visée par l'adresse (#slug), sinon on se place sur « Aujourd'hui ».
   useEffect(() => {
@@ -180,6 +195,14 @@ export function Frise({ jalons, today, publique = false }: { jalons: JalonFrise[
   return (
     <div>
       <div className="mb-10 space-y-2.5">
+        {tousActeurs.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label={publique ? "Vous êtes" : "Filtrer par acteur concerné"}>
+            <span className="mr-1 text-xs font-semibold text-ink-2">{publique ? "Vous êtes" : "Concerne"}</span>
+            {tousActeurs.map((a) => (
+              <Chip key={a} actif={acteurs.includes(a)} onClick={() => toggle(acteurs, setActeurs, a)} className="bg-prusse text-prusse-ink">{a}</Chip>
+            ))}
+          </div>
+        )}
         <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrer par réglementation">
           {toutesReglementations.map((r) => (
             <Chip key={r} actif={reglementations.includes(r)} onClick={() => toggle(reglementations, setReglementations, r)} className={reglementationStyle(r).pastille}>
@@ -192,8 +215,8 @@ export function Frise({ jalons, today, publique = false }: { jalons: JalonFrise[
           {tousPiliers.map((p) => (
             <Chip key={p} actif={piliers.includes(p)} onClick={() => toggle(piliers, setPiliers, p)} className={pilierStyle(p)}>{p}</Chip>
           ))}
-          {(reglementations.length > 0 || piliers.length > 0) && (
-            <button type="button" onClick={() => { setReglementations([]); setPiliers([]); }} className="ml-1 text-xs font-semibold text-vermillon underline">Tout afficher</button>
+          {filtre && (
+            <button type="button" onClick={() => { setReglementations([]); setPiliers([]); setActeurs([]); }} className="ml-1 text-xs font-semibold text-vermillon underline">Tout afficher</button>
           )}
         </div>
       </div>
