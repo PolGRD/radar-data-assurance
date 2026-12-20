@@ -44,7 +44,8 @@ Objectif : un code que l'on peut faire évoluer longtemps sans peur de casser l'
 - Relire son propre diff avant l'envoi : code mort, branchements de test oubliés, secrets.
 - Quand le format des données lues dans Notion change, changer la clé du cache `unstable_cache` correspondante.
 - Les décisions d'architecture qui ne vont pas de soi sont consignées en ADR dans `docs/adr/`, le vocabulaire métier dans `GLOSSARY.md` (skill `domain-modeling`).
-- Les skills du projet sont dans `.agents/skills/` (installés avec `npx skills`, verrouillés dans `skills-lock.json`).
+- Les skills du projet sont dans `.agents/skills/` (installés avec `npx skills`, verrouillés dans `skills-lock.json`). `npx skills add` les copie dans `.claude/skills/` : les déplacer dans `.agents/skills/` et les relier par un lien symbolique, comme les autres.
+- Interface : `impeccable` pour l'identité visuelle et la charte, les skills d'Emil Kowalski (`animate`, `choreograph`, `review-animations`, `animation-performance`, `interrupt-ui`, `fix-layout-shift`, `find-animation-opportunities`, `emil-design-eng`) pour le mouvement. La charte prime : pas d'animation gratuite, `prefers-reduced-motion` respecté. Dans un environnement cloud, utiliser le Playwright et le Chromium préinstallés, sans installer `playwright-core` ni Chrome comme le propose `fix-layout-shift`.
 
 ## Pédagogie
 L'utilisateur veut apprendre les bonnes pratiques d'ingénierie logicielle au fil du projet.
