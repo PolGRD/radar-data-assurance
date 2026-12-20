@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import pytest  # noqa: E402
 
-from echeances import celex_de, lire_reponse_sparql, surveiller  # noqa: E402
+from echeances import celex_de, lire_reponse_sparql, message_alertes, surveiller  # noqa: E402
 
 AUJOURDHUI = date(2026, 12, 20)
 AI_ACT = "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
@@ -147,3 +147,51 @@ def test_alerte_effacee_une_fois_l_echeance_corrigee_par_paul():
 def test_alerte_conservee_tant_que_l_echeance_est_a_verifier():
     p = page(statut="À vérifier", source=AI_ACT, connus="32027R0042", alerte="20/12/2026 : …")
     assert surveiller([p], {"32024R1689": {"32027R0042"}}, AUJOURDHUI) == []
+
+
+# --- E-mail le jour d'une alerte ---------------------------------------------------
+
+def test_le_changement_porte_l_alerte_seulement_quand_elle_est_nouvelle():
+    p = page(intitule="AI Act : GPAI", source=AI_ACT, connus="32026R1744")
+    (c,) = surveiller([p], {"32024R1689": {"32026R1744", "32027R0042"}}, AUJOURDHUI)
+    assert "32027R0042" in c.alerte
+    (passage,) = surveiller([page(statut="À venir", jour="2026-12-01")], {}, AUJOURDHUI)
+    assert passage.alerte == ""
+
+
+def test_message_d_alerte():
+    p = page(intitule="AI Act : GPAI", source=AI_ACT, connus="32026R1744")
+    changements = surveiller([p, page(id="p2", statut="À venir", jour="2026-12-01")],
+                             {"32024R1689": {"32026R1744", "32027R0042"}}, AUJOURDHUI)
+    m = message_alertes(changements, AUJOURDHUI)
+    assert m is not None
+    assert m.sujet == "[Frise] 1 échéance à vérifier"
+    assert "AI Act : GPAI" in m.texte and "32027R0042" in m.texte
+    assert "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32027R0042" in m.html
+    assert "https://www.notion.so/p1" in m.html  # lien direct vers la ligne à corriger
+    assert "Échéance" not in m.texte  # la seconde échéance n'a qu'un changement de statut : rien à faire
+
+
+def test_pas_de_message_sans_alerte():
+    changements = surveiller([page(statut="À venir", jour="2026-12-01")], {}, AUJOURDHUI)
+    assert message_alertes(changements, AUJOURDHUI) is None
+
+
+def test_envoi_seulement_hors_simulation_et_avec_les_secrets(monkeypatch):
+    import collecte
+    from digest import Message
+    envois = []
+    monkeypatch.setattr(collecte.digest, "envoyer", lambda cle, a, m: envois.append((a, m.sujet)))
+    message = Message("[Frise] 1 échéance à vérifier", "<p></p>", "")
+    log = collecte.Rapport()
+
+    monkeypatch.delenv("RESEND_API_KEY", raising=False)
+    collecte.prevenir(message, False, log)
+    monkeypatch.setenv("RESEND_API_KEY", "cle")
+    monkeypatch.setenv("DIGEST_TO", "paul@exemple.fr")
+    collecte.prevenir(message, True, log)
+    collecte.prevenir(None, False, log)
+    assert envois == []
+
+    collecte.prevenir(message, False, log)
+    assert envois == [("paul@exemple.fr", "[Frise] 1 échéance à vérifier")]

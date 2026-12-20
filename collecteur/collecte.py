@@ -8,6 +8,7 @@
 3. Met à jour « Dernière collecte » et « Erreurs consécutives » de chaque source.
 4. Péremption : met à la corbeille les articles « À trier » jamais triés et les « Écarté » anciens.
 5. Échéances : statuts du jour et surveillance EUR-Lex de la frise (voir echeances.py).
+   Une nouvelle alerte envoie un e-mail le jour même (RESEND_API_KEY et DIGEST_TO, comme le digest).
 
 Usage : python collecteur/collecte.py [--simulation]
 Avec --simulation, rien n'est écrit dans Notion : le script affiche ce qu'il ferait.
@@ -20,6 +21,7 @@ import os
 import sys
 from datetime import date, datetime, timedelta, timezone
 
+import digest
 import echeances
 import notion as n
 from classement import Classeur
@@ -185,6 +187,19 @@ def collecter(api: n.Notion, sources: list[dict], simulation: bool, log: Rapport
     return total
 
 
+def prevenir(message, simulation: bool, log: Rapport):
+    """Envoie l'e-mail d'alerte de la frise. L'alerte reste de toute façon dans Notion et dans le digest du lundi."""
+    if message is None:
+        return
+    cle, destinataire = os.environ.get("RESEND_API_KEY"), os.environ.get("DIGEST_TO")
+    if simulation or not cle or not destinataire:
+        log(f"E-mail « {message.sujet} » non envoyé ({'simulation' if simulation else 'RESEND_API_KEY ou DIGEST_TO absent'}).")
+        return
+    digest.envoyer(cle, destinataire, message)
+    log(f"E-mail « {message.sujet} » envoyé.")
+    log()
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--simulation", action="store_true", help="n'écrit rien dans Notion")
@@ -203,7 +218,8 @@ def main() -> int:
     decouvrir(api, sources, args.simulation, log)
     # Avant la collecte : une limite de blocs atteinte pendant la collecte ne doit pas bloquer la frise.
     try:
-        echeances.mettre_a_jour(api, args.simulation, log, date.today())
+        changements = echeances.mettre_a_jour(api, args.simulation, log, date.today())
+        prevenir(echeances.message_alertes(changements, date.today()), args.simulation, log)
     except Exception as exc:  # la collecte RSS passe même si la frise n'a pas pu être mise à jour
         log(f"**Échéances non mises à jour** ({exc.__class__.__name__}: {str(exc)[:200]})")
         log()

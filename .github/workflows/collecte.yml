@@ -32,4 +32,7 @@ jobs:
       - name: Collecter
         env:
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          # Alerte de la frise envoyée le jour même, à la même adresse que le digest.
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          DIGEST_TO: ${{ secrets.DIGEST_TO }}
         run: python collecteur/collecte.py ${{ inputs.simulation && '--simulation' || '' }}

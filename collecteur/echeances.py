@@ -14,6 +14,7 @@ d'EUR-Lex, la nouvelle date reste saisie par Paul.
 
 from __future__ import annotations
 
+import html
 import re
 from dataclasses import dataclass
 from datetime import date
@@ -21,6 +22,7 @@ from datetime import date
 import requests
 
 import notion as n
+from digest import SITE, Message
 
 ECHEANCES = "4f13f344-aea7-4a81-aba6-f5a14b21e09b"
 SPARQL = "https://publications.europa.eu/webapi/rdf/sparql"
@@ -40,6 +42,8 @@ class Changement:
     intitule: str
     proprietes: dict
     journal: str
+    alerte: str = ""   # rempli seulement le jour où l'alerte apparaît : c'est ce qui déclenche l'e-mail
+    nouveaux: tuple[str, ...] = ()
 
 
 def celex_de(url: str) -> str | None:
@@ -110,7 +114,7 @@ def surveiller(pages: list[dict], actes_par_celex: dict[str, set[str]], aujourdh
         intitule = n.lire_texte(p, "Intitulé") or "Sans titre"
         statut = n.lire_select(p, "Statut")
         jour = _date(p)
-        proprietes, journal = {}, []
+        proprietes, journal, alerte, nouveaux_actes = {}, [], "", ()
 
         celex = celex_de(n.lire_url(p, "Source officielle"))
         if celex in actes_par_celex:
@@ -121,10 +125,10 @@ def surveiller(pages: list[dict], actes_par_celex: dict[str, set[str]], aujourdh
             elif nouveaux := actuels - _connus(texte_connus):
                 liste = ", ".join(sorted(nouveaux))
                 proprietes["Actes connus"] = n.texte(_ecrire(actuels | _connus(texte_connus)))
-                proprietes["Alerte"] = n.texte(
-                    f"{aujourdhui.strftime('%d/%m/%Y')} : {celex} modifié ou adopté par {liste}. "
-                    "Vérifier la date, puis quitter « À vérifier »."
-                )
+                alerte = (f"{aujourdhui.strftime('%d/%m/%Y')} : {celex} modifié ou adopté par {liste}. "
+                          "Vérifier la date, puis quitter « À vérifier ».")
+                nouveaux_actes = tuple(sorted(nouveaux))
+                proprietes["Alerte"] = n.texte(alerte)
                 statut = A_VERIFIER
                 proprietes["Statut"] = n.select(A_VERIFIER)
                 journal.append("**à vérifier** : nouvel acte " + ", ".join(lien_eurlex(c) for c in sorted(nouveaux)))
@@ -137,13 +141,40 @@ def surveiller(pages: list[dict], actes_par_celex: dict[str, set[str]], aujourdh
             journal.append("alerte effacée (échéance corrigée)")
 
         if proprietes:
-            changements.append(Changement(p["id"], intitule, proprietes, " ; ".join(journal)))
+            changements.append(Changement(p["id"], intitule, proprietes, " ; ".join(journal), alerte, nouveaux_actes))
     return changements
+
+
+def message_alertes(changements: list[Changement], aujourdhui: date) -> Message | None:
+    """E-mail envoyé le jour même quand au moins une échéance vient de passer « À vérifier »."""
+    alertes = [c for c in changements if c.alerte]
+    if not alertes:
+        return None
+    s = "s" if len(alertes) > 1 else ""
+    sujet = f"[Frise] {len(alertes)} échéance{s} à vérifier"
+    fiche = lambda c: "https://www.notion.so/" + c.page_id.replace("-", "")  # noqa: E731
+    texte = [sujet, "", "Un texte européen a changé. Corrige la date dans Notion, puis quitte « À vérifier ».", ""]
+    corps = []
+    e = html.escape
+    for c in alertes:
+        texte += [f"- {c.intitule} ({fiche(c)})", f"  {c.alerte}"] + [f"  {lien_eurlex(a)}" for a in c.nouveaux]
+        actes = " · ".join(f'<a href="{e(lien_eurlex(a))}" style="color:#1d4ed8">{e(a)} sur EUR-Lex</a>' for a in c.nouveaux)
+        corps.append(f'<li style="margin:0 0 12px"><a href="{e(fiche(c))}" style="color:#1d4ed8">{e(c.intitule)}</a>'
+                     f'<br><span style="color:#52525b">{e(c.alerte)}</span><br>{actes}</li>')
+    page = (
+        '<!doctype html><html lang="fr"><body style="font-family:Arial,sans-serif;font-size:14px;line-height:1.5;color:#18181b;max-width:640px;margin:auto;padding:16px">'
+        f'<h1 style="font-size:18px;margin:0 0 8px">{e(sujet)}</h1>'
+        '<p style="margin:0 0 16px">Un texte européen a changé. Corrige la date dans Notion, puis quitte « À vérifier ». '
+        'En attendant, la frise publique affiche « Date estimée ».</p>'
+        f'<ul style="padding-left:18px;margin:0">{"".join(corps)}</ul>'
+        f'<p style="margin:16px 0 0;color:#71717a"><a href="{SITE}/calendrier" style="color:#71717a">Voir la frise</a></p></body></html>'
+    )
+    return Message(sujet, page, "\n".join(texte) + "\n")
 
 
 # --- Exécution --------------------------------------------------------------------------
 
-def mettre_a_jour(api: n.Notion, simulation: bool, log, aujourdhui: date) -> None:
+def mettre_a_jour(api: n.Notion, simulation: bool, log, aujourdhui: date) -> list[Changement]:
     pages = api.interroger(ECHEANCES)
     log("## Échéances")
     textes = sorted({c for p in pages if (c := celex_de(n.lire_url(p, "Source officielle")))})
@@ -159,3 +190,4 @@ def mettre_a_jour(api: n.Notion, simulation: bool, log, aujourdhui: date) -> Non
         if not simulation:
             api.modifier_page(c.page_id, c.proprietes)
     log()
+    return changements
