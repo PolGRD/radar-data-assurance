@@ -4,7 +4,7 @@ import { RefreshButton } from "./RefreshButton";
 
 export function Header() {
   return (
-    <header className="bg-prusse text-prusse-ink">
+    <header className="bandeau bg-prusse text-prusse-ink">
       <nav className="mx-auto flex max-w-6xl flex-wrap items-end gap-x-6 px-4 pt-2" aria-label="Navigation principale">
         <Link href="/radar" className="flex items-baseline gap-1.5 self-center py-2 text-white">
           <span className="font-chiffres text-2xl font-bold uppercase leading-none tracking-wide">Radar</span>

@@ -121,6 +121,11 @@ a {
   border-radius: 2px;
 }
 
+/* Dans le bandeau bleu de Prusse, le vermillon ne contraste pas assez (2:1) : contour blanc. */
+.bandeau :focus-visible {
+  outline-color: var(--prusse-ink);
+}
+
 /* Champs de formulaire communs (recherche, listes déroulantes). */
 .champ {
   border: 1px solid var(--rule-2);

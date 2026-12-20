@@ -39,7 +39,7 @@ export default async function PublicLayout({ children }: { children: React.React
   return (
     <div className={`theme-clair ${plex.variable} flex flex-1 flex-col bg-sheet font-marque [--font-barlow:var(--font-plex)]`}>
       <a href="#contenu" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-sheet focus:px-3 focus:py-2 focus:text-ink focus:shadow-lg">Aller au contenu</a>
-      <header className="bg-prusse text-prusse-ink">
+      <header className="bandeau bg-prusse text-prusse-ink">
         <nav className="mx-auto flex max-w-3xl flex-wrap items-end justify-between gap-x-6 px-4 pt-2" aria-label="Navigation de la vitrine">
           <Link href="/" className="flex items-center gap-2.5 self-center py-2 text-white">
             {/* eslint-disable-next-line @next/next/no-img-element -- SVG de la charte, sans traitement d'image */}
