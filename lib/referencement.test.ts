@@ -5,7 +5,7 @@ import type { ArticleBlog } from "./types";
 const article: ArticleBlog = {
   id: "a1", titre: "Le lineage du travail", slug: "lineage", adresse: "le-lineage-du-travail", statut: "Publié", date: "2026-12-19",
   resume: "Ce que les labos achètent.", piliers: ["Data gouvernance", "IA"], tags: [], couverture: null,
-  creation: "2026-12-18T10:00:00.000Z", notionUrl: "https://www.notion.so/a1",
+  creation: "2026-12-18T10:00:00.000Z", notionUrl: "https://www.notion.so/a1", competenceIds: [],
 };
 
 describe("personneJsonLd (l'auteur du site pour les moteurs et les agents IA)", () => {

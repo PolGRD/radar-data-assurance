@@ -164,7 +164,8 @@ input[type="checkbox"] {
 
 /* Carte du parcours (components/vitrine/CarteParcours.tsx) : aplats de la charte, liens fins, un seul moment
    d'animation (l'entrée), puis des transitions courtes au choix. Tout s'arrête si le visiteur réduit les animations. */
-.carte { overflow: hidden; }
+/* Pas de sélection de texte au clic : sinon les étiquettes se surlignent quand on explore la carte. */
+.carte { overflow: hidden; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 .carte-texte { fill: var(--ink); paint-order: stroke; stroke: var(--sheet); stroke-width: 4px; stroke-linejoin: round; }
 .carte-plein { fill: var(--prusse); }
 .carte-point { fill: var(--charte-prusse-400); }

@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
-import { CENTRE, cadrage, court, delai, delaisEntree, disposer, domaineDuChoix, recit, type Noeud } from "@/lib/carteParcours";
+import { CENTRE, cadrage, court, delai, delaisEntree, disposer, domaineDuChoix, enteteMission, enumerer, recit, type Noeud } from "@/lib/carteParcours";
 import type { Carte } from "@/lib/parcours";
 
 // Constellation du parcours. La géométrie et les textes viennent de lib/carteParcours.ts (testés) ; ce composant
@@ -191,7 +192,8 @@ export function CarteParcours({ carte }: { carte: Carte }) {
       <div className="mx-auto mt-4 grid max-w-[46rem] gap-x-8 gap-y-4 border-t border-rule pt-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div aria-live="polite">
           <h2 className="text-xl font-semibold text-prusse dark:text-ink">{texte.titre}</h2>
-          <p className="mt-2 text-ink-2">{texte.texte}</p>
+          {texte.description && <p className="mt-2 leading-relaxed text-ink">{texte.description}</p>}
+          <p className={texte.description ? "mt-2 text-sm text-ink-3" : "mt-2 text-ink-2"}>{texte.texte}</p>
           {actif ? (
             <button type="button" onClick={() => setChoisi(CENTRE)} className="mt-3 py-2 text-sm font-medium text-prusse underline underline-offset-4 dark:text-ink">
               Revenir à la vue d&apos;ensemble
@@ -213,6 +215,38 @@ export function CarteParcours({ carte }: { carte: Carte }) {
               </button>
             ))}
           </div>
+        )}
+
+        {texte.missions.length > 0 && (
+          <section aria-label={`Missions : ${texte.titre}`} className="md:col-span-2">
+            <h3 className="text-sm font-semibold text-ink-3">{texte.missions.length > 1 ? `${texte.missions.length} missions` : "Une mission"}</h3>
+            <ul className="mt-1 divide-y divide-rule">
+              {texte.missions.map((m) => (
+                <li key={m.id} className="py-3">
+                  <p className="text-sm font-medium text-prusse dark:text-ink">{enteteMission(m)}</p>
+                  <p className="mt-1 leading-relaxed text-ink-2">{m.resume}</p>
+                  {m.competenceIds.length > 0 && (
+                    <p className="mt-1 text-sm text-ink-3">Compétences : {enumerer(m.competenceIds.map(nom))}</p>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {texte.articles.length > 0 && (
+          <section aria-label={`Articles : ${texte.titre}`} className="md:col-span-2">
+            <h3 className="text-sm font-semibold text-ink-3">À lire sur le blog</h3>
+            <ul className="mt-1 space-y-1">
+              {texte.articles.map((a) => (
+                <li key={a.adresse}>
+                  <Link href={`/blog/${a.adresse}`} className="inline-block py-1.5 font-medium text-prusse underline underline-offset-4 dark:text-ink">
+                    {a.titre}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
         )}
       </div>
     </div>

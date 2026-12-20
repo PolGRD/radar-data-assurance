@@ -1,6 +1,6 @@
 // Géométrie et textes de la carte du parcours (page publique /parcours). Logique pure, testée à part de l'affichage :
 // le composant components/vitrine/CarteParcours.tsx ne fait que dessiner ce qui est calculé ici.
-import type { Carte } from "./parcours";
+import type { ArticleCarte, Carte, MissionCarte } from "./parcours";
 
 export const CENTRE = "centre";
 export type Ancre = "start" | "end" | "middle";
@@ -154,7 +154,21 @@ export function enumerer(mots: string[]): string {
 const pluriel = (n: number, mot: string, motPluriel = `${mot}s`) => `${n} ${n > 1 ? motPluriel : mot}`;
 const accord = (n: number, mot: string) => (n > 1 ? `${mot}s` : mot);
 
-export type Recit = { titre: string; texte: string; liens: string[] };
+export type Recit = {
+  titre: string;
+  texte: string;
+  liens: string[];
+  description: string | null; // texte validé par Paul, pour une compétence
+  missions: MissionCarte[];
+  articles: ArticleCarte[];
+};
+
+// « Assurance · grand groupe · 15 mois » ; le client nommable remplace son type.
+export function enteteMission(m: MissionCarte): string {
+  const qui = m.client ?? (m.typeClient ? TYPES_CLIENT[m.typeClient]?.[0].replace(/^une? /, "") ?? m.typeClient : null);
+  const parties = m.client ? [m.client, m.secteur] : [m.secteur, qui];
+  return [...parties, m.duree ? `${m.duree} mois` : null].filter(Boolean).join(" · ");
+}
 
 export function recit(carte: Carte, choix: string): Recit {
   const comp = (id: string) => carte.competences.find((c) => c.id === id);
@@ -162,6 +176,7 @@ export function recit(carte: Carte, choix: string): Recit {
   const surTerrains = (ts: typeof carte.terrains, accordFeminin: number) =>
     ts.length ? ` ${accordFeminin > 1 ? "Exercées" : "Exercée"} sur ${pluriel(ts.length, "terrain")} : ${enumerer(ts.map((t) => minuscule(t.nom)))}.` : "";
 
+  const rien = { description: null, missions: [], articles: [] };
   const terrain = carte.terrains.find((t) => t.id === choix);
   if (terrain) {
     const types = terrain.typesClient.map((t) => TYPES_CLIENT[t]?.[terrain.missions > 1 ? 1 : 0] ?? minuscule(t));
@@ -173,6 +188,8 @@ export function recit(carte: Carte, choix: string): Recit {
       titre: terrain.nom,
       texte: `${pluriel(terrain.missions, "mission")}${qui}${quoi}. ${pluriel(n, "compétence")} ${accord(n, "mobilisée")} dans ${pluriel(domaines.size, "domaine")}.`,
       liens: terrain.competenceIds,
+      ...rien,
+      missions: carte.missions.filter((m) => m.secteur === terrain.nom),
     };
   }
 
@@ -184,13 +201,21 @@ export function recit(carte: Carte, choix: string): Recit {
       titre: domaine.nom,
       texte: `${pluriel(n, "compétence")}${experts ? `, dont ${experts} au niveau expert` : ""}.${surTerrains(terrainsDe(domaine.competenceIds), n)}`,
       liens: domaine.competenceIds,
+      ...rien,
     };
   }
 
   const c = comp(choix);
   if (c) {
     const ts = terrainsDe([c.id]);
-    return { titre: c.nom, texte: `${c.domaine}, niveau ${NIVEAUX[c.niveau]}.${surTerrains(ts, 1)}`, liens: ts.map((t) => t.id) };
+    return {
+      titre: c.nom,
+      texte: `${c.domaine}, niveau ${NIVEAUX[c.niveau]}.${surTerrains(ts, 1)}`,
+      liens: ts.map((t) => t.id),
+      description: c.description,
+      missions: carte.missions.filter((m) => m.competenceIds.includes(c.id)),
+      articles: carte.articles.filter((a) => a.competenceIds.includes(c.id)),
+    };
   }
 
   const experts = carte.competences.filter((x) => x.niveau === 4).map((x) => x.nom);
@@ -202,6 +227,7 @@ export function recit(carte: Carte, choix: string): Recit {
       (experts.length ? ` Niveau expert : ${enumerer(experts)}.` : "") +
       surTerrains(carte.terrains, n),
     liens: carte.domaines.map((d) => `domaine:${d.nom}`),
+    ...rien,
   };
 }
 
