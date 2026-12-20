@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CENTRE, cadrage, disposer, largeurEtiquette, recit } from "./carteParcours";
+import { CENTRE, cadrage, disposer, largeurEtiquette, recit, resumeCarte } from "./carteParcours";
 import type { Carte } from "./parcours";
 
 // Carte au format de construireCarte, proche des vraies données (22 compétences, 7 domaines, 3 terrains).
@@ -124,5 +124,16 @@ describe("recit (texte du panneau)", () => {
 
   it("une compétence sans terrain n'invente rien", () => {
     expect(recit(carte, "c-Anglais").texte).toBe("Langue, niveau confirmé.");
+  });
+});
+
+describe("resumeCarte (aperçu de l'accueil)", () => {
+  it("résume la carte en une phrase", () => {
+    expect(resumeCarte(carteEssai())).toBe("22 compétences en 7 domaines, exercées sur 3 terrains.");
+  });
+
+  it("accorde au singulier et se passe des terrains s'il n'y en a pas", () => {
+    const carte = { domaines: [{ nom: "Langue", competenceIds: ["c"] }], competences: [{ id: "c", nom: "Anglais", domaine: "Langue", niveau: 3 }], terrains: [] };
+    expect(resumeCarte(carte)).toBe("1 compétence en 1 domaine.");
   });
 });

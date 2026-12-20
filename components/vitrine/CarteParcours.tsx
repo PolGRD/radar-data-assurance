@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
-import { CENTRE, cadrage, court, disposer, domaineDuChoix, recit, type Noeud } from "@/lib/carteParcours";
+import { CENTRE, cadrage, court, delai, delaisEntree, disposer, domaineDuChoix, recit, type Noeud } from "@/lib/carteParcours";
 import type { Carte } from "@/lib/parcours";
 
 // Constellation du parcours. La géométrie et les textes viennent de lib/carteParcours.ts (testés) ; ce composant
@@ -11,8 +11,6 @@ import type { Carte } from "@/lib/parcours";
 
 const RAYON_COMPETENCE = [0, 3.5, 5, 6.5, 8.5];
 
-// Délais à pas décroissants : la vague accélère au lieu d'avancer au métronome.
-const delai = (i: number, n: number, debut: number, duree: number) => Math.round(debut + duree * (1 - (1 - (n < 2 ? 0 : i / (n - 1))) ** 2));
 
 type Style = CSSProperties & Record<`--${string}`, string>;
 
@@ -32,15 +30,7 @@ export function CarteParcours({ carte }: { carte: Carte }) {
     return () => window.removeEventListener("keydown", echap);
   }, []);
 
-  // Délais d'entrée : domaines de 100 à 380 ms, compétences de 380 à 640 ms, chacun partant de son parent.
-  const delais = useMemo(() => {
-    const d = new Map<string, number>();
-    const domaines = [...noeuds.values()].filter((n) => n.type === "domaine").sort((a, b) => a.rang - b.rang);
-    domaines.forEach((n, i) => d.set(n.id, delai(i, domaines.length, 100, 280)));
-    const comps = carte.domaines.flatMap((x) => x.competenceIds).filter((id) => noeuds.has(id));
-    comps.forEach((id, i) => d.set(id, delai(i, comps.length, 380, 260)));
-    return d;
-  }, [carte, noeuds]);
+  const delais = useMemo(() => delaisEntree(carte, disposition), [carte, disposition]);
 
   // Ce qui reste allumé : le choix et ses voisins ; pour un terrain, ses compétences et leurs domaines.
   const allumes = new Set<string>([choisi]);

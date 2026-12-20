@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { article, echeance, impact, regle } from "@/tests/fabriques";
-import { construireFrise, construireFrisePublique, impactsDeVeille } from "./calendrier";
+import { construireFrise, construireFrisePublique, impactsDeVeille, prochaineEcheance } from "./calendrier";
 
 describe("construireFrise", () => {
   it("rattache un impact relié depuis la fiche de l'impact seulement", () => {
@@ -128,5 +128,26 @@ describe("construireFrisePublique (liste blanche de la vitrine)", () => {
       [],
     );
     expect(frise.map((j) => j.id)).toEqual(["tot", "tard"]);
+  });
+});
+
+describe("prochaineEcheance (accueil de la vitrine)", () => {
+  const jalons = [
+    { ...echeance({ id: "passee", date: "2026-06-30" }), impacts: [], veille: [] },
+    { ...echeance({ id: "lointaine", date: "2027-08-02" }), impacts: [], veille: [] },
+    { ...echeance({ id: "sans-date", date: null }), impacts: [], veille: [] },
+    { ...echeance({ id: "proche", date: "2027-01-17" }), impacts: [], veille: [] },
+  ];
+
+  it("retient l'échéance datée la plus proche à venir, même si la liste n'est pas triée", () => {
+    expect(prochaineEcheance(jalons, "2026-12-20")?.id).toBe("proche");
+  });
+
+  it("compte une échéance du jour comme à venir", () => {
+    expect(prochaineEcheance(jalons, "2027-01-17")?.id).toBe("proche");
+  });
+
+  it("ne renvoie rien quand tout est passé", () => {
+    expect(prochaineEcheance(jalons, "2028-01-01")).toBeNull();
   });
 });

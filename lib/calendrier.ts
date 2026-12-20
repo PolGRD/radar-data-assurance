@@ -87,3 +87,8 @@ export function construireFrisePublique(echeances: Echeance[], impacts: ImpactDa
     })),
   }));
 }
+
+// Échéance mise en avant sur l'accueil de la vitrine : la plus proche à venir, le jour même compris.
+export function prochaineEcheance<T extends Pick<Echeance, "date">>(jalons: T[], today: string): T | null {
+  return jalons.filter((j) => j.date && j.date.slice(0, 10) >= today).sort((a, b) => a.date!.localeCompare(b.date!))[0] ?? null;
+}

@@ -1,0 +1,99 @@
+import Image from "next/image";
+import Link from "next/link";
+import { DonneesStructurees } from "@/components/blog/DonneesStructurees";
+import { Feuillet } from "@/components/Feuillet";
+import { IconeSuite } from "@/components/Icones";
+import { ConstellationMini } from "@/components/vitrine/ConstellationMini";
+import { TitrePage } from "@/components/vitrine/TitrePage";
+import { articlesPublies, dateArticle } from "@/lib/articles";
+import { prochaineEcheance, type JalonFrise } from "@/lib/calendrier";
+import { enumerer, resumeCarte } from "@/lib/carteParcours";
+import { PROFIL_LINKEDIN } from "@/lib/config";
+import { compteARebours, formatDate } from "@/lib/format";
+import type { Carte } from "@/lib/parcours";
+import { personneJsonLd } from "@/lib/referencement";
+import type { ArticleBlog } from "@/lib/types";
+import photo from "@/public/paul-girardeau.webp";
+
+// Présentation courte, sans angle commercial (ADR 0002), puis trois portes : la carte du Parcours, la prochaine
+// échéance du calendrier réglementaire et les derniers articles. Les données arrivent déjà filtrées (lib/vitrine.ts).
+export const ACCROCHE = "Gouvernance des données, IA et assurance de personnes.";
+const PRESENTATION =
+  "Je rends fiables les données des assureurs : qualité, référentiels, règles de gestion. J'écris ici sur ce que l'IA et la réglementation changent pour elles, en prévoyance et en santé.";
+
+export function Accueil({ today, articles, carte, jalons }: { today: string; articles: ArticleBlog[]; carte: Carte | null; jalons: JalonFrise[] }) {
+  const derniers = articlesPublies(articles, today).slice(0, 3);
+  const echeance = prochaineEcheance(jalons, today);
+  const experts = carte?.competences.filter((c) => c.niveau === 4).map((c) => c.nom) ?? [];
+
+  return (
+    <>
+      <DonneesStructurees donnees={personneJsonLd(PROFIL_LINKEDIN)} />
+      <section className="mb-14 grid items-center gap-x-8 gap-y-5 sm:grid-cols-[auto_minmax(0,1fr)]">
+        <Image src={photo} alt="Paul Girardeau" width={144} height={144} priority className="h-28 w-28 rounded-2xl object-cover sm:h-36 sm:w-36" />
+        <div>
+          <TitrePage>Paul Girardeau</TitrePage>
+          <p className="mt-2 text-xl font-medium text-ink">{ACCROCHE}</p>
+        </div>
+        <p className="max-w-[62ch] text-lg leading-relaxed text-ink-2 sm:col-span-2">{PRESENTATION}</p>
+      </section>
+
+      {carte && carte.competences.length > 0 && (
+        <section aria-labelledby="apercu-parcours" className="mb-14 grid items-center gap-6 border-t border-rule pt-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
+          <div>
+            <h2 id="apercu-parcours" className="text-xl font-semibold">Parcours</h2>
+            <p className="mt-2 leading-relaxed text-ink-2">{resumeCarte(carte)}</p>
+            {experts.length > 0 && <p className="mt-2 leading-relaxed text-ink-2">Niveau expert : {enumerer(experts)}.</p>}
+            <Link href="/parcours" className="mt-3 inline-flex items-center gap-1.5 py-1 font-semibold text-marque hover:underline dark:text-ink">
+              Explorer la carte <IconeSuite className="h-4 w-4" />
+            </Link>
+          </div>
+          <Link href="/parcours" tabIndex={-1} aria-hidden="true" className="block">
+            <ConstellationMini carte={carte} />
+          </Link>
+        </section>
+      )}
+
+      {echeance?.date && (
+        <section aria-labelledby="prochaine-echeance" className="mb-14 border-t border-rule pt-8">
+          <h2 id="prochaine-echeance" className="text-xl font-semibold">Prochaine échéance réglementaire</h2>
+          <div className="mt-4 flex gap-5">
+            <Feuillet date={echeance.date} taille="md" ton="avenir" />
+            <div className="min-w-0">
+              <p className="font-semibold text-vermillon">{compteARebours(today, echeance.date)}</p>
+              <p className="mt-1 text-lg font-semibold leading-snug text-pretty">
+                <Link href={`/calendrier-reglementaire#${echeance.slug}`} className="hover:underline">{echeance.intitule}</Link>
+              </p>
+              {echeance.reglementation && <p className="mt-1 text-ink-2">{echeance.reglementation}</p>}
+              <Link href="/calendrier-reglementaire" className="mt-2 inline-flex items-center gap-1.5 py-1 text-sm font-semibold text-marque hover:underline dark:text-ink">
+                Tout le calendrier <IconeSuite className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section aria-labelledby="derniers-articles">
+        <div className="mb-2 flex items-baseline justify-between gap-4 border-b border-rule pb-2">
+          <h2 id="derniers-articles" className="text-xl font-semibold">Derniers articles</h2>
+          {derniers.length > 0 && <Link href="/blog" className="text-sm font-medium text-prusse hover:underline dark:text-ink">Tous les articles</Link>}
+        </div>
+        {derniers.length ? (
+          <ul className="divide-y divide-rule">
+            {derniers.map((a) => (
+              <li key={a.id} className="group relative py-5">
+                <p className="text-sm text-ink-3">{formatDate(dateArticle(a))}</p>
+                <h3 className="mt-1 text-lg font-semibold leading-snug text-pretty">
+                  <Link href={`/blog/${a.adresse}`} className="after:absolute after:inset-0 group-hover:underline focus:outline-none">{a.titre}</Link>
+                </h3>
+                {a.resume && <p className="mt-1.5 line-clamp-2 leading-relaxed text-ink-2">{a.resume}</p>}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="py-6 text-ink-2">Premier article bientôt.</p>
+        )}
+      </section>
+    </>
+  );
+}
