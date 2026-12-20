@@ -1,6 +1,6 @@
 # Charte graphique Paul Girardeau
 
-Identité de la marque Paul Girardeau : vitrine publique du site, documents, présentations et, plus tard, contrats. Trois mots la guident et tranchent les hésitations : **rigoureuse, claire, accessible**. Elle doit paraître sérieuse et se décliner partout : web clair et sombre, Word, PowerPoint, impression noir et blanc.
+Identité de la marque Paul Girardeau : vitrine publique du site, documents, présentations et, plus tard, contrats. Trois mots la guident et tranchent les hésitations : **rigoureuse, claire, accessible**. Elle doit paraître sérieuse et se décliner partout : web clair et sombre, Word, PowerPoint, impression noir et blanc. Sur le site, la vitrine publique s'affiche toujours en clair, même si l'appareil du visiteur est en mode sombre (choix du 20/12/2026, plus lisible) ; le mode sombre reste réservé à l'espace privé.
 
 Source unique : les couleurs vivent dans `charte/jetons.css`. Ce document les recopie pour la lecture, et un test automatique (`charte/charte.test.ts`) échoue si les deux divergent. Pour changer une couleur, modifier les deux, jamais l'un sans l'autre.
 

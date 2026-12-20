@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Link from "next/link";
 import { NavPublique } from "@/components/blog/NavPublique";
@@ -28,12 +28,16 @@ export const metadata: Metadata = {
   openGraph: { siteName: "Paul Girardeau", locale: "fr_FR" },
 };
 
+// Toujours en clair : la barre du navigateur prend le bleu du bandeau, quel que soit le réglage de l'appareil.
+export const viewport: Viewport = { themeColor: "#163a7a" };
+
 export default async function PublicLayout({ children }: { children: React.ReactNode }) {
   const aPropos = (await getContenuPageVitrine(PAGE_A_PROPOS)).length > 0;
   const liens = [{ href: "/blog", label: "Articles" }, { href: "/parcours", label: "Parcours" }, { href: "/calendrier-reglementaire", label: "Réglementation" }, ...(aPropos ? [{ href: "/a-propos", label: "À propos" }] : [])];
+  // theme-clair : la vitrine reste en clair, même si l'appareil du visiteur est en mode sombre (app/globals.css).
   // Une seule famille sur la vitrine (CHARTE.md) : les dates et chiffres partagés avec l'espace privé passent en Plex.
   return (
-    <div className={`${plex.variable} flex flex-1 flex-col bg-sheet font-marque [--font-barlow:var(--font-plex)]`}>
+    <div className={`theme-clair ${plex.variable} flex flex-1 flex-col bg-sheet font-marque [--font-barlow:var(--font-plex)]`}>
       <a href="#contenu" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-sheet focus:px-3 focus:py-2 focus:text-ink focus:shadow-lg">Aller au contenu</a>
       <header className="bg-prusse text-prusse-ink">
         <nav className="mx-auto flex max-w-3xl flex-wrap items-end justify-between gap-x-6 px-4 pt-2" aria-label="Navigation de la vitrine">

@@ -272,3 +272,4 @@ Relations bidirectionnelles : Veille ↔ Sources, Veille ↔ Fiches, Veille ↔ 
 - 20/12/2026 : nouvel accueil de la vitrine. Photo, présentation réécrite, aperçu animé de la constellation vers `/parcours`, prochaine échéance réglementaire vers le calendrier, derniers articles.
 - 20/12/2026 : compétences reliées au concret sur le Parcours (ADR 0008). Une compétence montre sa description, les missions qui l'ont mobilisée et les articles qui en parlent ; un terrain montre ses missions. Textes publics rédigés dans Notion et publiés seulement une fois cochés « validé » ; client nommé seulement si « Nommable » et « Client public » rempli.
 - 20/12/2026 : preuves des compétences sur le Parcours (certifications et formations, badges Credly), publiées une fois cochées « Preuves validées ».
+- 20/12/2026 : la vitrine publique s'affiche toujours en clair, quel que soit le réglage de l'appareil ; l'espace privé garde le mode sombre automatique.
