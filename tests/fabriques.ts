@@ -6,7 +6,7 @@ export function echeance(champs: Partial<Echeance> & { id: string }): Echeance {
   return {
     slug: champs.id, intitule: `Échéance ${champs.id}`, date: "2027-01-01", dateInitiale: null,
     reglementation: "AI Act", statut: "À venir", piliers: [], sourceOfficielle: null, impactAssurance: "",
-    impactIds: [], veilleIds: [], ...champs,
+    acteurs: [], impactEntreprises: "", impactEntreprisesValide: false, impactIds: [], veilleIds: [], ...champs,
   };
 }
 

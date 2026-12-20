@@ -5,7 +5,7 @@ import { TitrePage } from "@/components/vitrine/TitrePage";
 
 export const revalidate = 3600;
 
-const DESCRIPTION = "Les échéances réglementaires qui comptent pour l'assurance de personnes, et ce qu'elles changent pour les données de l'assureur.";
+const DESCRIPTION = "Les échéances réglementaires data et IA qui comptent pour les assureurs et pour les entreprises, et ce qu'elles changent pour leurs données.";
 
 export const metadata: Metadata = {
   title: "Calendrier réglementaire",
@@ -24,7 +24,7 @@ export default async function CalendrierReglementairePage() {
         <TitrePage>Calendrier réglementaire</TitrePage>
         <p className="mt-3 max-w-[62ch] text-lg leading-relaxed text-ink-2">{DESCRIPTION}</p>
         <p className="mt-3 max-w-[62ch] text-sm leading-relaxed text-ink-3">
-          Chaque échéance se déplie au clic, avec son impact pour l&apos;assureur. Les dates estimées sont recalées à la publication des textes ; la source officielle fait foi.
+          Choisissez votre profil pour ne voir que ce qui vous concerne. Chaque échéance se déplie au clic, avec ce qu&apos;elle change. Les dates estimées sont recalées à la publication des textes ; la source officielle fait foi.
         </p>
       </div>
       {jalons.length > 0 ? (

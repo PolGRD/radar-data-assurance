@@ -250,11 +250,14 @@ export const getEcheances = cached(async (): Promise<Echeance[]> => {
       piliers: multi(p, "Piliers"),
       sourceOfficielle: url(p, "Source officielle"),
       impactAssurance: text(p, "Impact assurance"),
+      acteurs: multi(p, "Acteurs concernés"),
+      impactEntreprises: text(p, "Impact entreprises"),
+      impactEntreprisesValide: checkbox(p, "Impact entreprises validé"),
       impactIds: relation(p, "Impacts data"),
       veilleIds: relation(p, "Éléments de veille"),
     };
   });
-}, "echeances-v2"); // v2 : slug, date initiale et relations (invalide les caches de l'ancien format)
+}, "echeances-v3"); // v3 : acteurs concernés et impact pour les entreprises
 
 // Les bases Impacts assureur et Règles de gestion doivent être partagées avec l'intégration :
 // si ce n'est pas le cas, on renvoie null et la page l'explique au lieu de planter.

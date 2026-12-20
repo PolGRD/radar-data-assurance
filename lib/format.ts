@@ -97,6 +97,11 @@ const REGLEMENTATION_STYLES: Record<string, { pastille: string; point: string }>
   Santé: { pastille: "bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200", point: "bg-emerald-500" },
   DSP3: { pastille: "bg-teal-100 text-teal-900 dark:bg-teal-950 dark:text-teal-200", point: "bg-teal-500" },
   RSP1: { pastille: "bg-cyan-100 text-cyan-900 dark:bg-cyan-950 dark:text-cyan-200", point: "bg-cyan-500" },
+  "Facturation électronique": { pastille: "bg-lime-100 text-lime-900 dark:bg-lime-950 dark:text-lime-200", point: "bg-lime-600" },
+  "Data Act": { pastille: "bg-sky-100 text-sky-900 dark:bg-sky-950 dark:text-sky-200", point: "bg-sky-500" },
+  "Cyber Resilience Act": { pastille: "bg-red-100 text-red-900 dark:bg-red-950 dark:text-red-200", point: "bg-red-500" },
+  "Transparence salariale": { pastille: "bg-fuchsia-100 text-fuchsia-900 dark:bg-fuchsia-950 dark:text-fuchsia-200", point: "bg-fuchsia-500" },
+  Accessibilité: { pastille: "bg-indigo-100 text-indigo-900 dark:bg-indigo-950 dark:text-indigo-200", point: "bg-indigo-500" },
 };
 const REGLEMENTATION_DEFAUT = { pastille: "bg-zinc-200 text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200", point: "bg-zinc-500" };
 

@@ -68,6 +68,10 @@ export function construireFrisePublique(echeances: Echeance[], impacts: ImpactDa
     piliers: j.piliers,
     sourceOfficielle: j.sourceOfficielle,
     impactAssurance: j.impactAssurance,
+    acteurs: j.acteurs,
+    // Texte rédigé dans Notion, publié seulement une fois coché « Impact entreprises validé ».
+    impactEntreprises: j.impactEntreprisesValide ? j.impactEntreprises : "",
+    impactEntreprisesValide: j.impactEntreprisesValide,
     impactIds: [],
     veilleIds: [],
     veille: [],
@@ -91,4 +95,25 @@ export function construireFrisePublique(echeances: Echeance[], impacts: ImpactDa
 // Échéance mise en avant sur l'accueil de la vitrine : la plus proche à venir, le jour même compris.
 export function prochaineEcheance<T extends Pick<Echeance, "date">>(jalons: T[], today: string): T | null {
   return jalons.filter((j) => j.date && j.date.slice(0, 10) >= today).sort((a, b) => a.date!.localeCompare(b.date!))[0] ?? null;
+}
+
+// Acteurs concernés, du plus grand au plus petit : l'ordre du filtre « Vous êtes ».
+const ORDRE_ACTEURS = ["Assureurs", "Banques", "Grandes entreprises", "ETI", "PME", "TPE"];
+
+export function acteursPresents(jalons: Pick<Echeance, "acteurs">[]): string[] {
+  const presents = new Set(jalons.flatMap((j) => j.acteurs));
+  const rang = (a: string) => (ORDRE_ACTEURS.includes(a) ? ORDRE_ACTEURS.indexOf(a) : ORDRE_ACTEURS.length);
+  return [...presents].sort((a, b) => rang(a) - rang(b) || a.localeCompare(b));
+}
+
+export type FiltresFrise = { reglementations: string[]; piliers: string[]; acteurs: string[] };
+
+// Chaque famille de filtres retient une échéance qui porte l'une des valeurs choisies ; les familles se cumulent.
+export function filtrerFrise<J extends Pick<Echeance, "reglementation" | "piliers" | "acteurs">>(jalons: J[], f: FiltresFrise): J[] {
+  return jalons.filter(
+    (j) =>
+      (!f.reglementations.length || f.reglementations.includes(j.reglementation ?? "")) &&
+      (!f.piliers.length || j.piliers.some((p) => f.piliers.includes(p))) &&
+      (!f.acteurs.length || j.acteurs.some((a) => f.acteurs.includes(a))),
+  );
 }

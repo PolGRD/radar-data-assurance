@@ -56,6 +56,9 @@ export type Echeance = {
   piliers: string[];
   sourceOfficielle: string | null;
   impactAssurance: string;
+  acteurs: string[]; // qui est concerné : assureurs, banques, ETI, PME…
+  impactEntreprises: string; // « ce que ça change » pour une entreprise, publié une fois validé
+  impactEntreprisesValide: boolean;
   impactIds: string[];
   veilleIds: string[];
 };
