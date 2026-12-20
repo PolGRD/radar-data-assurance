@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { article, echeance, impact, regle } from "@/tests/fabriques";
-import { acteursPresents, construireFrise, construireFrisePublique, filtrerFrise, impactsDeVeille, prochaineEcheance } from "./calendrier";
+import { acteursPresents, construireFrise, construireFrisePublique, filtrerFrise, impactsDeVeille, lireLignes, prochaineEcheance, repartirImpacts } from "./calendrier";
 
 describe("construireFrise", () => {
   it("rattache un impact relié depuis la fiche de l'impact seulement", () => {
@@ -112,7 +112,7 @@ describe("construireFrisePublique (liste blanche de la vitrine)", () => {
     expect(jalon.veilleIds).toEqual([]);
     expect(jalon.veille).toEqual([]);
     expect(Object.keys(jalon.impacts[0]).sort()).toEqual(
-      ["branches", "description", "domaines", "echeanceIds", "effort", "fonctions", "id", "intitule", "regles", "statut", "types", "veilleIds"].sort(),
+      ["aDemander", "aFaire", "acteurs", "branches", "description", "domaines", "echeanceIds", "effort", "fonctions", "id", "intitule", "outils", "quiEstConcerne", "regles", "risque", "statut", "types", "veilleIds"].sort(),
     );
     expect(jalon.impacts[0]).toMatchObject({ regles: [], echeanceIds: [], veilleIds: [], statut: null, description: "Impact relu", branches: ["Santé collective"] });
   });
@@ -190,5 +190,38 @@ describe("filtres de la frise", () => {
   it("combine les familles de filtres (et), chaque famille en « ou »", () => {
     expect(filtrerFrise(jalons, { ...aucun, piliers: ["Data gouvernance"], acteurs: ["Assureurs"] }).map((j) => j.id)).toEqual(["assur"]);
     expect(filtrerFrise(jalons, { ...aucun, reglementations: ["AI Act"], acteurs: ["PME"] })).toEqual([]);
+  });
+});
+
+describe("fiches pratiques des impacts", () => {
+  it("lit une liste saisie une action par ligne, sans puces ni numéros ni lignes vides", () => {
+    expect(lireLignes("1. Vérifier le SIREN\n\n- Choisir une plateforme\n• Tester un envoi  \n2) Archiver")).toEqual([
+      "Vérifier le SIREN", "Choisir une plateforme", "Tester un envoi", "Archiver",
+    ]);
+    expect(lireLignes("")).toEqual([]);
+  });
+
+  const lie = (id: string, acteurs: string[]) => ({ ...impact({ id, acteurs }), regles: [] });
+
+  it("sépare les impacts pour les entreprises de ceux chez l'assureur", () => {
+    const { entreprises, assureurs } = repartirImpacts([lie("pme", ["PME", "TPE"]), lie("assur", ["Assureurs"]), lie("ancien", [])], []);
+    expect(entreprises.map((i) => i.id)).toEqual(["pme"]);
+    expect(assureurs.map((i) => i.id)).toEqual(["assur", "ancien"]); // un impact sans acteur date d'avant : il est côté assureur
+  });
+
+  it("ne garde que les fiches du profil choisi dans « Vous êtes »", () => {
+    const impacts = [lie("pme", ["PME"]), lie("eti", ["ETI", "Grandes entreprises"]), lie("assur", ["Assureurs"])];
+    expect(repartirImpacts(impacts, ["ETI"]).entreprises.map((i) => i.id)).toEqual(["eti"]);
+    expect(repartirImpacts(impacts, ["Assureurs"]).entreprises).toEqual([]);
+    expect(repartirImpacts(impacts, ["Assureurs"]).assureurs.map((i) => i.id)).toEqual(["assur"]);
+  });
+
+  it("publie les champs de la fiche pratique d'un impact validé", () => {
+    const [jalon] = construireFrisePublique([echeance({ id: "e1" })], [
+      impact({ id: "i1", statut: "Validé", echeanceIds: ["e1"], acteurs: ["PME"], outils: ["Logiciel de facturation"], quiEstConcerne: "Toute PME",
+        aFaire: ["Choisir une plateforme"], aDemander: ["Êtes-vous raccordé ?"], risque: "Factures rejetées" }),
+    ]);
+    expect(jalon.impacts[0]).toMatchObject({ acteurs: ["PME"], outils: ["Logiciel de facturation"], quiEstConcerne: "Toute PME",
+      aFaire: ["Choisir une plateforme"], aDemander: ["Êtes-vous raccordé ?"], risque: "Factures rejetées" });
   });
 });

@@ -13,7 +13,8 @@ export function echeance(champs: Partial<Echeance> & { id: string }): Echeance {
 export function impact(champs: Partial<ImpactData> & { id: string }): ImpactData {
   return {
     intitule: `Impact ${champs.id}`, description: "", domaines: [], fonctions: [], branches: [], types: ["Data"],
-    effort: null, statut: "À relire", echeanceIds: [], veilleIds: [], regleIds: [], ...champs,
+    effort: null, statut: "À relire", echeanceIds: [], veilleIds: [], regleIds: [],
+    acteurs: [], outils: [], quiEstConcerne: "", aFaire: [], aDemander: [], risque: "", ...champs,
   };
 }
 

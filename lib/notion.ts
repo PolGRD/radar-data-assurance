@@ -9,6 +9,7 @@ import {
   type QueryDataSourceParameters,
   type RichTextItemResponse,
 } from "@notionhq/client";
+import { lireLignes } from "./calendrier";
 import { unstable_cache } from "next/cache";
 import { DATA_SOURCES, NOTION_CACHE_TAG, REVALIDATE_SECONDS, STATUTS_VISIBLES } from "./config";
 import type { ArticleBlog, Echeance, ImpactData, NoteBlock, Regle, RichText, VeilleDetail, VeilleItem } from "./types";
@@ -289,10 +290,16 @@ export const getImpacts = cached(async (): Promise<ImpactData[] | null> => {
         echeanceIds: relation(p, "Échéances"),
         veilleIds: relation(p, "Éléments de veille"),
         regleIds: relation(p, "Règles"),
+        acteurs: multi(p, "Acteurs concernés"),
+        outils: multi(p, "Outils concernés"),
+        quiEstConcerne: text(p, "Qui est concerné"),
+        aFaire: lireLignes(text(p, "Que faire")),
+        aDemander: lireLignes(text(p, "À demander au prestataire")),
+        risque: text(p, "Si rien n'est fait"),
       };
     });
   });
-}, "impacts-v2"); // v2 : type d'impact et éléments de veille
+}, "impacts-v3"); // v3 : fiche pratique pour les entreprises
 
 export const getRegles = cached(async (): Promise<Regle[] | null> => {
   if (!notionConfigured()) return [];

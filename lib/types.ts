@@ -76,6 +76,13 @@ export type ImpactData = {
   echeanceIds: string[];
   veilleIds: string[];
   regleIds: string[];
+  // Fiche pratique pour les entreprises (champs vides pour un impact assureur).
+  acteurs: string[];
+  outils: string[];
+  quiEstConcerne: string;
+  aFaire: string[];
+  aDemander: string[];
+  risque: string;
 };
 
 export type Regle = {
