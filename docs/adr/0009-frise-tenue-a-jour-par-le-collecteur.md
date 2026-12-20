@@ -11,7 +11,7 @@ La base CELLAR de l'Office des publications de l'UE répond en SPARQL, sans clé
 ## Décision
 
 - Le collecteur quotidien (`collecteur/echeances.py`) passe « À venir » et « Reportée » à « En vigueur » le jour de l'échéance. Publié dans l'heure, sans validation.
-- Il interroge CELLAR pour chaque texte européen cité en « Source officielle » (ELI ou CELEX). Un acte inconnu jusque-là passe les échéances liées à « À vérifier » (« Date estimée » sur la vitrine) et remplit leur champ « Alerte », listé dans le digest du lundi. Le premier passage mémorise les actes existants dans « Actes connus » sans alerter.
+- Il interroge CELLAR pour chaque texte européen cité en « Source officielle » (ELI ou CELEX). Un acte inconnu jusque-là passe les échéances liées à « À vérifier » (« Date estimée » sur la vitrine) et remplit leur champ « Alerte ». Le jour même, un e-mail part à l'adresse du digest (Resend, mêmes secrets) avec le lien vers la ligne Notion à corriger ; l'alerte est rappelée dans le digest du lundi. Le premier passage mémorise les actes existants dans « Actes connus » sans alerter.
 - Le code ne change jamais une date. Paul corrige la date et le statut ; l'alerte s'efface d'elle-même quand l'échéance quitte « À vérifier ».
 - Si CELLAR ne répond pas, les statuts du jour passent quand même et la surveillance attend le lendemain ; une panne de cette étape ne bloque pas la collecte RSS.
 
