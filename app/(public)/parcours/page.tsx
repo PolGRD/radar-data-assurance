@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CarteParcours } from "@/components/vitrine/CarteParcours";
+import { enteteMission } from "@/lib/carteParcours";
 import { getCarteParcoursVitrine } from "@/lib/vitrine";
 import { TitrePage } from "@/components/vitrine/TitrePage";
 
@@ -50,6 +51,19 @@ export default async function ParcoursPage() {
                 </div>
               )}
             </div>
+            {carte.missions.length > 0 && (
+              <>
+                <h3 className="mt-8 mb-1 font-semibold text-prusse dark:text-ink">Missions</h3>
+                <ul className="divide-y divide-rule">
+                  {carte.missions.map((m) => (
+                    <li key={m.id} className="py-3">
+                      <p className="text-sm font-medium text-ink-3">{enteteMission(m)}</p>
+                      <p className="mt-1 leading-relaxed text-ink-2">{m.resume}</p>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </section>
         </>
       ) : (

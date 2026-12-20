@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CENTRE, cadrage, disposer, largeurEtiquette, recit, resumeCarte } from "./carteParcours";
+import { CENTRE, cadrage, disposer, enteteMission, largeurEtiquette, recit, resumeCarte } from "./carteParcours";
 import type { Carte } from "./parcours";
 
 // Carte au format de construireCarte, proche des vraies données (22 compétences, 7 domaines, 3 terrains).
@@ -13,7 +13,7 @@ function carteEssai(): Carte {
     ["Soft skill", [["Prise de parole en public", 3], ["Travail en équipe", 3]]],
     ["Langue", [["Anglais", 3]]],
   ];
-  const competences = domaines.flatMap(([domaine, cs]) => cs.map(([nom, niveau]) => ({ id: `c-${nom}`, nom, domaine, niveau })));
+  const competences = domaines.flatMap(([domaine, cs]) => cs.map(([nom, niveau]) => ({ id: `c-${nom}`, nom, domaine, niveau, description: null })));
   return {
     domaines: domaines.map(([nom, cs]) => ({ nom, competenceIds: cs.map(([n]) => `c-${n}`) })),
     competences,
@@ -22,6 +22,11 @@ function carteEssai(): Carte {
       { id: "terrain-transport", nom: "Transport & logistique", missions: 2, typesClient: ["Grand groupe international"], expertises: ["MDM"], competenceIds: ["c-Gestion des données de référence (MDM)", "c-KNIME"] },
       { id: "terrain-epargne", nom: "Épargne salariale", missions: 1, typesClient: [], expertises: [], competenceIds: ["c-Gouvernance des données"] },
     ],
+    missions: [
+      { id: "m-prevoyance", secteur: "Assurance", typeClient: "Grand groupe", duree: 15, client: null, resume: "Contrôles d'une reprise prévoyance.", competenceIds: ["c-Qualité des données", "c-Prévoyance", "c-Tableau"] },
+      { id: "m-mdm", secteur: "Transport & logistique", typeClient: "Grand groupe international", duree: 9, client: null, resume: "Intégration de tiers.", competenceIds: ["c-Gestion des données de référence (MDM)", "c-Qualité des données"] },
+    ],
+    articles: [{ titre: "Le lineage du travail", adresse: "le-lineage-du-travail", competenceIds: ["c-Gouvernance des données"] }],
   };
 }
 
@@ -67,7 +72,7 @@ describe("disposer (géométrie de la carte)", () => {
   });
 
   it("supporte une carte d'un seul domaine", () => {
-    const seule: Carte = { domaines: [{ nom: "Outil", competenceIds: ["a"] }], competences: [{ id: "a", nom: "KNIME", domaine: "Outil", niveau: 4 }], terrains: [] };
+    const seule: Carte = { domaines: [{ nom: "Outil", competenceIds: ["a"] }], competences: [{ id: "a", nom: "KNIME", domaine: "Outil", niveau: 4, description: null }], terrains: [], missions: [], articles: [] };
     expect(disposer(seule).noeuds.size).toBe(3);
   });
 });
@@ -123,7 +128,37 @@ describe("recit (texte du panneau)", () => {
   });
 
   it("une compétence sans terrain n'invente rien", () => {
-    expect(recit(carte, "c-Anglais").texte).toBe("Langue, niveau confirmé.");
+    const r = recit(carte, "c-Anglais");
+    expect(r.texte).toBe("Langue, niveau confirmé.");
+    expect([r.description, r.missions, r.articles]).toEqual([null, [], []]);
+  });
+
+  it("pour une compétence, ajoute sa description, les missions qui l'ont mobilisée et les articles qui en parlent", () => {
+    const avecDescription = { ...carte, competences: carte.competences.map((c) => (c.nom === "Qualité des données" ? { ...c, description: "Des contrôles utiles." } : c)) };
+    const r = recit(avecDescription, "c-Qualité des données");
+    expect(r.description).toBe("Des contrôles utiles.");
+    expect(r.missions.map((m) => m.id)).toEqual(["m-prevoyance", "m-mdm"]);
+    expect(recit(carte, "c-Gouvernance des données").articles).toEqual([{ titre: "Le lineage du travail", adresse: "le-lineage-du-travail", competenceIds: ["c-Gouvernance des données"] }]);
+  });
+
+  it("pour un terrain, liste ses missions ; pour un domaine ou la vue d'ensemble, aucune", () => {
+    expect(recit(carte, "terrain-assurance").missions.map((m) => m.id)).toEqual(["m-prevoyance"]);
+    expect(recit(carte, "domaine:Expertise data").missions).toEqual([]);
+    expect(recit(carte, CENTRE).missions).toEqual([]);
+  });
+});
+
+describe("enteteMission (ligne d'en-tête d'une mission)", () => {
+  const base = { id: "m", secteur: "Assurance", typeClient: "Grand groupe", duree: 15, client: null, resume: "", competenceIds: [] };
+
+  it("donne le secteur, le type de client et la durée", () => {
+    expect(enteteMission(base)).toBe("Assurance · grand groupe · 15 mois");
+    expect(enteteMission({ ...base, typeClient: "ETI", duree: 1 })).toBe("Assurance · ETI · 1 mois");
+  });
+
+  it("omet ce qui n'est pas renseigné et met le client en tête quand il est nommable", () => {
+    expect(enteteMission({ ...base, typeClient: null, duree: null })).toBe("Assurance");
+    expect(enteteMission({ ...base, client: "Mutuelle Exemple" })).toBe("Mutuelle Exemple · Assurance · 15 mois");
   });
 });
 
@@ -133,7 +168,7 @@ describe("resumeCarte (aperçu de l'accueil)", () => {
   });
 
   it("accorde au singulier et se passe des terrains s'il n'y en a pas", () => {
-    const carte = { domaines: [{ nom: "Langue", competenceIds: ["c"] }], competences: [{ id: "c", nom: "Anglais", domaine: "Langue", niveau: 3 }], terrains: [] };
+    const carte = { domaines: [{ nom: "Langue", competenceIds: ["c"] }], competences: [{ id: "c", nom: "Anglais", domaine: "Langue", niveau: 3, description: null }], terrains: [], missions: [], articles: [] };
     expect(resumeCarte(carte)).toBe("1 compétence en 1 domaine.");
   });
 });

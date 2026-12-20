@@ -11,7 +11,7 @@ Site personnel de Paul Girardeau : vitrine publique à son nom et veille privée
 - **0 €** : Vercel Hobby, GitHub, Notion perso, Resend gratuit. Aucun service payant.
 - **Aucune API IA** en phase 1 (pas de clé Anthropic). Qualification manuelle dans Notion.
 - **Vitrine sans activité commerciale** (ADR 0002) : profil et articles en public ; offres, tarifs, mention freelance, pub et affiliation restent hors du public jusqu'au passage en freelance.
-- **Aucune donnée Sopra Steria ni client.**
+- **Aucune donnée Sopra Steria ni client**, sauf un client nommé sur le Parcours sous double verrou (« Nommable » et « Client public », ADR 0008).
 - Notion est le seul back-office. L'utilisateur ne doit jamais avoir à toucher au code pour publier.
 
 ## Architecture

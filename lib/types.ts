@@ -101,4 +101,5 @@ export type ArticleBlog = {
   couverture: string | null;
   creation: string;
   notionUrl: string;
+  competenceIds: string[]; // compétences du Parcours dont parle l'article
 };

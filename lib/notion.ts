@@ -348,11 +348,12 @@ export const getArticles = cached(async (): Promise<ArticleBlog[]> => {
           couverture: url(p, "Couverture"),
           creation: page.created_time,
           notionUrl: page.url,
+          competenceIds: relation(p, "Compétences"),
         };
       })
       .filter((a) => a.titre),
   );
-}, "articles");
+}, "articles-v2"); // v2 : compétences liées
 
 // ---------- Parcours (vitrine) ----------
 
@@ -367,4 +368,4 @@ export const getCarteParcours = cached(async (): Promise<Carte | null> => {
     ]);
     return construireCarte(competences, missions);
   });
-}, "carte-parcours");
+}, "carte-parcours-v2"); // v2 : résumés de mission, descriptions, client nommable

@@ -35,6 +35,6 @@ export function article(champs: Partial<VeilleItem> & { id: string }): VeilleIte
 export function articleBlog(champs: Partial<ArticleBlog> & { id: string }): ArticleBlog {
   return {
     titre: `Article de blog ${champs.id}`, slug: "", adresse: champs.id, statut: "Publié", date: "2026-10-01", resume: "",
-    piliers: [], tags: [], couverture: null, creation: "2026-09-30T08:00:00.000Z", notionUrl: `https://notion.so/${champs.id}`, ...champs,
+    piliers: [], tags: [], couverture: null, creation: "2026-09-30T08:00:00.000Z", notionUrl: `https://notion.so/${champs.id}`, competenceIds: [], ...champs,
   };
 }
