@@ -30,8 +30,19 @@
   color-scheme: light;
 }
 
+/* Mode sombre : il suit le réglage de l'appareil dans l'espace privé seulement. La vitrine publique (classe
+   .theme-clair sur son gabarit) reste toujours en clair, choix de Paul du 20/12/2026 (CHARTE.md). Un navigateur
+   trop ancien pour :has() ignore ces règles et affiche tout en clair. */
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    :root:not(:has(.theme-clair)) & {
+      @slot;
+    }
+  }
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not(:has(.theme-clair)) {
     --paper: #0b1120;
     --sheet: #131b2e;
     --sheet-2: #18223a;
@@ -129,7 +140,7 @@ a {
   border-color: var(--prusse);
 }
 @media (prefers-color-scheme: dark) {
-  .champ:focus-visible {
+  :root:not(:has(.theme-clair)) .champ:focus-visible {
     outline-color: var(--vermillon);
     border-color: var(--vermillon);
   }
@@ -171,8 +182,8 @@ input[type="checkbox"] {
 .carte-point { fill: var(--charte-prusse-400); }
 .carte-centre-fond { fill: var(--charte-prusse-700); }
 @media (prefers-color-scheme: dark) {
-  .carte-plein { fill: var(--charte-prusse-50); }
-  .carte-centre-fond { stroke: var(--charte-prusse-400); stroke-width: 1.5; }
+  :root:not(:has(.theme-clair)) .carte-plein { fill: var(--charte-prusse-50); }
+  :root:not(:has(.theme-clair)) .carte-centre-fond { stroke: var(--charte-prusse-400); stroke-width: 1.5; }
 }
 .carte-monogramme { fill: var(--charte-blanc); }
 .carte-anneau { fill: transparent; stroke: transparent; }
