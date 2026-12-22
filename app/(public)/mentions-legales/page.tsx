@@ -90,6 +90,10 @@ export default function MentionsLegalesPage() {
           Si un article affiche une image hébergée sur un autre site, votre navigateur la télécharge directement auprès de ce site,
           qui reçoit alors votre adresse IP, comme pour toute page web.
         </p>
+        <p>
+          Les boutons de partage des articles sont de simples liens : LinkedIn et WhatsApp ne reçoivent rien tant que vous ne
+          cliquez pas dessus.
+        </p>
 
         <SousTitre>Cookies</SousTitre>
         <p>
