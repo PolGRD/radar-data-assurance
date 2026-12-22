@@ -14,7 +14,7 @@ describe("estPublic (pages visibles sans mot de passe)", () => {
   });
 
   it("protège tout le reste, y compris les chemins qui ressemblent à /blog", () => {
-    for (const chemin of ["/radar", "/radar/", "/veille", "/veille/abc", "/calendrier", "/calendrier/", "/calendrier-reglementaire/x", "/regles", "/fiches", "/relecture", "/relecture/x", "/relecture/diagnostic", "/diagnostic/x", "/blogue", "/blog-prive", "/api/revalidate", "/a-propos/../veille"]) {
+    for (const chemin of ["/radar", "/radar/", "/veille", "/veille/abc", "/calendrier", "/calendrier/", "/calendrier-reglementaire/x", "/regles", "/fiches", "/relecture", "/relecture/x", "/relecture/diagnostic", "/relecture/ia", "/diagnostic/x", "/blogue", "/blog-prive", "/api/revalidate", "/a-propos/../veille"]) {
       expect(estPublic(chemin), chemin).toBe(false);
     }
   });
