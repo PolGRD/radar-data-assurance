@@ -36,5 +36,9 @@ _Éviter_ : agenda, roadmap
 Page publique qui transforme quelques réponses sur une entreprise en trois premières actions et un mail à son prestataire. Il s'appuie sur les fiches pratiques de la base Impacts.
 _Éviter_ : audit, conseil juridique
 
+**Questionnaire IA** :
+Second outil de la vitrine, « Votre IA et vos données » : sept questions au plus sur les usages, les données copiées et la dépendance aux fournisseurs. Il porte sur ce que l'entreprise décide ; le diagnostic, sur ce que la loi demande.
+_Éviter_ : test de souveraineté, audit IA
+
 **Déclencheur** :
 Situation d'une entreprise (« Vente en ligne », « Chatbot client ») qui fait sortir une fiche pratique dans le diagnostic. Colonne « Déclencheurs » de la base Impacts ; vide, la fiche n'y apparaît jamais.
