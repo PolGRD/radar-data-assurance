@@ -2,18 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { IconeSuite } from "@/components/Icones";
 import { Frise } from "@/components/Frise";
+import { DESCRIPTION_CALENDRIER } from "@/lib/positionnement";
 import { getFriseVitrine } from "@/lib/vitrine";
 import { TitrePage } from "@/components/vitrine/TitrePage";
 
 export const revalidate = 3600;
 
-const DESCRIPTION = "Les échéances réglementaires data et IA qui comptent pour les assureurs et pour les entreprises, et ce qu'elles changent pour leurs données.";
-
 export const metadata: Metadata = {
   title: "Calendrier réglementaire",
-  description: DESCRIPTION,
+  description: DESCRIPTION_CALENDRIER,
   alternates: { canonical: "/calendrier-reglementaire" },
-  openGraph: { title: "Calendrier réglementaire", description: DESCRIPTION, url: "/calendrier-reglementaire" },
+  openGraph: { title: "Calendrier réglementaire", description: DESCRIPTION_CALENDRIER, url: "/calendrier-reglementaire" },
 };
 
 export default async function CalendrierReglementairePage() {
@@ -24,7 +23,7 @@ export default async function CalendrierReglementairePage() {
     <>
       <div className="mb-8">
         <TitrePage>Calendrier réglementaire</TitrePage>
-        <p className="mt-3 max-w-[62ch] text-lg leading-relaxed text-ink-2">{DESCRIPTION}</p>
+        <p className="mt-3 max-w-[62ch] text-lg leading-relaxed text-ink-2">{DESCRIPTION_CALENDRIER}</p>
         <p className="mt-3 max-w-[62ch] text-sm leading-relaxed text-ink-3">
           Chaque échéance se déplie au clic, avec ce qu&apos;elle change. Les dates estimées sont recalées à la publication des textes ; la source officielle fait foi.
         </p>

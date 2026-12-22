@@ -4,6 +4,7 @@ import Link from "next/link";
 import { NavPublique } from "@/components/blog/NavPublique";
 import { ACCUEIL_PRIVE } from "@/lib/acces";
 import { PAGE_A_PROPOS, PROFIL_LINKEDIN, SITE_URL } from "@/lib/config";
+import { DESCRIPTION_SITE } from "@/lib/positionnement";
 import { getContenuPageVitrine } from "@/lib/vitrine";
 
 // Typographie de la marque (CHARTE.md), auto-hébergée (paquet @fontsource, aucun service tiers).
@@ -21,7 +22,7 @@ const plex = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: "Paul Girardeau", template: "%s · Paul Girardeau" },
-  description: "Gouvernance des données, IA et assurance de personnes.",
+  description: DESCRIPTION_SITE,
   robots: { index: true, follow: true },
   icons: { icon: "/monogramme-pg.svg" },
   alternates: { types: { "application/rss+xml": `${SITE_URL}/blog/rss.xml` } },

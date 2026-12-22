@@ -11,16 +11,13 @@ import { enumerer, resumeCarte } from "@/lib/carteParcours";
 import { PROFIL_LINKEDIN } from "@/lib/config";
 import { compteARebours, formatDate } from "@/lib/format";
 import type { Carte } from "@/lib/parcours";
+import { ACCROCHE, PRESENTATION } from "@/lib/positionnement";
 import { personneJsonLd } from "@/lib/referencement";
 import type { ArticleBlog } from "@/lib/types";
 import photo from "@/public/paul-girardeau.webp";
 
-// Présentation courte, sans angle commercial (ADR 0002), puis quatre portes : le diagnostic, la carte du Parcours, la prochaine
+// Présentation courte, sans angle commercial (textes dans lib/positionnement.ts), puis quatre portes : le diagnostic, la carte du Parcours, la prochaine
 // échéance du calendrier réglementaire et les derniers articles. Les données arrivent déjà filtrées (lib/vitrine.ts).
-export const ACCROCHE = "Gouvernance des données, IA et assurance de personnes.";
-const PRESENTATION =
-  "Je rends fiables les données des assureurs : qualité, référentiels, règles de gestion. J'écris ici sur ce que l'IA et la réglementation changent pour elles, en prévoyance et en santé.";
-
 export function Accueil({ today, articles, carte, jalons, diagnostic }: {
   today: string; articles: ArticleBlog[]; carte: Carte | null; jalons: JalonFrise[]; diagnostic: boolean;
 }) {
