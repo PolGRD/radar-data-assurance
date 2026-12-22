@@ -3,7 +3,7 @@ import { ACCUEIL_PRIVE, estIndexable, estPublic } from "./acces";
 
 describe("estPublic (pages visibles sans mot de passe)", () => {
   it("ouvre l'accueil de la vitrine, le blog, ses articles et son flux, la page À propos, les mentions légales, le plan du site, le monogramme et le parcours", () => {
-    for (const chemin of ["/", "/blog", "/blog/", "/blog/ai-act-assurance", "/blog/rss.xml", "/a-propos", "/mentions-legales", "/sitemap.xml", "/monogramme-pg.svg", "/parcours", "/calendrier-reglementaire", "/diagnostic", "/llms.txt"]) {
+    for (const chemin of ["/", "/blog", "/blog/", "/blog/ai-act-assurance", "/blog/rss.xml", "/a-propos", "/mentions-legales", "/sitemap.xml", "/monogramme-pg.svg", "/parcours", "/calendrier-reglementaire", "/diagnostic", "/ia-et-donnees", "/llms.txt"]) {
       expect(estPublic(chemin), chemin).toBe(true);
     }
   });
@@ -14,7 +14,7 @@ describe("estPublic (pages visibles sans mot de passe)", () => {
   });
 
   it("protège tout le reste, y compris les chemins qui ressemblent à /blog", () => {
-    for (const chemin of ["/radar", "/radar/", "/veille", "/veille/abc", "/calendrier", "/calendrier/", "/calendrier-reglementaire/x", "/regles", "/fiches", "/relecture", "/relecture/x", "/relecture/diagnostic", "/relecture/ia", "/diagnostic/x", "/blogue", "/blog-prive", "/api/revalidate", "/a-propos/../veille"]) {
+    for (const chemin of ["/radar", "/radar/", "/veille", "/veille/abc", "/calendrier", "/calendrier/", "/calendrier-reglementaire/x", "/regles", "/fiches", "/relecture", "/relecture/x", "/relecture/diagnostic", "/relecture/ia", "/diagnostic/x", "/ia-et-donnees/x", "/blogue", "/blog-prive", "/api/revalidate", "/a-propos/../veille"]) {
       expect(estPublic(chemin), chemin).toBe(false);
     }
   });

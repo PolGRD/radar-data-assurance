@@ -15,6 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/parcours` },
     { url: `${SITE_URL}/calendrier-reglementaire` },
     { url: `${SITE_URL}/diagnostic` },
+    { url: `${SITE_URL}/ia-et-donnees` },
     ...(aPropos.length ? [{ url: `${SITE_URL}/a-propos` }] : []),
     { url: `${SITE_URL}/mentions-legales` },
   ];

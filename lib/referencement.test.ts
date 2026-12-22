@@ -49,6 +49,7 @@ describe("llmsTxt (présentation du site pour les agents IA)", () => {
     expect(t).toContain("[Le lineage du travail]");
     expect(t).toContain("https://paul-girardeau.vercel.app/calendrier-reglementaire");
     expect(t).toContain("https://paul-girardeau.vercel.app/diagnostic");
+    expect(t).toContain("https://paul-girardeau.vercel.app/ia-et-donnees");
     expect(t).not.toMatch(/\/radar|\/veille|connexion/);
   });
 

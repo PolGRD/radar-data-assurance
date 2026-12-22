@@ -16,7 +16,7 @@ import { personneJsonLd } from "@/lib/referencement";
 import type { ArticleBlog } from "@/lib/types";
 import photo from "@/public/paul-girardeau.webp";
 
-// Présentation courte, sans angle commercial (textes dans lib/positionnement.ts), puis quatre portes : le diagnostic, la carte du Parcours, la prochaine
+// Présentation courte, sans angle commercial (textes dans lib/positionnement.ts), puis les portes d'entrée : les deux questionnaires, la carte du Parcours, la prochaine
 // échéance du calendrier réglementaire et les derniers articles. Les données arrivent déjà filtrées (lib/vitrine.ts).
 export function Accueil({ today, articles, carte, jalons, diagnostic }: {
   today: string; articles: ArticleBlog[]; carte: Carte | null; jalons: JalonFrise[]; diagnostic: boolean;
@@ -44,17 +44,16 @@ export function Accueil({ today, articles, carte, jalons, diagnostic }: {
         </div>
       </section>
 
-      {diagnostic && (
-        <section aria-labelledby="acces-diagnostic" className="mb-14 rounded-xl bg-prusse-soft p-5 sm:p-7">
-          <h2 id="acces-diagnostic" className={INTERTITRE}>Réglementation data et IA : par où commencer ?</h2>
-          <p className="mt-2 max-w-[58ch] leading-relaxed text-ink-2">
-            Pour les dirigeants de PME et d&apos;ETI : quelques questions, vos premières actions, et le mail à envoyer à votre prestataire.
-          </p>
-          <Link href="/diagnostic" className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-md bg-prusse px-5 font-semibold text-prusse-ink transition-colors hover:bg-prusse-2">
-            Faire le diagnostic <IconeSuite className="h-4 w-4" />
-          </Link>
-        </section>
-      )}
+      <section aria-labelledby="outils" className="mb-14 rounded-xl bg-prusse-soft p-5 sm:p-7">
+        <h2 id="outils" className={INTERTITRE}>Par où commencer ?</h2>
+        <p className="mt-2 max-w-[58ch] leading-relaxed text-ink-2">
+          {diagnostic ? "Deux questionnaires" : "Un questionnaire"} pour les dirigeants : quelques questions, vos premières actions, et le message à envoyer.
+        </p>
+        <div className={`mt-5 grid gap-x-8 gap-y-6 ${diagnostic ? "sm:grid-cols-2" : ""}`}>
+          {diagnostic && <Outil titre="Ce que la loi vous demande" texte="Réglementation data et IA, pour les PME et les ETI." href="/diagnostic" action="Faire le diagnostic" />}
+          <Outil titre="Ce que votre IA fait de vos données" texte="Les outils de vos équipes, les données qui sortent, vos fournisseurs." href="/ia-et-donnees" action="Faire le point sur l'IA" />
+        </div>
+      </section>
 
       {carte && carte.competences.length > 0 && (
         <section aria-labelledby="apercu-parcours" className="mb-14 grid items-center gap-6 border-t border-rule pt-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
@@ -113,5 +112,17 @@ export function Accueil({ today, articles, carte, jalons, diagnostic }: {
         )}
       </section>
     </>
+  );
+}
+
+function Outil({ titre, texte, href, action }: { titre: string; texte: string; href: string; action: string }) {
+  return (
+    <div className="flex flex-col items-start">
+      <h3 className="text-lg font-semibold leading-snug">{titre}</h3>
+      <p className="mt-1 mb-4 leading-relaxed text-ink-2">{texte}</p>
+      <Link href={href} className="mt-auto inline-flex min-h-11 items-center gap-2 rounded-md bg-prusse px-5 font-semibold text-prusse-ink transition-colors hover:bg-prusse-2">
+        {action} <IconeSuite className="h-4 w-4" />
+      </Link>
+    </div>
   );
 }

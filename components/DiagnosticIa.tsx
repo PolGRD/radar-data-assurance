@@ -7,18 +7,18 @@ import { IconeChevron } from "./Icones";
 import { ActionNumerotee, MessageACopier, Questionnaire, SECONDAIRE, useTitreFocalise } from "./Questionnaire";
 import { INTERTITRE } from "./vitrine/TitrePage";
 
-export function DiagnosticIa() {
+export function DiagnosticIa({ suite }: { suite?: React.ReactNode }) {
   return (
     <Questionnaire
       questions={questionsIa}
-      resultat={({ reponses, modifier, recommencer }) => <Resultat reponses={reponses} onModifier={modifier} onRecommencer={recommencer} />}
+      resultat={({ reponses, modifier, recommencer }) => <Resultat reponses={reponses} onModifier={modifier} onRecommencer={recommencer} suite={suite} />}
     />
   );
 }
 
 const TITRES = ["Vos usages sont en ordre", "Votre première action", "Vos deux premières actions", "Vos trois premières actions"];
 
-function Resultat({ reponses, onModifier, onRecommencer }: { reponses: Reponses; onModifier: () => void; onRecommencer: () => void }) {
+function Resultat({ reponses, onModifier, onRecommencer, suite }: { reponses: Reponses; onModifier: () => void; onRecommencer: () => void; suite?: React.ReactNode }) {
   const titre = useTitreFocalise();
   const plan = planIa(reponses);
   const { premieres, ensuite } = plan;
@@ -83,6 +83,7 @@ function Resultat({ reponses, onModifier, onRecommencer }: { reponses: Reponses;
         </p>
       </section>
       <button type="button" onClick={onRecommencer} className="mt-1 min-h-11 text-sm font-semibold text-prusse underline underline-offset-4 print:hidden dark:text-ink">Recommencer</button>
+      {suite}
     </div>
   );
 }
