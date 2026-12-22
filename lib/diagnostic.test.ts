@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { echeance, impact } from "@/tests/fabriques";
 import { construireFrise, construireFrisePublique } from "./calendrier";
 import {
-  actionsDiagnostic, basculerReponse, classerActions, composerMail, declencheursDe, destinataires, questionsUtiles, QUESTIONS, sujetsCouverts,
-  type Reponses,
+  actionsDiagnostic, classerActions, composerMail, declencheursDe, destinataires, questionsUtiles, QUESTIONS, sujetsCouverts,
 } from "./diagnostic";
+import { basculerReponse, type Reponses } from "./questionnaire";
 import type { ImpactData } from "./types";
 
 const AUJOURDHUI = "2026-12-22";

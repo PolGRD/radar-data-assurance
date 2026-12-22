@@ -1,21 +1,18 @@
 // Diagnostic « Par où commencer ? » (ADR 0010) : les réponses donnent des déclencheurs, les déclencheurs font sortir des
 // fiches pratiques, et les fiches sont classées. Logique pure : ni Notion, ni affichage, rien n'est envoyé ni enregistré.
 import { ENTREPRISES, type JalonFrise } from "./calendrier";
+import { optionsChoisies, type Option, type Question, type Reponses } from "./questionnaire";
 
-type Option = {
-  id: string;
-  libelle: string;
+type OptionReglementaire = Option & {
   declencheurs?: string[]; // valeurs exactes de la colonne « Déclencheurs » de la base Impacts
   raison?: string; // complète « Parce que… » dans le résultat
   acteurs?: string[]; // taille d'entreprise, comparée à « Acteurs concernés »
-  exclusif?: boolean; // « Aucun », « Je ne sais pas » : efface les autres choix
 };
-export type Question = { id: string; titre: string; aide?: string; plusieurs?: boolean; options: Option[] };
-export type Reponses = Record<string, string[]>;
+type QuestionReglementaire = Question<OptionReglementaire>;
 
 const TOUTES = "Toutes les entreprises";
 
-export const QUESTIONS: Question[] = [
+export const QUESTIONS: QuestionReglementaire[] = [
   {
     id: "taille",
     titre: "Combien de salariés compte l'entreprise ?",
@@ -137,7 +134,7 @@ export function actionsDiagnostic(jalons: JalonFrise[]): ActionDiagnostic[] {
 }
 
 // Une question dont aucune fiche en ligne ne dépend n'est pas posée : le questionnaire s'allonge quand Paul valide des fiches.
-export function questionsUtiles(actions: ActionDiagnostic[]): Question[] {
+export function questionsUtiles(actions: ActionDiagnostic[]): QuestionReglementaire[] {
   const attendus = new Set(actions.flatMap((a) => a.declencheurs));
   return QUESTIONS.filter((q) => q.id === "taille" || q.options.some((o) => o.declencheurs?.some((d) => attendus.has(d))));
 }
@@ -146,19 +143,8 @@ export function sujetsCouverts(actions: ActionDiagnostic[]): string[] {
   return [...new Set(actions.map((a) => a.reglementation))].sort((a, b) => a.localeCompare(b, "fr"));
 }
 
-export function basculerReponse(question: Question, actuel: string[], id: string): string[] {
-  if (!question.plusieurs) return [id];
-  if (actuel.includes(id)) return actuel.filter((r) => r !== id);
-  const exclusif = (r: string) => question.options.find((o) => o.id === r)?.exclusif;
-  return exclusif(id) ? [id] : [...actuel.filter((r) => !exclusif(r)), id];
-}
-
-function optionsChoisies(reponses: Reponses): Option[] {
-  return QUESTIONS.flatMap((q) => q.options.filter((o) => reponses[q.id]?.includes(o.id)));
-}
-
 export function declencheursDe(reponses: Reponses): Set<string> {
-  return new Set([TOUTES, ...optionsChoisies(reponses).flatMap((o) => o.declencheurs ?? [])]);
+  return new Set([TOUTES, ...optionsChoisies(QUESTIONS, reponses).flatMap((o) => o.declencheurs ?? [])]);
 }
 
 const EFFORTS = ["Faible", "Moyen", "Fort"];
@@ -179,7 +165,7 @@ export type Resultat = {
 export const NOMBRE_PREMIERES = 3;
 
 export function classerActions(actions: ActionDiagnostic[], reponses: Reponses, today: string, faites: string[] = []): Resultat {
-  const choisies = optionsChoisies(reponses);
+  const choisies = optionsChoisies(QUESTIONS, reponses);
   const tailles = choisies.flatMap((o) => o.acteurs ?? []);
   const actifs = declencheursDe(reponses);
   const limite = dansUnAn(today);
