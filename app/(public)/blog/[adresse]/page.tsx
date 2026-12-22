@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CorpsArticle } from "@/components/blog/CorpsArticle";
+import { PartageArticle } from "@/components/blog/PartageArticle";
 import { DonneesStructurees } from "@/components/blog/DonneesStructurees";
 import { IconeRetour } from "@/components/Icones";
 import { articlesPublies, dateArticle } from "@/lib/articles";
@@ -48,6 +49,7 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[adresse]
         <IconeRetour className="h-4 w-4" />Tous les articles
       </Link>
       <CorpsArticle article={article} contenu={contenu} />
+      <PartageArticle titre={article.titre} adresse={article.adresse} />
       {(plusRecent || plusAncien) && (
         <nav aria-label="Autres articles" className="grid gap-3 border-t border-rule pt-6 sm:grid-cols-2">
           {plusAncien && (
