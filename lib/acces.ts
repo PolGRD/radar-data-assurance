@@ -1,5 +1,7 @@
-// Pages visibles sans mot de passe : la vitrine (accueil, blog, parcours, calendrier réglementaire, diagnostic, questionnaire IA, À propos, mentions légales, llms.txt). Tout le reste est privé (ADR 0001, 0002).
-const PAGES_PUBLIQUES = ["/", "/connexion", "/api/login", "/a-propos", "/mentions-legales", "/sitemap.xml", "/monogramme-pg.svg", "/parcours", "/calendrier-reglementaire", "/diagnostic", "/ia-et-donnees", "/llms.txt"];
+import { imageSchema, SCHEMAS } from "./schemas";
+
+// Pages visibles sans mot de passe : la vitrine (accueil, blog, parcours, calendrier réglementaire, diagnostic, questionnaire IA, À propos, mentions légales, llms.txt, images des schémas). Tout le reste est privé (ADR 0001, 0002).
+const PAGES_PUBLIQUES = ["/", "/connexion", "/api/login", "/a-propos", "/mentions-legales", "/sitemap.xml", "/monogramme-pg.svg", "/parcours", "/calendrier-reglementaire", "/diagnostic", "/ia-et-donnees", "/llms.txt", ...SCHEMAS.map(imageSchema)];
 
 // Tableau de bord de la veille, où mène la connexion.
 export const ACCUEIL_PRIVE = "/radar";
