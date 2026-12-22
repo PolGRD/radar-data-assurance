@@ -2,14 +2,14 @@
 // Logique pure, sans Notion : les pages lui passent les articles déjà filtrés par lib/vitrine.
 import { dateArticle } from "./articles";
 import { SITE_URL } from "./config";
+import { DESCRIPTION_ARTICLES, DESCRIPTION_CALENDRIER, DESCRIPTION_SITE, DOMAINES } from "./positionnement";
 import type { ArticleBlog } from "./types";
 
 const NOM = "Paul Girardeau";
-const DOMAINES = ["Gouvernance des données", "Intelligence artificielle", "Assurance de personnes"];
 
 const PAGES = [
-  { chemin: "/blog", titre: "Articles", texte: "Analyses sur la gouvernance des données, l'IA et l'assurance de personnes." },
-  { chemin: "/calendrier-reglementaire", titre: "Calendrier réglementaire", texte: "Échéances réglementaires de l'assurance de personnes et leurs effets sur les données de l'assureur." },
+  { chemin: "/blog", titre: "Articles", texte: DESCRIPTION_ARTICLES },
+  { chemin: "/calendrier-reglementaire", titre: "Calendrier réglementaire", texte: DESCRIPTION_CALENDRIER },
   { chemin: "/diagnostic", titre: "Diagnostic réglementaire", texte: "Quelques questions pour connaître les premières actions data et IA d'une PME ou d'une ETI." },
   { chemin: "/parcours", titre: "Parcours", texte: "Domaines de compétence et terrains d'exercice." },
   { chemin: "/a-propos", titre: "À propos", texte: "Présentation de l'auteur." },
@@ -53,7 +53,7 @@ export function llmsTxt(articles: ArticleBlog[]): string {
   const lignes = [
     `# ${NOM}`,
     "",
-    `> Site personnel de ${NOM}, consultant en gouvernance des données. Analyses sur la gouvernance des données, l'intelligence artificielle et l'assurance de personnes (prévoyance et santé), écrites à titre personnel. Site en français, sans publicité ni activité commerciale.`,
+    `> Site personnel de ${NOM}, consultant en gouvernance des données. ${DESCRIPTION_SITE} Textes écrits à titre personnel. Site en français, sans publicité ni activité commerciale.`,
     "",
     "Les textes peuvent être cités avec un lien vers l'article d'origine.",
     "",

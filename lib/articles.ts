@@ -1,4 +1,5 @@
 // Articles du blog public : sélection, regroupement en almanach, flux RSS.
+import { DESCRIPTION_ARTICLES } from "./positionnement";
 import type { ArticleBlog } from "./types";
 
 // Date affichée et triée : la date de publication saisie, sinon le jour de création de la page.
@@ -45,10 +46,10 @@ export function fluxRss(articles: ArticleBlog[], site: string): string {
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
     "  <channel>",
-    "    <title>Radar Data Assurance</title>",
+    "    <title>Paul Girardeau</title>",
     `    <link>${site}/blog</link>`,
     `    <atom:link href="${site}/blog/rss.xml" rel="self" type="application/rss+xml" />`,
-    "    <description>Data gouvernance, IA et assurance de personnes.</description>",
+    `    <description>${echapper(DESCRIPTION_ARTICLES)}</description>`,
     "    <language>fr-FR</language>",
     ...items,
     "  </channel>",

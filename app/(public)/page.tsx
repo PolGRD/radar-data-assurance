@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
-import { ACCROCHE, Accueil } from "@/components/vitrine/Accueil";
+import { Accueil } from "@/components/vitrine/Accueil";
 import { actionsDiagnostic } from "@/lib/diagnostic";
+import { DESCRIPTION_SITE } from "@/lib/positionnement";
 import { getArticlesVitrine, getCarteParcoursVitrine, getFriseVitrine } from "@/lib/vitrine";
 
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: { absolute: "Paul Girardeau" },
-  description: ACCROCHE,
+  description: DESCRIPTION_SITE,
   alternates: { canonical: "/" },
-  openGraph: { type: "website", title: "Paul Girardeau", description: ACCROCHE, url: "/" },
+  openGraph: { type: "website", title: "Paul Girardeau", description: DESCRIPTION_SITE, url: "/" },
 };
 
 export default async function AccueilPage() {
