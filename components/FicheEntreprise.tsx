@@ -1,12 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import type { ImpactLie } from "@/lib/calendrier";
+import type { ImpactData } from "@/lib/types";
 import { IconeChevron } from "./Icones";
 import { StatutRelecture } from "./RegleBadges";
 
 // Fiche pratique d'un impact pour une entreprise : qui est concerné, outils, actions, questions au prestataire, risque.
-export function FicheEntreprise({ impact }: { impact: ImpactLie }) {
+type Fiche = Pick<ImpactData, "id" | "intitule" | "quiEstConcerne" | "statut" | "effort" | "description" | "outils" | "aFaire" | "aDemander" | "risque">;
+
+// niveau : titres sous la fiche, selon la page qui l'accueille (frise ou diagnostic).
+export function FicheEntreprise({ impact, niveau = 5 }: { impact: Fiche; niveau?: 3 | 5 }) {
+  const Titre = `h${niveau}` as const;
   const [ouvert, setOuvert] = useState(false);
   const idContenu = `fiche-${impact.id}`;
   return (
@@ -39,7 +43,7 @@ export function FicheEntreprise({ impact }: { impact: ImpactLie }) {
           )}
           {impact.aFaire.length > 0 && (
             <div>
-              <h5 className="mb-1 text-xs font-semibold text-ink-2">Que faire</h5>
+              <Titre className="mb-1 text-xs font-semibold text-ink-2">Que faire</Titre>
               <ol className="max-w-[72ch] list-decimal space-y-1 pl-5 leading-relaxed marker:text-ink-3">
                 {impact.aFaire.map((a) => <li key={a}>{a}</li>)}
               </ol>
@@ -47,7 +51,7 @@ export function FicheEntreprise({ impact }: { impact: ImpactLie }) {
           )}
           {impact.aDemander.length > 0 && (
             <div>
-              <h5 className="mb-1 text-xs font-semibold text-ink-2">À demander à votre prestataire</h5>
+              <Titre className="mb-1 text-xs font-semibold text-ink-2">À demander à votre prestataire</Titre>
               <ul className="max-w-[72ch] list-disc space-y-1 pl-5 leading-relaxed marker:text-ink-3">
                 {impact.aDemander.map((a) => <li key={a}>{a}</li>)}
               </ul>

@@ -14,7 +14,7 @@ export function impact(champs: Partial<ImpactData> & { id: string }): ImpactData
   return {
     intitule: `Impact ${champs.id}`, description: "", domaines: [], fonctions: [], branches: [], types: ["Data"],
     effort: null, statut: "À relire", echeanceIds: [], veilleIds: [], regleIds: [],
-    acteurs: [], outils: [], quiEstConcerne: "", aFaire: [], aDemander: [], risque: "", ...champs,
+    acteurs: [], outils: [], quiEstConcerne: "", aFaire: [], aDemander: [], risque: "", declencheurs: [], nature: null, ordre: null, ...champs,
   };
 }
 

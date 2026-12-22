@@ -81,6 +81,11 @@ function checkbox(props: Props, name: string): boolean {
   return p?.type === "checkbox" ? p.checkbox : false;
 }
 
+function nombre(props: Props, name: string): number | null {
+  const p = props[name];
+  return p?.type === "number" ? p.number : null;
+}
+
 function relation(props: Props, name: string): string[] {
   const p = props[name];
   return p?.type === "relation" ? p.relation.map((r) => r.id) : [];
@@ -296,10 +301,13 @@ export const getImpacts = cached(async (): Promise<ImpactData[] | null> => {
         aFaire: lireLignes(text(p, "Que faire")),
         aDemander: lireLignes(text(p, "À demander au prestataire")),
         risque: text(p, "Si rien n'est fait"),
+        declencheurs: multi(p, "Déclencheurs"),
+        nature: select(p, "Nature"),
+        ordre: nombre(p, "Ordre"),
       };
     });
   });
-}, "impacts-v3"); // v3 : fiche pratique pour les entreprises
+}, "impacts-v4"); // v4 : déclencheurs, nature et ordre du diagnostic
 
 export const getRegles = cached(async (): Promise<Regle[] | null> => {
   if (!notionConfigured()) return [];

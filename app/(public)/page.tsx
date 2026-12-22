@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ACCROCHE, Accueil } from "@/components/vitrine/Accueil";
+import { actionsDiagnostic } from "@/lib/diagnostic";
 import { getArticlesVitrine, getCarteParcoursVitrine, getFriseVitrine } from "@/lib/vitrine";
 
 export const revalidate = 3600;
@@ -14,5 +15,5 @@ export const metadata: Metadata = {
 export default async function AccueilPage() {
   const today = new Date().toISOString().slice(0, 10);
   const [articles, carte, jalons] = await Promise.all([getArticlesVitrine(), getCarteParcoursVitrine(), getFriseVitrine()]);
-  return <Accueil today={today} articles={articles} carte={carte} jalons={jalons} />;
+  return <Accueil today={today} articles={articles} carte={carte} jalons={jalons} diagnostic={actionsDiagnostic(jalons).length > 0} />;
 }

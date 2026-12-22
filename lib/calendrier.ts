@@ -90,6 +90,9 @@ export function construireFrisePublique(echeances: Echeance[], impacts: ImpactDa
       aFaire: i.aFaire,
       aDemander: i.aDemander,
       risque: i.risque,
+      declencheurs: i.declencheurs,
+      nature: i.nature,
+      ordre: i.ordre,
       statut: null,
       echeanceIds: [],
       veilleIds: [],
@@ -132,7 +135,7 @@ export function lireLignes(texte: string): string[] {
     .filter(Boolean);
 }
 
-const ENTREPRISES = ["Grandes entreprises", "ETI", "PME", "TPE"];
+export const ENTREPRISES = ["Grandes entreprises", "ETI", "PME", "TPE"];
 
 // Fiches pratiques pour les entreprises, filtrées par le profil « Vous êtes », et impacts chez l'assureur.
 // Un impact sans acteur renseigné date d'avant l'ouverture aux entreprises : il reste côté assureur.

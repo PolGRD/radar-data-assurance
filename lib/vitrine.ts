@@ -3,6 +3,7 @@
 import { anonymiser, termesSensibles } from "./anonymisation";
 import { articlesPublies } from "./articles";
 import { construireFrisePublique } from "./calendrier";
+import { actionsDiagnostic } from "./diagnostic";
 import { relierArticles } from "./parcours";
 import { getArticles, getCarteParcours, getContenuPage, getEcheances, getImpacts } from "./notion";
 
@@ -25,4 +26,9 @@ export async function getCarteParcoursVitrine() {
 export async function getFriseVitrine() {
   const [echeances, impacts] = await Promise.all([getEcheances(), getImpacts()]);
   return anonymiser(construireFrisePublique(echeances, impacts ?? []), termesSensibles());
+}
+
+// Diagnostic public : les mêmes fiches validées que la frise, donc la même liste blanche (ADR 0010).
+export async function getActionsDiagnosticVitrine() {
+  return actionsDiagnostic(await getFriseVitrine());
 }

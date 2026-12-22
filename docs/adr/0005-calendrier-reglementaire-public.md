@@ -14,6 +14,7 @@ La frise privée `/calendrier` relie quatre bases : Échéances, Impacts data, R
 - Des tests font échouer la livraison si un champ hors liste ou une donnée privée atteint la page.
 - Ajout du 20/12/2026 : la frise s'ouvre aux entreprises au-delà de l'assurance. Champs publics « Acteurs concernés » (filtre « Vous êtes ») et « Impact entreprises », ce dernier publié seulement une fois coché « Impact entreprises validé ». La section « Impacts chez l'assureur » ne s'affiche pas pour une échéance qui ne concerne pas les assureurs.
 - Ajout du 20/12/2026 (fiches pratiques) : un impact dont les acteurs comptent une taille d'entreprise devient une fiche « Ce que ça change pour vous ». Champs ajoutés à la liste blanche : acteurs concernés, outils concernés, qui est concerné, que faire, à demander au prestataire, si rien n'est fait. Même règle de publication que les autres impacts : seulement au statut « Validé ». Un impact sans acteur reste un impact chez l'assureur.
+- Ajout du 22/12/2026 (diagnostic, ADR 0010) : déclencheurs, nature et ordre rejoignent la liste blanche des impacts.
 
 ## Conséquences
 

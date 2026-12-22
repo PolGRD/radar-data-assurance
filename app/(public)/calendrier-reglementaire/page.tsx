@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { IconeSuite } from "@/components/Icones";
 import { Frise } from "@/components/Frise";
 import { getFriseVitrine } from "@/lib/vitrine";
 import { TitrePage } from "@/components/vitrine/TitrePage";
@@ -25,6 +27,11 @@ export default async function CalendrierReglementairePage() {
         <p className="mt-3 max-w-[62ch] text-lg leading-relaxed text-ink-2">{DESCRIPTION}</p>
         <p className="mt-3 max-w-[62ch] text-sm leading-relaxed text-ink-3">
           Chaque échéance se déplie au clic, avec ce qu&apos;elle change. Les dates estimées sont recalées à la publication des textes ; la source officielle fait foi.
+        </p>
+        <p className="mt-3">
+          <Link href="/diagnostic" className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-prusse hover:underline">
+            Vous ne savez pas par où commencer ? Faites le diagnostic <IconeSuite className="h-4 w-4 shrink-0" />
+          </Link>
         </p>
       </div>
       {jalons.length > 0 ? (
