@@ -8,6 +8,7 @@ import { Feuillet } from "./Feuillet";
 import { FicheEntreprise } from "./FicheEntreprise";
 import { IconeChevron, IconeExterne } from "./Icones";
 import { ImpactsParDomaine } from "./ImpactCarte";
+import { INTERTITRE } from "./vitrine/TitrePage";
 
 function Chip({ actif, onClick, children, className = "" }: { actif: boolean; onClick: () => void; children: React.ReactNode; className?: string }) {
   return (
@@ -73,16 +74,14 @@ function Jalon({ jalon, today, ouvert, onToggle, cote, publique, profil }: {
               </span>
             </span>
             <span className={`block font-semibold leading-snug text-pretty ${passe ? "text-ink-2" : ""}`}>{jalon.intitule}</span>
-            {/* Une seule ligne d'étiquettes : les deux premiers domaines, le reste en compte. */}
-            <span className="mt-2 flex items-center gap-1.5 text-xs">
-              <span className="flex min-w-0 items-center gap-1.5 overflow-hidden">
-                {/* Sur téléphone, un seul domaine : deux s'y tronquent jusqu'à l'illisible. */}
-                {domaines.slice(0, 2).map((d, i) => (
-                  <span key={d} className={`truncate rounded-[4px] bg-sheet-2 px-1.5 py-0.5 text-ink-2 ring-1 ring-inset ring-rule ${i > 0 ? "hidden sm:inline" : ""}`}>{d}</span>
-                ))}
-                {domaines.length > 1 && <span className="shrink-0 text-ink-3 sm:hidden">+{domaines.length - 1}</span>}
-                {domaines.length > 2 && <span className="hidden shrink-0 text-ink-3 sm:inline">+{domaines.length - 2}</span>}
-              </span>
+            {/* Un seul domaine, écrit en entier, et le nombre des autres : la liste complète est dans la fiche dépliée. */}
+            <span className="mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs">
+              {domaines.length > 0 && (
+                <span className="flex max-w-full items-center gap-1.5">
+                  <span className="rounded-[4px] bg-sheet-2 px-1.5 py-0.5 text-ink-2 ring-1 ring-inset ring-rule">{domaines[0]}</span>
+                  {domaines.length > 1 && <span className="shrink-0 text-ink-3">+{domaines.length - 1}</span>}
+                </span>
+              )}
               <span className="ml-auto inline-flex shrink-0 items-center gap-1 text-ink-3">
                 {jalon.impacts.length ? `${jalon.impacts.length} impact${jalon.impacts.length > 1 ? "s" : ""}` : !pourAssureurs ? "" : publique ? "Analyse en cours" : "Impacts à documenter"}
                 {aRelire > 0 && <span className="font-semibold text-alerte">· {aRelire} à relire</span>}
@@ -155,8 +154,8 @@ function ChoixProfil({ presents, profil, nombre, onChoisir }: {
   const options = Object.keys(PROFILS).filter((p) => presents.includes(p));
   return (
     <section aria-labelledby="choix-profil" className="mb-3 rounded-xl bg-prusse-soft p-4 sm:p-5">
-      <h2 id="choix-profil" className="text-lg font-semibold text-prusse-2">Vous êtes</h2>
-      <p className="mt-0.5 max-w-[62ch] text-sm leading-relaxed text-ink-2">
+      <h2 id="choix-profil" className={INTERTITRE}>Vous êtes</h2>
+      <p className="mt-1.5 max-w-[62ch] text-sm leading-relaxed text-ink-2">
         La frise ne garde que les échéances qui vous concernent, avec ce qu&apos;il faut faire.
       </p>
       <div role="group" aria-labelledby="choix-profil" className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
