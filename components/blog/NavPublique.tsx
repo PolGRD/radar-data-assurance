@@ -3,15 +3,15 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-// Les quatre entrées tiennent sur une ligne dès 320 px : sous 640 px, l'espacement se resserre.
-export function NavPublique({ liens }: { liens: { href: string; label: string }[] }) {
+// Quatre entrées tiennent sur une ligne dès 320 px : sous 640 px, l'espacement se resserre et les entrées « large » se masquent.
+export function NavPublique({ liens }: { liens: { href: string; label: string; large?: boolean }[] }) {
   const chemin = usePathname();
   return (
     <ul className="-mx-2 flex items-stretch sm:mx-0 sm:gap-1">
-      {liens.map(({ href, label }) => {
+      {liens.map(({ href, label, large }) => {
         const actif = chemin === href || chemin.startsWith(`${href}/`);
         return (
-          <li key={href} className="flex">
+          <li key={href} className={large ? "hidden sm:flex" : "flex"}>
             <Link
               href={href}
               aria-current={actif ? "page" : undefined}

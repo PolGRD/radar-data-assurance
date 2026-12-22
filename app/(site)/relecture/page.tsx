@@ -26,6 +26,9 @@ export default async function RelecturePage() {
       <Link href="/blog" className="mb-6 inline-flex items-center gap-1 text-sm font-medium text-prusse hover:underline dark:text-ink">
         Voir le blog public<IconeSuite className="h-3.5 w-3.5" />
       </Link>
+      <Link href="/relecture/diagnostic" className="mb-6 ml-6 inline-flex items-center gap-1 text-sm font-medium text-prusse hover:underline dark:text-ink">
+        Aperçu du diagnostic<IconeSuite className="h-3.5 w-3.5" />
+      </Link>
       {attente.length ? (
         <ul className="divide-y divide-rule overflow-hidden rounded-xl border border-rule bg-sheet">
           {attente.map((a) => (

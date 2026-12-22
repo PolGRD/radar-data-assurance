@@ -83,6 +83,10 @@ export type ImpactData = {
   aFaire: string[];
   aDemander: string[];
   risque: string;
+  // Diagnostic (ADR 0010) : réponses qui font sortir la fiche, obligation ou droit, départage à égalité.
+  declencheurs: string[];
+  nature: string | null;
+  ordre: number | null;
 };
 
 export type Regle = {

@@ -10,6 +10,7 @@ const DOMAINES = ["Gouvernance des données", "Intelligence artificielle", "Assu
 const PAGES = [
   { chemin: "/blog", titre: "Articles", texte: "Analyses sur la gouvernance des données, l'IA et l'assurance de personnes." },
   { chemin: "/calendrier-reglementaire", titre: "Calendrier réglementaire", texte: "Échéances réglementaires de l'assurance de personnes et leurs effets sur les données de l'assureur." },
+  { chemin: "/diagnostic", titre: "Diagnostic réglementaire", texte: "Quelques questions pour connaître les premières actions data et IA d'une PME ou d'une ETI." },
   { chemin: "/parcours", titre: "Parcours", texte: "Domaines de compétence et terrains d'exercice." },
   { chemin: "/a-propos", titre: "À propos", texte: "Présentation de l'auteur." },
 ];

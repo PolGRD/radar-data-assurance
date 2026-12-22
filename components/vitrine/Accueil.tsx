@@ -15,13 +15,15 @@ import { personneJsonLd } from "@/lib/referencement";
 import type { ArticleBlog } from "@/lib/types";
 import photo from "@/public/paul-girardeau.webp";
 
-// Présentation courte, sans angle commercial (ADR 0002), puis trois portes : la carte du Parcours, la prochaine
+// Présentation courte, sans angle commercial (ADR 0002), puis quatre portes : le diagnostic, la carte du Parcours, la prochaine
 // échéance du calendrier réglementaire et les derniers articles. Les données arrivent déjà filtrées (lib/vitrine.ts).
 export const ACCROCHE = "Gouvernance des données, IA et assurance de personnes.";
 const PRESENTATION =
   "Je rends fiables les données des assureurs : qualité, référentiels, règles de gestion. J'écris ici sur ce que l'IA et la réglementation changent pour elles, en prévoyance et en santé.";
 
-export function Accueil({ today, articles, carte, jalons }: { today: string; articles: ArticleBlog[]; carte: Carte | null; jalons: JalonFrise[] }) {
+export function Accueil({ today, articles, carte, jalons, diagnostic }: {
+  today: string; articles: ArticleBlog[]; carte: Carte | null; jalons: JalonFrise[]; diagnostic: boolean;
+}) {
   const derniers = articlesPublies(articles, today).slice(0, 3);
   const echeance = prochaineEcheance(jalons, today);
   const experts = carte?.competences.filter((c) => c.niveau === 4).map((c) => c.nom) ?? [];
@@ -44,6 +46,18 @@ export function Accueil({ today, articles, carte, jalons }: { today: string; art
           )}
         </div>
       </section>
+
+      {diagnostic && (
+        <section aria-labelledby="acces-diagnostic" className="mb-14 rounded-xl bg-prusse-soft p-5 sm:p-7">
+          <h2 id="acces-diagnostic" className={INTERTITRE}>Réglementation data et IA : par où commencer ?</h2>
+          <p className="mt-2 max-w-[58ch] leading-relaxed text-ink-2">
+            Pour les dirigeants de PME et d&apos;ETI : quelques questions, vos premières actions, et le mail à envoyer à votre prestataire.
+          </p>
+          <Link href="/diagnostic" className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-md bg-prusse px-5 font-semibold text-prusse-ink transition-colors hover:bg-prusse-2">
+            Faire le diagnostic <IconeSuite className="h-4 w-4" />
+          </Link>
+        </section>
+      )}
 
       {carte && carte.competences.length > 0 && (
         <section aria-labelledby="apercu-parcours" className="mb-14 grid items-center gap-6 border-t border-rule pt-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">

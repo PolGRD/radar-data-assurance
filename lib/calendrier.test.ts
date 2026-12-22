@@ -112,7 +112,7 @@ describe("construireFrisePublique (liste blanche de la vitrine)", () => {
     expect(jalon.veilleIds).toEqual([]);
     expect(jalon.veille).toEqual([]);
     expect(Object.keys(jalon.impacts[0]).sort()).toEqual(
-      ["aDemander", "aFaire", "acteurs", "branches", "description", "domaines", "echeanceIds", "effort", "fonctions", "id", "intitule", "outils", "quiEstConcerne", "regles", "risque", "statut", "types", "veilleIds"].sort(),
+      ["aDemander", "aFaire", "acteurs", "branches", "declencheurs", "description", "domaines", "echeanceIds", "effort", "fonctions", "id", "intitule", "nature", "ordre", "outils", "quiEstConcerne", "regles", "risque", "statut", "types", "veilleIds"].sort(),
     );
     expect(jalon.impacts[0]).toMatchObject({ regles: [], echeanceIds: [], veilleIds: [], statut: null, description: "Impact relu", branches: ["Santé collective"] });
   });
