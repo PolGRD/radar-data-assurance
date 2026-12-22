@@ -42,3 +42,7 @@ _Éviter_ : test de souveraineté, audit IA
 
 **Déclencheur** :
 Situation d'une entreprise (« Vente en ligne », « Chatbot client ») qui fait sortir une fiche pratique dans le diagnostic. Colonne « Déclencheurs » de la base Impacts ; vide, la fiche n'y apparaît jamais.
+
+**Schéma** :
+Dessin explicatif d'un article, affiché par le site à la place de l'image `/schemas/<nom>.png` insérée dans Notion (ADR 0013).
+_Éviter_ : infographie, illustration

@@ -1,5 +1,7 @@
 import type { NoteBlock, RichText } from "@/lib/types";
 import type { Sommaire } from "@/lib/lecture";
+import { schemaDepuisUrl } from "@/lib/schemas";
+import { Schema } from "@/components/schemas/Schema";
 
 // Deux mises en page pour le même contenu Notion : « compacte » pour l'espace privé, « lecture » pour les articles
 // et pages de la vitrine (intertitres ancrés, encadrés, citations en exergue, tableaux).
@@ -113,14 +115,19 @@ function BlockLecture({ block, ctx }: { block: NoteBlock; ctx: Contexte }) {
       );
     case "table":
       return <Tableau block={block} ctx={ctx} />;
-    case "image":
-      return block.url ? (
+    case "image": {
+      if (!block.url) return null;
+      const schema = schemaDepuisUrl(block.url);
+      return (
         <figure className="space-y-2">
-          {/* eslint-disable-next-line @next/next/no-img-element -- image externe, sans optimisation Next */}
-          <img src={block.url} alt={block.text.map((t) => t.text).join("")} loading="lazy" className="w-full rounded-xl ring-1 ring-rule" />
+          {schema
+            ? <Schema nom={schema} />
+            // eslint-disable-next-line @next/next/no-img-element -- image externe, sans optimisation Next
+            : <img src={block.url} alt={block.text.map((t) => t.text).join("")} loading="lazy" className="w-full rounded-xl ring-1 ring-rule" />}
           {block.text.length > 0 && <figcaption className="text-sm text-ink-3">{content}</figcaption>}
         </figure>
-      ) : null;
+      );
+    }
     case "divider":
       return <hr className="mx-auto my-6 w-24 border-rule-2" />;
     default:
