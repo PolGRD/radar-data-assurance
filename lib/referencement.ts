@@ -11,6 +11,7 @@ const PAGES = [
   { chemin: "/blog", titre: "Articles", texte: DESCRIPTION_ARTICLES },
   { chemin: "/calendrier-reglementaire", titre: "Calendrier réglementaire", texte: DESCRIPTION_CALENDRIER },
   { chemin: "/diagnostic", titre: "Diagnostic réglementaire", texte: "Quelques questions pour connaître les premières actions data et IA d'une PME ou d'une ETI." },
+  { chemin: "/ia-et-donnees", titre: "Votre IA et vos données", texte: "Sept questions au plus pour savoir quelles IA sont utilisées dans l'entreprise, quelles données en sortent et de quels fournisseurs elle dépend." },
   { chemin: "/parcours", titre: "Parcours", texte: "Domaines de compétence et terrains d'exercice." },
   { chemin: "/a-propos", titre: "À propos", texte: "Présentation de l'auteur." },
 ];
