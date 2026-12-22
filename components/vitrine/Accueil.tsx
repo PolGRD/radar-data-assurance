@@ -4,7 +4,7 @@ import { DonneesStructurees } from "@/components/blog/DonneesStructurees";
 import { Feuillet } from "@/components/Feuillet";
 import { IconeExterne, IconeSuite } from "@/components/Icones";
 import { ConstellationMini } from "@/components/vitrine/ConstellationMini";
-import { TitrePage } from "@/components/vitrine/TitrePage";
+import { INTERTITRE, TitrePage } from "@/components/vitrine/TitrePage";
 import { articlesPublies, dateArticle } from "@/lib/articles";
 import { prochaineEcheance, type JalonFrise } from "@/lib/calendrier";
 import { enumerer, resumeCarte } from "@/lib/carteParcours";
@@ -18,8 +18,6 @@ import photo from "@/public/paul-girardeau.webp";
 // Présentation courte, sans angle commercial (ADR 0002), puis trois portes : la carte du Parcours, la prochaine
 // échéance du calendrier réglementaire et les derniers articles. Les données arrivent déjà filtrées (lib/vitrine.ts).
 export const ACCROCHE = "Gouvernance des données, IA et assurance de personnes.";
-// Intertitres de l'accueil : un cran sous le titre de page, même couleur, pour que chaque porte se repère d'un coup d'œil.
-const INTERTITRE = "text-2xl font-semibold leading-tight tracking-[-0.015em] text-titre text-balance sm:text-[1.75rem]";
 const PRESENTATION =
   "Je rends fiables les données des assureurs : qualité, référentiels, règles de gestion. J'écris ici sur ce que l'IA et la réglementation changent pour elles, en prévoyance et en santé.";
 

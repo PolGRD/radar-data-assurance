@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+// Les quatre entrées tiennent sur une ligne dès 320 px : sous 640 px, l'espacement se resserre.
 export function NavPublique({ liens }: { liens: { href: string; label: string }[] }) {
   const chemin = usePathname();
   return (
-    <ul className="flex items-stretch gap-1">
+    <ul className="-mx-2 flex items-stretch sm:mx-0 sm:gap-1">
       {liens.map(({ href, label }) => {
         const actif = chemin === href || chemin.startsWith(`${href}/`);
         return (
@@ -14,7 +15,7 @@ export function NavPublique({ liens }: { liens: { href: string; label: string }[
             <Link
               href={href}
               aria-current={actif ? "page" : undefined}
-              className={`relative flex items-center whitespace-nowrap rounded-t-[4px] px-3 py-2.5 text-sm font-medium transition-colors ${
+              className={`relative flex items-center whitespace-nowrap rounded-t-[4px] px-2 py-2.5 text-sm font-medium max-[359px]:px-1.5 max-[359px]:text-[0.8125rem] sm:px-3 transition-colors ${
                 actif ? "bg-white/12 text-white" : "text-white/80 hover:bg-white/8 hover:text-white"
               }`}
             >
