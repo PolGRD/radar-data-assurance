@@ -14,6 +14,13 @@ export function articlesPublies(articles: ArticleBlog[], today: string): Article
     .sort((a, b) => dateArticle(b).localeCompare(dateArticle(a)));
 }
 
+// Un article en ligne et ses voisins ; null s'il n'existe pas ou n'est pas (encore) public.
+export function trouverArticlePublie(articles: ArticleBlog[], adresse: string, today: string) {
+  const publies = articlesPublies(articles, today);
+  const i = publies.findIndex((a) => a.adresse === decodeURIComponent(adresse));
+  return i === -1 ? null : { article: publies[i], plusRecent: publies[i - 1] ?? null, plusAncien: publies[i + 1] ?? null };
+}
+
 const moisFormatter = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric", timeZone: "UTC" });
 
 export function parMois(articles: ArticleBlog[]): { cle: string; libelle: string; articles: ArticleBlog[] }[] {

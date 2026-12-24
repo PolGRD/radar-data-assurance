@@ -41,7 +41,7 @@ export function CorpsArticle({ article, contenu, messageVide }: { article: Artic
       )}
 
       {contenu.length > 0 && (
-        <div className={avecSommaire ? "xl:-mr-[17.5rem] xl:grid xl:grid-cols-[minmax(0,1fr)_14rem] xl:gap-14" : undefined}>
+        <div className={avecSommaire ? "xl:-mr-[16.25rem] xl:grid xl:grid-cols-[minmax(0,1fr)_14rem] xl:gap-9" : undefined}>
           <div id="corps-article" className="min-w-0 space-y-8">
             {avecSommaire && <div className="xl:hidden"><SommaireReplie entrees={plan.entrees} /></div>}
             <NoteBlocks blocks={contenu} variante="lecture" sommaire={plan} />
