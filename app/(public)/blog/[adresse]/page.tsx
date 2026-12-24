@@ -5,7 +5,7 @@ import { CorpsArticle } from "@/components/blog/CorpsArticle";
 import { PartageArticle } from "@/components/blog/PartageArticle";
 import { DonneesStructurees } from "@/components/blog/DonneesStructurees";
 import { IconeRetour } from "@/components/Icones";
-import { articlesPublies, dateArticle } from "@/lib/articles";
+import { dateArticle, trouverArticlePublie } from "@/lib/articles";
 import { articleJsonLd } from "@/lib/referencement";
 import { getArticlesVitrine, getContenuPageVitrine } from "@/lib/vitrine";
 
@@ -16,9 +16,7 @@ export function generateStaticParams() {
 }
 
 async function trouver(adresse: string) {
-  const publies = articlesPublies(await getArticlesVitrine(), new Date().toISOString().slice(0, 10));
-  const i = publies.findIndex((a) => a.adresse === decodeURIComponent(adresse));
-  return i === -1 ? null : { article: publies[i], plusRecent: publies[i - 1] ?? null, plusAncien: publies[i + 1] ?? null };
+  return trouverArticlePublie(await getArticlesVitrine(), adresse, new Date().toISOString().slice(0, 10));
 }
 
 export async function generateMetadata({ params }: PageProps<"/blog/[adresse]">): Promise<Metadata> {
@@ -31,7 +29,9 @@ export async function generateMetadata({ params }: PageProps<"/blog/[adresse]">)
     alternates: { canonical: `/blog/${article.adresse}` },
     openGraph: {
       type: "article", title: article.titre, description: article.resume || undefined, url: `/blog/${article.adresse}`,
-      publishedTime: dateArticle(article), images: article.couverture ? [article.couverture] : undefined,
+      publishedTime: dateArticle(article),
+      // Sans couverture, ne pas écrire « images » du tout : Next.js prend alors opengraph-image.tsx.
+      ...(article.couverture ? { images: [article.couverture] } : {}),
     },
   };
 }

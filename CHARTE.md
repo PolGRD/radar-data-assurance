@@ -65,7 +65,7 @@ Choix provisoire, à confirmer sur les premières maquettes : changer de police 
 « PG » en Plex Sans semi-gras, blanc, dans un carré bleu de Prusse aux coins légèrement arrondis.
 
 - Fichiers : `charte/monogramme-pg.svg` (vectoriel, lettres converties en tracés, aucune police requise) et `charte/monogramme-pg.png` (512 × 512).
-- Usages : icône d'onglet du navigateur, photo de profil, pied de page de présentation.
+- Usages : icône d'onglet du navigateur, photo de profil, pied de page de présentation, image d'aperçu des articles sur les réseaux.
 - Ailleurs, le nom « Paul Girardeau » s'écrit simplement en Plex Sans semi-gras, bleu de Prusse foncé. Ce n'est pas un logo à dessiner.
 - Interdits : déformer, recolorer (hors version blanche sur fond bleu), ajouter une ombre, un contour ou un symbole.
 

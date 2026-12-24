@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { articleBlog } from "@/tests/fabriques";
-import { articlesEnAttente, articlesPublies, fluxRss, parMois } from "./articles";
+import { articlesEnAttente, articlesPublies, fluxRss, parMois, trouverArticlePublie } from "./articles";
 
 const ids = (liste: { id: string }[]) => liste.map((x) => x.id);
 
@@ -20,6 +20,26 @@ describe("articlesPublies (ce que voit le public)", () => {
 
   it("publie un article programmé le jour venu", () => {
     expect(ids(articlesPublies(articles, "2026-11-15"))).toContain("programme");
+  });
+});
+
+describe("trouverArticlePublie", () => {
+  const articles = [
+    articleBlog({ id: "ancien", adresse: "ancien", date: "2026-09-02" }),
+    articleBlog({ id: "recent", adresse: "recent", date: "2026-10-20" }),
+    articleBlog({ id: "relecture", adresse: "relecture", statut: "Relecture", date: "2026-10-01" }),
+  ];
+
+  it("donne l'article et ses voisins publics", () => {
+    const trouve = trouverArticlePublie(articles, "ancien", "2026-10-24");
+    expect(trouve?.article.id).toBe("ancien");
+    expect(trouve?.plusRecent?.id).toBe("recent");
+    expect(trouve?.plusAncien).toBeNull();
+  });
+
+  it("ne révèle ni un article en relecture ni un article programmé", () => {
+    expect(trouverArticlePublie(articles, "relecture", "2026-10-24")).toBeNull();
+    expect(trouverArticlePublie(articles, "recent", "2026-10-01")).toBeNull();
   });
 });
 
